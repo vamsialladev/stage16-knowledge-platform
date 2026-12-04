@@ -19,19 +19,66 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlparse
 
-from kplatform import lineage, text
+from kplatform import access, lineage, text
+from kplatform.access import DocAccess, Principal
 from kplatform.pipeline import INDEXED, IngestResult
+from kplatform.search import ChunkRow
+
+if TYPE_CHECKING:
+    from kplatform.memory import MemoryChunk
+    from kplatform.models import Embedder
 
 SCHEMA = Path(__file__).resolve().parents[2] / "db" / "schema.sql"
 QUARANTINE_DAYS = 30
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", ""})
 
 
+# BM25 over the chunks this principal may read (ADR 0014). N, df and the average length come from the permitted
+# set, as in ``ranking.bm25``; the parity test holds the two together.
+KEYWORD_SQL = f"""
+WITH permitted AS MATERIALIZED (
+    SELECT c.chunk_id, c.length FROM chunks c WHERE {access.PREDICATE}
+), stats AS (
+    SELECT count(*)::float8 AS n, GREATEST(avg(length)::float8, 1.0) AS avgdl FROM permitted
+), df AS (
+    SELECT t.term, count(*)::float8 AS df
+    FROM chunk_terms t JOIN permitted p ON p.chunk_id = t.chunk_id
+    WHERE t.term = ANY(%(terms)s::text[])
+    GROUP BY t.term
+)
+SELECT t.chunk_id,
+       sum(ln(1.0 + (s.n - d.df + 0.5) / (d.df + 0.5)) * t.tf * (%(k1)s + 1)
+           / (t.tf + %(k1)s * (1 - %(b)s + %(b)s * p.length / s.avgdl))) AS score
+FROM chunk_terms t
+JOIN permitted p ON p.chunk_id = t.chunk_id
+JOIN df d ON d.term = t.term
+CROSS JOIN stats s
+WHERE t.term = ANY(%(terms)s::text[])
+GROUP BY t.chunk_id
+ORDER BY score DESC, t.chunk_id
+LIMIT %(depth)s
+"""  # noqa: S608 - the f-string inserts a constant predicate; every value is a bound parameter
+
+# Cosine similarity over the permitted chunks. HNSW with pgvector's iterative scan keeps a selective filter from
+# returning fewer than ``depth`` rows (ADR 0004 trade-off).
+VECTOR_SQL = f"""
+SELECT c.chunk_id, 1 - (c.embedding <=> %(q)s::vector) AS score
+FROM chunks c
+WHERE {access.PREDICATE} AND c.embedding IS NOT NULL
+ORDER BY c.embedding <=> %(q)s::vector, c.chunk_id
+LIMIT %(depth)s
+"""  # noqa: S608 - as above
+
+
 def is_local_dsn(dsn: str) -> bool:
     return (urlparse(dsn).hostname or "") in LOCAL_HOSTS
+
+
+def vector_literal(vector: Any) -> str:
+    return "[" + ",".join(f"{float(x):.8g}" for x in vector) + "]"
 
 
 class PgStore:
@@ -198,6 +245,113 @@ class PgStore:
             self._events(cur, doc_id, events)
             self._refresh_family(cur, family, today)
             return True
+
+    # ----- search.Backend -----
+
+    def keyword(
+        self, terms: list[str] | tuple[str, ...], who: Principal, *, depth: int, k1: float, b: float
+    ) -> list[tuple[int, float]]:
+        if not terms:
+            return []
+        params = {**access.sql_params(who), "terms": list(terms), "k1": float(k1), "b": float(b), "depth": depth}
+        with self.conn.cursor() as cur:
+            cur.execute(KEYWORD_SQL, params)
+            rows = cur.fetchall()
+        self.conn.commit()
+        return [(int(cid), float(score)) for cid, score in rows]
+
+    def vector(self, query_vector: Any, who: Principal, *, depth: int) -> list[tuple[int, float]]:
+        params = {**access.sql_params(who), "q": vector_literal(query_vector), "depth": depth}
+        with self.transaction() as cur:
+            cur.execute("SET LOCAL hnsw.ef_search = 100")
+            cur.execute("SET LOCAL hnsw.iterative_scan = strict_order")
+            cur.execute(VECTOR_SQL, params)
+            rows = cur.fetchall()
+        return [(int(cid), float(score)) for cid, score in rows]
+
+    def rows(self, chunk_ids: Any) -> dict[int, ChunkRow]:
+        ids = [int(cid) for cid in chunk_ids]
+        if not ids:
+            return {}
+        with self.conn.cursor() as cur:
+            cur.execute(
+                "SELECT chunk_id, doc_id, version_id, ordinal, text, section, untrusted_instructions"
+                " FROM chunks WHERE chunk_id = ANY(%s)",
+                (ids,),
+            )
+            found = cur.fetchall()
+        self.conn.commit()
+        return {
+            int(row[0]): ChunkRow(int(row[0]), row[1], row[2], int(row[3]), row[4], tuple(row[5]), bool(row[6]))
+            for row in found
+        }
+
+    def access(self, doc_ids: Any) -> dict[str, DocAccess]:
+        ids = list(doc_ids)
+        if not ids:
+            return {}
+        with self.conn.cursor() as cur:
+            cur.execute(
+                "SELECT doc_id, tenant, properties, roles, classification, is_current FROM documents"
+                " WHERE doc_id = ANY(%s)",
+                (ids,),
+            )
+            found = cur.fetchall()
+        self.conn.commit()
+        return {row[0]: DocAccess(row[1], tuple(row[2]), tuple(row[3]), row[4], bool(row[5])) for row in found}
+
+    # ----- embeddings -----
+
+    def embed_pending(self, embedder: Embedder, batch: int = 128) -> int:
+        """Embed every chunk that has no vector yet (all versions: a superseded one can become current again when
+        a newer version is forgotten). Returns the number embedded."""
+        done = 0
+        while True:
+            with self.conn.cursor() as cur:
+                cur.execute(
+                    "SELECT chunk_id, section, text FROM chunks WHERE embedding IS NULL ORDER BY chunk_id LIMIT %s",
+                    (batch,),
+                )
+                pending = cur.fetchall()
+            self.conn.commit()
+            if not pending:
+                return done
+            rows = [ChunkRow(int(cid), "", "", 0, body, tuple(section), False) for cid, section, body in pending]
+            vectors = embedder.embed_passages([row.embed_text() for row in rows])
+            with self.transaction() as cur:
+                cur.executemany(
+                    "UPDATE chunks SET embedding = %s::vector WHERE chunk_id = %s",
+                    [(vector_literal(v), row.chunk_id) for row, v in zip(rows, vectors, strict=True)],
+                )
+            done += len(rows)
+
+    def export(self) -> tuple[list[MemoryChunk], dict[int, list[float]], dict[str, DocAccess]]:
+        """Everything the in-memory backend needs: chunks with their access fields, vectors and documents."""
+        from kplatform.memory import MemoryChunk
+
+        with self.conn.cursor() as cur:
+            cur.execute(
+                "SELECT chunk_id, doc_id, version_id, ordinal, text, section, untrusted_instructions, tenant,"
+                " properties, roles, classification, is_current, embedding::text FROM chunks ORDER BY chunk_id"
+            )
+            found = cur.fetchall()
+            cur.execute("SELECT doc_id, tenant, properties, roles, classification, is_current FROM documents")
+            docs = cur.fetchall()
+        self.conn.commit()
+        chunks = [
+            MemoryChunk(
+                ChunkRow(int(r[0]), r[1], r[2], int(r[3]), r[4], tuple(r[5]), bool(r[6])),
+                r[7],
+                tuple(r[8]),
+                tuple(r[9]),
+                r[10],
+                bool(r[11]),
+            )
+            for r in found
+        ]
+        vectors = {int(r[0]): [float(x) for x in r[12].strip("[]").split(",")] for r in found if r[12]}
+        documents = {d[0]: DocAccess(d[1], tuple(d[2]), tuple(d[3]), d[4], bool(d[5])) for d in docs}
+        return chunks, vectors, documents
 
     # ----- reads used by tests and reports -----
 
