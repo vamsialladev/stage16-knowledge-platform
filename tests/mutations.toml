@@ -1,6 +1,6 @@
 # Planted bugs, one per guard (ADR 0012). scripts/mutation_proof.py plants each one, runs the listed tests, requires
-# a failure and restores the file. `find` must occur exactly once in `file`. Retrieval, deletion, API-key and span
-# guards are added with the code they guard (M2).
+# a failure and restores the file. `find` must occur exactly once in `file`. Deletion, API-key and span guards are
+# added with the code they guard (M2, API pull request).
 
 [[mutation]]
 guard = "Catalogue (Q3)"
@@ -208,3 +208,67 @@ file = "scripts/check_sealed.py"
 find = 'FORBIDDEN = re.compile(r"(^|/)sealed/|heldout.*\.jsonl$|held_out.*\.jsonl$", re.IGNORECASE)'
 replace = 'FORBIDDEN = re.compile(r"(?!x)x")'
 tests = ["tests/test_check_sealed.py"]
+
+[[mutation]]
+guard = "Access rule in SQL (tenant)"
+bug = "the tenant condition is dropped from both search legs"
+file = "src/kplatform/access.py"
+find = '''" AND ((c.tenant <> 'public' AND c.tenant = %(p_tenant)s)"'''
+replace = '''" AND ((c.tenant <> 'public')"'''
+tests = ["tests/test_parity.py"]
+
+[[mutation]]
+guard = "Access rule in SQL (property)"
+bug = "the property condition always holds"
+file = "src/kplatform/access.py"
+find = '''" AND (c.properties = ARRAY['*']::text[] OR %(p_property)s = ANY(c.properties))"'''
+replace = '''" AND (TRUE OR %(p_property)s = ANY(c.properties))"'''
+tests = ["tests/test_parity.py"]
+
+[[mutation]]
+guard = "Access rule in SQL (role)"
+bug = "the role condition always holds"
+file = "src/kplatform/access.py"
+find = '''" AND %(p_role)s = ANY(c.roles)"'''
+replace = '''" AND %(p_role)s = %(p_role)s"'''
+tests = ["tests/test_parity.py"]
+
+[[mutation]]
+guard = "Stale-version filter"
+bug = "superseded versions are searched"
+file = "src/kplatform/access.py"
+find = '''"c.is_current"'''
+replace = '''"TRUE"'''
+tests = ["tests/test_parity.py"]
+
+[[mutation]]
+guard = "Post-check"
+bug = "the post-check lets everything through"
+file = "src/kplatform/access.py"
+find = "return tenant_ok and property_ok and who.role in doc.roles"
+replace = "return True"
+tests = ["tests/test_access.py", "tests/test_search.py"]
+
+[[mutation]]
+guard = "Access rule in the in-memory legs"
+bug = "the in-memory backend searches every chunk"
+file = "src/kplatform/memory.py"
+find = "return [c for c in self.chunks if access.allowed(c.access, who)]"
+replace = "return list(self.chunks)"
+tests = ["tests/test_search.py"]
+
+[[mutation]]
+guard = "Cache cleared on change"
+bug = "search results stay cached after an ingest or forget"
+file = "src/kplatform/search.py"
+find = "self.cache.clear()"
+replace = "pass"
+tests = ["tests/test_search.py"]
+
+[[mutation]]
+guard = "Cache cleared on change"
+bug = "query vectors stay cached after a forget"
+file = "src/kplatform/models.py"
+find = "self.cache.clear()"
+replace = "pass"
+tests = ["tests/test_config_and_models.py"]
