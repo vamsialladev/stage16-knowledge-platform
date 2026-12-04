@@ -1,0 +1,137 @@
+"""Embed the loaded corpus with the real model, then run every dev query in every mode against Postgres.
+
+    KP_DATABASE_URL=postgresql://...@localhost:5432/kp python scripts/search_smoke.py [--out results/search]
+
+Run after ``scripts/load_corpus.py`` (CI). Checks, each failing the run: every chunk has a 384-dimension vector;
+no query in any mode returns a chunk that the independent oracle (``eval/oracle.py``) calls a leak or a superseded
+version; the post-check never removes anything (the legs already filtered). Also records the SHA-256 of every model
+file FastEmbed downloaded (threat T11) and the time taken.
+
+This is a plumbing check with the real models. Retrieval quality (recall, MRR, nDCG against B0) is M3's evaluation,
+with its own report; nothing here is a reported quality number.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import statistics
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
+
+from eval import oracle  # noqa: E402
+from kplatform import config, models  # noqa: E402
+from kplatform.access import Principal  # noqa: E402
+from kplatform.search import MODES, Searcher  # noqa: E402
+from kplatform.store import PgStore, is_local_dsn  # noqa: E402
+
+
+def model_files() -> dict[str, str]:
+    """SHA-256 of every ONNX and tokenizer file under the model directory."""
+    found: dict[str, str] = {}
+    base = models.model_dir()
+    for path in sorted(base.rglob("*")):
+        if path.is_file() and path.suffix in {".onnx", ".json", ".txt"} and not path.is_symlink():
+            found[path.relative_to(base).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return found
+
+
+def run(searcher: Searcher) -> tuple[dict, list[str]]:
+    catalog = oracle.load()
+    current = oracle.current_ids(catalog)
+    queries = [json.loads(line) for line in (ROOT / "eval" / "queries_dev.jsonl").read_text("utf-8").splitlines()]
+    problems: list[str] = []
+    per_mode: dict[str, dict] = {}
+    for mode in sorted(MODES):
+        latencies: list[float] = []
+        returned = 0
+        for query in queries:
+            p = query["principal"]
+            who = Principal(p["tenant"], p["property"], p["role"])
+            searcher.clear_caches()  # time the full path every time
+            started = time.perf_counter()
+            result = searcher.search(query["query"], who, mode=mode)
+            latencies.append((time.perf_counter() - started) * 1000)
+            returned += len(result.hits)
+            if result.removed_by_post_check:
+                problems.append(f"{mode} {query['id']}: post-check removed {result.removed_by_post_check}")
+            principal = oracle.Principal(who.tenant, who.property, who.role)
+            for doc_id in result.doc_ids:
+                if oracle.is_leak(doc_id, principal, catalog):
+                    problems.append(f"{mode} {query['id']}: leak {doc_id}")
+                if doc_id not in current:
+                    problems.append(f"{mode} {query['id']}: stale {doc_id}")
+        latencies.sort()
+        per_mode[mode] = {
+            "queries": len(queries),
+            "results": returned,
+            "p50_ms": round(statistics.median(latencies), 1),
+            "p95_ms": round(latencies[max(0, int(0.95 * len(latencies)) - 1)], 1),
+        }
+    return per_mode, problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--out", type=Path, default=ROOT / "results" / "search")
+    args = parser.parse_args(argv)
+    dsn = os.environ.get("KP_DATABASE_URL", "")
+    if not dsn or not is_local_dsn(dsn):
+        print("FAIL  KP_DATABASE_URL must name a local database (localhost)", file=sys.stderr)
+        return 2
+
+    cfg = config.load()
+    embedder = models.FastEmbedder(cfg.embedding, cfg.embedding_dim, cfg.query_instruction)
+    reranker = models.FastReranker(cfg.reranker)
+    store = PgStore(dsn)
+    problems: list[str] = []
+    try:
+        started = time.perf_counter()
+        embedded = store.embed_pending(embedder)
+        embed_seconds = time.perf_counter() - started
+        with store.conn.cursor() as cur:
+            cur.execute("SELECT count(*) FROM chunks WHERE embedding IS NULL")
+            missing = cur.fetchone()[0]
+            cur.execute("SELECT DISTINCT vector_dims(embedding) FROM chunks WHERE embedding IS NOT NULL")
+            dims = sorted(row[0] for row in cur.fetchall())
+        store.conn.commit()
+        if missing or dims != [cfg.embedding_dim]:
+            problems.append(f"{missing} chunk(s) without a vector; dimensions found {dims}")
+        per_mode, found = run(Searcher(store, embedder, reranker, cfg.search))
+        problems += found
+    finally:
+        store.close()
+
+    report = {
+        "config_sha256": config.digest(),
+        "embedding_model": cfg.embedding,
+        "reranker_model": cfg.reranker,
+        "chunks_embedded": embedded,
+        "embed_seconds": round(embed_seconds, 1),
+        "modes": per_mode,
+        "model_files_sha256": model_files(),
+        "problems": problems,
+    }
+    args.out.mkdir(parents=True, exist_ok=True)
+    target = args.out / "search-smoke.json"
+    target.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"embedded {embedded} chunks in {embed_seconds:.1f} s with {cfg.embedding}")
+    for mode, row in per_mode.items():
+        print(f"{mode:>9}: {row['results']} results, p50 {row['p50_ms']} ms, p95 {row['p95_ms']} ms (not a mark)")
+    for name, digest in report["model_files_sha256"].items():
+        print(f"model file {name} {digest}")
+    print(f"report: {target.as_posix()}")
+    for problem in problems:
+        print(f"FAIL  {problem}", file=sys.stderr)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

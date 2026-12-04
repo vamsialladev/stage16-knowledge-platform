@@ -42,6 +42,7 @@ dist/
 results/tmp/
 results/ingest/
 results/pii/
+results/search/
 /mutation-report.md
 /mutation-report.json
 /pytest-output.txt
