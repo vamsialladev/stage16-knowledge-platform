@@ -1,0 +1,51 @@
+# Secrets: never committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Sealed held-out queries: live in the private store repository (vamsialladev/stage16-knowledge-platform-sealed),
+# cloned OUTSIDE this folder. Only their hashes are committed (eval/sealed.sha256). Second line of defence:
+sealed/
+*heldout*.jsonl
+*held_out*.jsonl
+
+# Public documents: downloaded by scripts/fetch_corpus.py and checked against pinned SHA-256 hashes.
+# The manifest (licences, URLs, hashes) is committed; the files are not.
+data/public/raw/
+data/public/cache/
+models/
+*.onnx
+
+# Private notes, never committed (portfolio rule)
+brand-content/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Local run output
+results/tmp/
+/mutation-report.md
+/mutation-report.json
+/pytest-output.txt
+*.log
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
