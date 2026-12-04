@@ -1,0 +1,84 @@
+# Real public documents used by Stage 16. Every entry records where the file came from, its licence evidence and
+# its SHA-256. The stored files are committed in data/public/raw/ (public domain); scripts/fetch_corpus.py verifies
+# them and refuses a file whose hash differs from the one pinned here. Licences were read on the agencies' own pages
+# on 2026-12-04 (docs/datasets.md quotes and links them).
+#
+# Fields:
+#   id            stable document id (also the lineage dataset name)
+#   family        documents that are versions of one another share a family; the newest effective date is current
+#   edition       the publisher's edition label
+#   effective     the date this edition took effect, as the publisher states it (used for version ordering)
+#   url           the exact URL fetched
+#   format        pdf | html
+#   licence       short licence label
+#   licence_url   the page where the licence statement appears
+#   sha256        pinned after the first fetch; a mismatch stops the fetch. PDF: SHA-256 of the file's bytes.
+#                 HTML: only the page's <main> text is stored, as <id>.txt (scripts/fetch_corpus.py
+#                 html_main_text), and that file's SHA-256 is pinned: the FTC page carries per-render ids that change
+#                 its bytes on every fetch (CI run 47413810430) and a page token that secret scanners flag.
+
+[[document]]
+id = "fda-food-code-2022"
+family = "fda-food-code"
+edition = "Food Code 2022 (January 18, 2023 version)"
+effective = "2023-01-18"
+url = "https://www.fda.gov/media/164194/download?attachment"
+format = "pdf"
+licence = "US federal government work, public domain (FDA website policy)"
+licence_url = "https://www.fda.gov/about-fda/about-website/website-policies"
+sha256 = "aa523bbee8e4fd90a2b6eb9394943c724b74949c0046fa6e0f147a5348f6d93f"
+
+[[document]]
+id = "fda-food-code-2017"
+family = "fda-food-code"
+edition = "Food Code 2017 (9th edition)"
+effective = "2017-01-01"
+url = "https://www.fda.gov/media/110822/download"
+format = "pdf"
+licence = "US federal government work, public domain (FDA website policy)"
+licence_url = "https://www.fda.gov/about-fda/about-website/website-policies"
+sha256 = "7af9f63807f62d80823fd1fdfd9f3e144021e5b5414a60cd8e6846f859c066e7"
+
+[[document]]
+id = "cdc-mahc-2024"
+family = "cdc-mahc-code"
+edition = "Model Aquatic Health Code, 5th edition (2024), Code"
+effective = "2024-12-16"
+url = "https://www.cdc.gov/model-aquatic-health-code/media/pdfs/2024/11/5th-Ed-MAHC-Code-508.pdf"
+format = "pdf"
+licence = "US federal government work, public domain (CDC Use of Agency Materials)"
+licence_url = "https://www.cdc.gov/other/agencymaterials.html"
+sha256 = "681f8abfb8c3129074f345e8cc4bf7044b0486856585fe1a9653545ca491dac2"
+
+[[document]]
+id = "cdc-mahc-2023"
+family = "cdc-mahc-code"
+edition = "Model Aquatic Health Code, 4th edition (2023), Code"
+effective = "2023-02-01"
+url = "https://www.cdc.gov/model-aquatic-health-code/media/pdfs/2023-MAHC-508.pdf"
+format = "pdf"
+licence = "US federal government work, public domain (CDC Use of Agency Materials)"
+licence_url = "https://www.cdc.gov/other/agencymaterials.html"
+sha256 = "3f3a9ad59218cf8b7b5de2f31c2e39ffaeeb2963ed36e58cdb17d03b5f59d3cf"
+
+[[document]]
+id = "ada-business-brief-hotels"
+family = "ada-business-brief-hotels"
+edition = "ADA Business Brief: Communicating with Guests who are Deaf or Hard of Hearing (updated 2005-08-11)"
+effective = "2005-08-11"
+url = "https://www.ada.gov/resources/business-brief-hotels/"
+format = "html"
+licence = "US federal government work (17 U.S.C. 105); no page-level statement found"
+licence_url = "https://www.ada.gov/resources/business-brief-hotels/"
+sha256 = "5957ed9db19a4346c2542d24240ec0768f6a42c19f1b76e2b08e83b7dd25d7f4"
+
+[[document]]
+id = "ftc-fees-rule-faq"
+family = "ftc-fees-rule-faq"
+edition = "The Rule on Unfair or Deceptive Fees: Frequently Asked Questions (May 2025)"
+effective = "2025-05-12"
+url = "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions"
+format = "html"
+licence = "US federal government work (17 U.S.C. 105); no page-level statement found"
+licence_url = "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions"
+sha256 = "cac73c4f0b83d9a89a29f3aee392bc138c62333f466088c71f48a9edc42ec59e"

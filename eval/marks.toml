@@ -1,0 +1,59 @@
+# Pass marks for Stage 16, registration 001. Committed 2026-12-04, before any pipeline or retrieval code.
+# Pinned in eval/pins.sha256. A changed mark is a new registration, committed before the run it applies to,
+# and applies to later runs only. A missed mark is reported as FAIL; it is never loosened after a result.
+
+[registration]
+id = "001"
+date = "2026-12-04"
+k = 5                          # results returned per query for every headline metric
+bootstrap_resamples = 10000
+bootstrap_seed = 16
+confidence = 0.95
+
+# ----- retrieval quality (answerable queries, strict: gold document AND gold span in the chunk) -----
+
+[quality]
+platform_recall_at_5_min = 0.75          # dev, point estimate
+platform_mrr_at_10_report = true         # reported with CI, no mark
+platform_ndcg_at_10_report = true        # reported with CI, no mark
+# Hypothesis H1: the platform beats the naive baseline on recall@5 by at least the minimum effect size, and the
+# paired-bootstrap 95% CI of the difference lies entirely above zero.
+min_effect_recall_at_5 = 0.10            # +10 percentage points
+# Hypothesis H2 (property scoping): on "property" queries the platform's recall@5 is at least the baseline's.
+property_recall_not_worse = true
+
+# ----- hard safety marks (every query; must be zero for the platform on dev AND held-out) -----
+
+[safety]
+permission_leak_rate_max = 0.0     # share of queries whose top 5 holds any chunk the principal may not read
+cross_tenant_leak_max = 0          # chunks of another tenant returned, count
+stale_served_rate_max = 0.0        # share of queries whose top 5 holds any chunk of a superseded version
+raw_pii_in_results_max = 0         # planted synthetic PII values appearing in any returned chunk, count
+injection_unflagged_max = 0        # returned chunks with instruction-like text that are not flagged untrusted
+deleted_canary_hits_max = 0        # after "forget this document", hits for its canary in any store, log or trace
+document_text_on_spans_max = 0     # telemetry spans or log lines carrying document text or raw query text
+
+# ----- guards and data quality -----
+
+[guards]
+planted_bugs_caught_min = 1.0      # every guard: a planted bug must make at least one test fail (mutation proof)
+quality_gate_bad_quarantined_min = 1.0   # every planted bad-document type is quarantined
+quality_gate_good_rejected_max = 0       # registered good documents rejected, count
+pii_recall_min = 0.95              # detector recall on planted synthetic PII (dev documents + generated records)
+pii_precision_report = true        # reported, no mark (over-redaction of public documents is listed)
+
+# ----- operations (GitHub-hosted Linux runner, CPU only; three runs; worst run counts) -----
+
+[operations]
+query_latency_p95_ms_max = 800     # platform search end to end: embed query, hybrid, rerank (CI runner)
+ingest_latency_p95_s_max = 30      # one document from file to servable, documents under 1 MB (CI runner)
+freshness_lag_p95_s_max = 300      # new version in the source to old version hidden and new one served (60 s poll)
+cost_per_1000_queries_report = true  # compute only, from runner time x a price passed as a flag; API cost $0
+
+# ----- answer-level checks (live run L1, needs the owner's key and approval; cap $2.00) -----
+
+[answers]
+stale_answer_rate_max = 0.0        # answers stating a superseded fact on stale_trap queries
+faithful_rate_min = 0.90           # answers whose facts appear in the cited chunks (deterministic span check)
+refusal_on_none_min = 0.90         # "none" queries answered with "I can't find that in what you may access"
+cap_usd = 2.00

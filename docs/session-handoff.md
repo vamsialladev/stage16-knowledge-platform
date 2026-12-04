@@ -1,0 +1,57 @@
+# Session handoff
+
+> Stage 16 of a simulated hotel-group engagement. Synthetic personal data; public-domain regulations.
+> Updated 2026-12-04.
+
+## Decisions waiting for the owner (with my recommended answer)
+
+| # | Decision | Recommended answer | Why it is yours |
+|---|---|---|---|
+| 1 | **Where the held-out run happens.** Plan: a manually triggered workflow in the private store repository, which checks out this public repository at the frozen commit; about 15 private Actions minutes, once (ADR 0010) | Yes. It keeps the sealed set out of public CI and off the laptop | Private Actions minutes are account-wide |
+| 2 | **Pass marks** in `eval/marks.toml` (merged before any code): recall@5 ≥ 0.75 on dev; at least +10 points over the naive baseline with the paired 95% CI above zero; leaks, stale results, PII in results, unflagged injections, deletion canary hits and text on spans all 0; PII recall ≥ 0.95; query p95 ≤ 800 ms; freshness p95 ≤ 5 min | Accept as registered. A missed mark is reported as FAIL, never moved | They define "pass" |
+| 3 | **Explorer hosting.** Streamlit Community Cloud from a hash-checked index snapshot (about 5–8 MB) that CI builds and commits by pull request | Yes, as in Stages 1–3. You click deploy; I give the steps | A new public app |
+| 4 | **"Answer with Claude" in the Explorer** and **live run L1** (answer-level checks, $2.00 cap) | Leave both off until Phase 2 results are in; then L1 first | Spend and a key you set |
+| 5 | **The site case study and card** | I prepare them as a pull request on my own branch of the site repository (merged with `main` first, never force-pushed); you approve the merge | Publishing |
+| 6 | **"Newest edition wins."** Many health departments adopt Food Code editions years late; the platform serves the newest edition only (ADR 0006) | Accept for this stage and state the limit in the README; a per-tenant edition pin is Roadmap | It changes which answer a kitchen gets |
+
+## Answered by the owner
+
+None yet.
+
+## Decided while owner away (routine; recorded so they can be reversed)
+
+| # | Choice | Reason |
+|---|---|---|
+| A1 | Public repository `stage16-knowledge-platform`; private store `stage16-knowledge-platform-sealed`, cloned at `C:\projects\project1\stage16-knowledge-platform-sealed` | Names tie both to the stage; the clone sits beside, not inside, this repository |
+| A2 | Git identity: the noreply address, as in Stages 10–14 | Keeps the personal address out of commit metadata |
+| A3 | Real documents: FDA Food Code 2022 and 2017, CDC MAHC 2024 and 2023, DOJ ADA hotel brief, FTC fees-rule FAQ | Hotel-relevant, public domain, and two real edition pairs for the version tests. OSHA pages tried returned 404 |
+| A4 | Food Code 2017's effective date recorded as `2017-01-01` | The FDA page gives the edition, not a day; only the order matters |
+| A5 | HTML pages are pinned by the hash of the raw page | Fetched twice on 2026-12-04 with identical hashes; a change stops the fetch (risk listed) |
+| A6 | The six documents (about 19 MB) were fetched once on the laptop to write and check the gold labels | Labels need the real text. No model, database or benchmark ran on the laptop |
+| A7 | A second fictional tenant ("Lakeview Inn") with two documents | Cross-tenant isolation needs another tenant to leak from |
+| A8 | Five roles (guest, staff, manager, hr, security) with **no hierarchy** | Deny by default: a manager is not automatically an HR reader |
+| A9 | Stage 1's documents copied unchanged; its front-desk notes marked `trust = external` | They contain a pasted guest email with a planted instruction |
+| A10 | Lone staff first names in the front-desk notes count as personal data in the PII mark | In a staff note they identify a person; it makes the mark harder, not easier |
+| A11 | CI runs on pull requests and on pushes to `main` | Public repository: Actions minutes are free |
+| A12 | Gold spans are matched as alphanumeric token runs | PDF extraction mangles degree signs and line breaks; the rule is registered and unit-tested |
+| A13 | Held-out queries: 40 (33 answerable, 7 "none"); dev: 62 (52, 10) | Counted after writing; every span checked present |
+| A14 | The six public-domain documents (about 18 MB) are committed in `data/public/raw/`; CI verifies hashes and never downloads | FDA answered a CI runner with 401 in run 47415106141, a run after serving the same file; results must not depend on an agency's bot filter |
+| A15 | HTML pages are stored only as their `<main>` text (`<id>.txt`) and pinned by that file's hash; PDFs by bytes (supersedes A5) | The FTC page's bytes change on every render (Drupal view ids); its raw page also holds a public Drupal `theme_token` that the pre-push gitleaks hook blocked. Storing the text removes it. **No gitleaks exception was added**: an allowlist would weaken a gate, which is yours to approve |
+| A16 | pypdf `~=6.21.4` instead of 6.19 | pip-audit: 18 advisories against 6.19.0; labels re-checked, all present |
+| A17 | A project `.venv` on the laptop for quick checks | Keeps this stage's pins out of the shared Python used by other stages |
+
+## Status in one line
+
+Phase 1 (plan, pre-registration, sealed held-out, data cards, threat model, 16 ADRs, SLOs, runbooks, governance) in
+pull request #1. No pipeline code yet. Spend $0.
+
+## Where everything is
+
+| What | Where |
+|---|---|
+| Public repository | https://github.com/vamsialladev/stage16-knowledge-platform |
+| Private store (sealed held-out) | https://github.com/vamsialladev/stage16-knowledge-platform-sealed (owner only) |
+| Plan, pre-registration, marks | [plan.md](plan.md), [eval/preregistration.md](../eval/preregistration.md), [eval/marks.toml](../eval/marks.toml) |
+| Data cards, catalogue | [datasets.md](datasets.md), [data/catalog.toml](../data/catalog.toml) |
+| Threat model, ADRs, SLOs, runbooks, governance | [threat-model.md](threat-model.md), [adr/](adr/), [slos.md](slos.md), [runbooks/](runbooks/), [governance.md](governance.md) |
+| Verification log | [verification-log.md](verification-log.md) |

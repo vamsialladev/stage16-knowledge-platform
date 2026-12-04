@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+# "bash" makes every step run with "bash -eo pipefail", so a failing command at the start of a pipe
+# (pytest | tee) fails the step. The Lint job proves it on every run (from Stage 12).
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: A failing command inside a pipe fails the step (pipefail is on)
+        run: |
+          if (false | cat); then
+            echo "pipefail is OFF: a failing command in a pipe would be hidden"
+            exit 1
+          fi
+          echo "pipefail is on"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Tests with coverage (full output kept as an artifact)
+        run: pytest --cov --cov-report=term-missing -v 2>&1 | tee pytest-output.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pytest-output
+          path: pytest-output.txt
+
+  registration:
+    name: Registration and sealed set
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: No held-out file in the tree; pre-registered files match eval/pins.sha256
+        run: python scripts/check_sealed.py
+
+  labels:
+    name: Gold labels (real documents)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt
+      - name: The six committed public documents match their pinned SHA-256 (no download in CI)
+        run: python scripts/fetch_corpus.py
+      - name: Every dev gold span is present in its document
+        run: python scripts/check_gold.py eval/queries_dev.jsonl
+      - name: Keep any document whose hash changed, for diagnosis (public-domain files)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mismatched-documents
+          path: data/public/raw/*.mismatch
+          if-no-files-found: ignore
+
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Known vulnerabilities in the installed dependencies
+        run: pip-audit
+
+  links:
+    name: Link check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every link in the Markdown files resolves (lychee.toml lists the exclusions)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml './**/*.md'
+          fail: true

@@ -1,0 +1,18 @@
+# Link check (CI job "Link check"). A broken link fails the job.
+exclude = [
+    # The private store repository answers 404 to an anonymous checker.
+    '^https://github\.com/vamsialladev/stage16-knowledge-platform-sealed(/|$)',
+    # LinkedIn answers automated checkers with status 999 (seen in Stage 12).
+    '^https://www\.linkedin\.com/',
+    # Two agency licence pages refuse automated checkers from CI (CDC 403, FDA 404 on 2026-12-04, run 47413810430)
+    # but load in a browser; both were read by hand that day and are quoted in docs/datasets.md.
+    '^https://www\.cdc\.gov/other/agencymaterials\.html$',
+    '^https://www\.fda\.gov/about-fda/about-website/website-policies$',
+    '^http://localhost',
+    '^http://127\.0\.0\.1',
+]
+exclude_path = ["results"]
+max_retries = 2
+timeout = 20
+accept = ["200..=299", "429"]
+no_progress = true

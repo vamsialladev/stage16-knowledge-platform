@@ -12,9 +12,10 @@ sealed/
 *heldout*.jsonl
 *held_out*.jsonl
 
-# Public documents: downloaded by scripts/fetch_corpus.py and checked against pinned SHA-256 hashes.
-# The manifest (licences, URLs, hashes) is committed; the files are not.
-data/public/raw/
+# Public documents: committed (public domain) in data/public/raw/ and checked against the pinned SHA-256 hashes in
+# the manifest. The agencies' servers refused CI runners intermittently (FDA 401 in run 47415106141), so CI never
+# downloads them. A re-download that does not match is moved aside as *.mismatch, which is never committed.
+data/public/raw/*.mismatch
 data/public/cache/
 models/
 *.onnx
