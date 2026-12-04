@@ -63,6 +63,7 @@ def poll_once(
     known: dict[str, str],
     today: date,
     name_finder: pii.NameFinder | None = None,
+    chunker: str = "structure",
 ) -> list[IngestResult]:
     tenants = catalog.load_tenants()
     results: list[IngestResult] = []
@@ -73,6 +74,7 @@ def poll_once(
             item.path.suffix,
             store,
             tenants,
+            chunker=chunker,
             name_finder=name_finder,
             source_uri=item.path.name,
         )

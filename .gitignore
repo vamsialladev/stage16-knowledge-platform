@@ -19,6 +19,8 @@ data/public/raw/*.mismatch
 data/public/cache/
 models/
 *.onnx
+# Passage vectors cached between evaluation runs (eval/vector_cache.py); kept in an Actions cache, never committed
+vector-cache/
 
 # Private notes, never committed (portfolio rule)
 brand-content/
