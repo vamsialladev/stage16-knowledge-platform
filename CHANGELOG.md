@@ -50,6 +50,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `Dockerfile` (non-root), compose stack with the API and Jaeger, and a "Container (API)" CI job.
 - Planted bugs for key binding (property, role), admin-only routes, query text on spans and forget clearing the
   cache: 38 in all.
+- Dev evaluation (M3): registered metrics (`eval/metrics.py`), bootstrap and exact zero-rate bounds
+  (`eval/stats.py`), the naive baseline B0 (`eval/baseline.py`), a passage-vector cache (`eval/vector_cache.py`) and
+  `scripts/eval_dev.py` (B0, the platform and four ablations, three runs, report per run); a "Dev evaluation (real
+  models)" CI job. `load_corpus.py --chunker fixed` loads the chunking ablation.
 
 ### Changed
 

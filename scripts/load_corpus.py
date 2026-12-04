@@ -51,6 +51,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--ner", action="store_true", help="add the NER name finder (needs requirements-platform)")
     parser.add_argument("--today", type=date.fromisoformat, default=date.today())
+    parser.add_argument(
+        "--chunker", choices=["structure", "fixed"], default="structure", help="fixed = the chunking ablation"
+    )
     args = parser.parse_args(argv)
 
     dsn = os.environ.get("KP_DATABASE_URL", "")
@@ -66,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
         store.reset()
         started = time.perf_counter()
         results = connectors.poll_once(
-            connectors.FolderConnector(), store, {}, args.today, ner.find_names if args.ner else None
+            connectors.FolderConnector(), store, {}, args.today, ner.find_names if args.ner else None, args.chunker
         )
         seconds = time.perf_counter() - started
         problems = check(store)

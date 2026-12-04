@@ -211,6 +211,61 @@ jobs:
             search-smoke.txt
             verify-forget.txt
 
+  dev-eval:
+    name: Dev evaluation (real models)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17
+        env:
+          POSTGRES_DB: kp
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      KP_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kp
+      KP_FIXED_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kp_fixed
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-platform.txt -r requirements-dev.txt
+      - name: The committed public documents match their pins
+        run: python scripts/fetch_corpus.py
+      - name: Load the platform (structure-aware chunks) and the fixed-chunk ablation into two databases
+        run: |
+          PGPASSWORD=postgres createdb -h localhost -U postgres kp_fixed
+          python scripts/load_corpus.py --ner 2>&1 | tee load-structure.txt
+          KP_DATABASE_URL="$KP_FIXED_DATABASE_URL" python scripts/load_corpus.py --ner --chunker fixed 2>&1 | tee load-fixed.txt
+      - name: Cache the two open models (FastEmbed downloads them once)
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: fastembed-${{ hashFiles('config/platform.toml', 'requirements.txt') }}
+      - name: Cache passage vectors from earlier runs (the model's own output, keyed by model and text)
+        uses: actions/cache@v6
+        with:
+          path: vector-cache
+          key: vectors-${{ hashFiles('config/platform.toml', 'requirements.txt') }}-${{ github.run_id }}
+          restore-keys: vectors-${{ hashFiles('config/platform.toml', 'requirements.txt') }}-
+      - name: B0, the platform and four ablations on the 62 dev queries, three runs, scored by the oracle
+        run: >-
+          python scripts/eval_dev.py --runs 3 --vector-cache vector-cache/vectors.sqlite
+          --label "dev-${{ github.run_id }}" 2>&1 | tee eval-dev.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: dev-eval-report
+          path: |
+            results/dev/
+            load-*.txt
+            eval-dev.txt
+
   mutation-proof:
     name: Planted-bug proofs
     runs-on: ubuntu-latest
