@@ -40,6 +40,16 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Parity tests: Postgres and the in-memory backend rank every dev query the same; search over Postgres returns no
   chunk the independent oracle calls a leak or stale.
 - Planted bugs for each SQL access condition, the stale filter, the post-check, the in-memory filter and both caches.
+- API v1 (FastAPI, `src/kplatform/api.py`, contract in `docs/openapi.json`): search, citations, ingest, forget,
+  status and lineage. Tenant-bound keys stored as hashes (`config/keys.toml`, values from `KP_KEY_*`), constant-time
+  checks, identical 401s, per-key rate limits, admin keys separate from app keys (`keys.py`).
+- Traces (`telemetry.py`): an attribute allow-list, the query only as a salted SHA-256, one child span per search
+  stage; exported to Jaeger in the compose stack.
+- `scripts/verify_forget.py`: plants a canary document, forgets it through the API and checks every table, the
+  cache, spans and log lines (three runs in CI).
+- `Dockerfile` (non-root), compose stack with the API and Jaeger, and a "Container (API)" CI job.
+- Planted bugs for key binding (property, role), admin-only routes, query text on spans and forget clearing the
+  cache: 38 in all.
 
 ### Changed
 
