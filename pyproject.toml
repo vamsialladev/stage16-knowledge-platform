@@ -21,7 +21,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 "scripts/*" = ["S603", "S607"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["kplatform", "scripts", "eval"]
+known-first-party = ["kplatform", "scripts", "eval", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

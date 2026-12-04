@@ -49,12 +49,17 @@ None yet.
 | A25 | "Current" = newest effective date that is not in the future, recomputed in the ingest transaction and on every poll | A version dated tomorrow becomes current within one poll interval (60 s) of midnight |
 | A26 | Store and NER tests run against a Postgres 17 + pgvector 0.8.7 service container in CI (password `postgres`, localhost only, not a secret); the laptop skips them | Plan section 8 and the standing order: no Docker stacks on the laptop without "machine is free" |
 | A27 | The NER name model runs on every tenant document and never on the six public government documents; the rules (emails, phones, cards, cue-word names) run on all | With the model on, the Food Code 2022 lost 611 words, led by "Listeria" (85), journal abbreviations and citation authors (CI run 47424697749). Those names are already published; removing them protects no one and hurts food-safety search. Reversible: one line in `pipeline.names_for` |
+| A28 | Queries get BGE's published retrieval instruction ("Represent this sentence for searching relevant passages: "); passages get none. In `config/platform.toml`, so it can be tuned on dev only | The model card recommends it for short queries against passages; FastEmbed's own description says prefixes are "not so necessary". Measured on dev in M3 (with and without), frozen before held-out |
+| A29 | pgvector HNSW index with `hnsw.iterative_scan = strict_order` and `ef_search = 100` for the vector leg | Pre-filtering with HNSW can return fewer than 50 rows when the access filter is selective (ADR 0004 trade-off). The parity test compares Postgres with an exact NumPy scan on every dev query |
+| A30 | Search results cached 60 s per (query hash, principal, mode, k); query vectors cached by hash; both cleared on every ingest, refresh and forget | Repeated Explorer queries; no query text kept as a key. The 60 s expiry bounds staleness under the 5-minute freshness mark even if a clear were missed |
+| A31 | PII recall is 92.0% with NER on the 200 generated records (seed 16), below the 0.95 mark. Any detector work is tuned on a **new** generated set (seed 17) only; seed 16 is scored again once, at M3, and reported whatever it shows | Seed 16 has been seen, so tuning on it would flatter the score. Honest limit: both seeds share templates, so seed 17 is a weak hold-out |
 
 ## Status in one line
 
 Phase 1 merged (pull request #1, `574f49b`); M1 part 1, the ingest pipeline, merged (pull request #2, `47ff39d`);
-nine CI checks required on `main`. M1 part 2 (Postgres store, versions, NER, folder watcher, docker-compose) in pull
-request #3. Spend $0.
+nine CI checks required on `main`. M1 part 2 (Postgres store, versions, NER, folder watcher, docker-compose) merged
+(pull request #3, `0a3af54`). M2 part 1, the retrieval core, in pull request #4; the API, traces and deletion proof
+come next. PII recall with NER is 92.0%, below the 0.95 mark (A31). Spend $0.
 
 ## Where everything is
 

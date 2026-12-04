@@ -1,6 +1,10 @@
-# Runtime core: the ingest pipeline (no database, no model). Pinned with ~= (patch updates only).
-# The database, model and API pins arrive with the store and retrieval work, in their own file.
+# Runtime core: the ingest pipeline and search (what the free Explorer host installs; no database, no NER model).
+# Pinned with ~= (patch updates only). The database and NER pins are in requirements-platform.txt.
 # 6.21.4: pip-audit listed 18 advisories against 6.19.0, the last fixed in 6.21.4 (CI run 47413810430).
 pypdf~=6.21.4
 # Lineage events are validated against schemas/lineage-event.json (ADR 0016).
 jsonschema~=4.26.0
+# Search: vectors for the in-memory backend, and the two open models on CPU through ONNX Runtime (ADR 0013).
+# Models are downloaded on first use (CI, the container, the Explorer host); never on the laptop (plan section 8).
+numpy~=2.5.5
+fastembed~=0.9.1

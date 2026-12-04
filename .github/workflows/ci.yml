@@ -140,7 +140,7 @@ jobs:
         run: python scripts/fetch_corpus.py
       - name: All 29 documents through the pipeline, structure-aware chunks, rules only
         run: python scripts/ingest_corpus.py 2>&1 | tee ingest-structure.txt
-      - name: The same with the NER name finder (planted PII and over-redaction on the public documents)
+      - name: The same with the NER name finder (tenant documents only; planted PII and public-document checks)
         run: python scripts/ingest_corpus.py --ner 2>&1 | tee ingest-structure-ner.txt
       - name: The same with the baseline's fixed windows
         run: python scripts/ingest_corpus.py --chunker fixed 2>&1 | tee ingest-fixed.txt
@@ -150,6 +150,13 @@ jobs:
           python scripts/pii_eval.py --ner 2>&1 | tee pii-ner.txt
       - name: Load everything into Postgres + pgvector; one current version per family, as the oracle says
         run: python scripts/load_corpus.py --ner 2>&1 | tee load-corpus.txt
+      - name: Cache the two open models (downloaded by FastEmbed; file hashes are logged by the next step)
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: fastembed-${{ hashFiles('config/platform.toml', 'requirements.txt') }}
+      - name: Real models; every dev query in every mode against Postgres; no leak, no stale version (oracle)
+        run: python scripts/search_smoke.py 2>&1 | tee search-smoke.txt
       - name: docker-compose file is valid
         run: POSTGRES_PASSWORD=placeholder docker compose config --quiet
       - uses: actions/upload-artifact@v7
@@ -159,9 +166,11 @@ jobs:
           path: |
             results/ingest/
             results/pii/
+            results/search/
             ingest-*.txt
             pii-*.txt
             load-corpus.txt
+            search-smoke.txt
 
   mutation-proof:
     name: Planted-bug proofs

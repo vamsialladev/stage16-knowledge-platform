@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
 from datetime import date
 
 import pytest
@@ -14,16 +13,6 @@ from kplatform.store import PgStore, is_local_dsn
 TENANTS = catalog.load_tenants()
 ENTRIES = {raw["id"]: raw for raw in catalog.load_entries()}
 TODAY = date(2026, 12, 4)
-
-
-@pytest.fixture
-def store(pg_dsn: str) -> Iterator[PgStore]:
-    db = PgStore(pg_dsn)
-    db.init_schema()
-    db.reset()
-    yield db
-    db.reset()
-    db.close()
 
 
 def load(db: PgStore, doc_id: str, today: date = TODAY, **overrides: object):

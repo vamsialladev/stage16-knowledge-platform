@@ -43,6 +43,9 @@ CREATE TABLE IF NOT EXISTS chunks (
     UNIQUE (doc_id, ordinal)
 );
 CREATE INDEX IF NOT EXISTS chunks_access ON chunks (tenant, is_current);
+-- Approximate nearest neighbours for cosine distance; queries use iterative scan so the access filter cannot cut
+-- the result short (ADR 0004).
+CREATE INDEX IF NOT EXISTS chunks_embedding ON chunks USING hnsw (embedding vector_cosine_ops);
 
 -- Keyword statistics for BM25 computed in SQL (k1 = 1.2, b = 0.75).
 CREATE TABLE IF NOT EXISTS chunk_terms (

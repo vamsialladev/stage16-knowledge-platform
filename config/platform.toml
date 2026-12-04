@@ -1,0 +1,25 @@
+# Platform configuration (pre-registration 001, section 1). May be tuned on dev queries only; frozen, with its
+# SHA-256 written to the verification log, before the held-out run. Starting values are the registered ones.
+
+[chunking]
+strategy = "structure"   # "fixed" is the baseline and an ablation
+cap = 1200               # characters per structure-aware chunk
+
+[search]
+k = 5                    # results returned
+bm25_depth = 50          # keyword candidates (pre-filtered)
+vector_depth = 50        # vector candidates (pre-filtered)
+rrf_k = 60               # reciprocal rank fusion constant
+rerank_depth = 30        # fused candidates scored by the cross-encoder
+bm25_k1 = 1.2
+bm25_b = 0.75
+
+[models]
+embedding = "BAAI/bge-small-en-v1.5"           # FastEmbed loads the ONNX build Qdrant/bge-small-en-v1.5-onnx-Q
+embedding_dim = 384
+reranker = "Xenova/ms-marco-MiniLM-L-6-v2"     # ONNX of cross-encoder/ms-marco-MiniLM-L-6-v2 (Apache-2.0)
+# BGE's published instruction for short queries that retrieve passages (model card). Passages get no instruction.
+query_instruction = "Represent this sentence for searching relevant passages: "
+
+[watch]
+interval_seconds = 60

@@ -32,8 +32,19 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - NER name finder (spaCy `en_core_web_sm` 3.8.0, pinned wheel) and 200 generated synthetic records for PII recall.
 - `scripts/load_corpus.py`: the whole catalogue into Postgres, checked against the independent oracle.
 - `docker-compose.yml` (database), `.env.example`, `requirements-platform.txt`.
+- Retrieval core: the access rule as SQL inside both legs and as a separate post-check (`access.py`); BM25 with
+  statistics over the permitted chunks, in SQL and in Python; pgvector cosine search (HNSW, iterative scan);
+  reciprocal rank fusion; cross-encoder rerank; four modes for the ablations (`search.py`); the in-memory backend
+  (`memory.py`); FastEmbed wrappers for bge-small and the MiniLM cross-encoder with a hashed query-vector cache
+  (`models.py`); `config/platform.toml`.
+- Parity tests: Postgres and the in-memory backend rank every dev query the same; search over Postgres returns no
+  chunk the independent oracle calls a leak or stale.
+- Planted bugs for each SQL access condition, the stale filter, the post-check, the in-memory filter and both caches.
 
 ### Changed
+
+- The NER name model runs on tenant documents only; model-found names pass the same ordinary-word filter as the
+  rules (30,522 false names in the Food Code before the fix).
 
 - Public HTML pages are stored as their `<main>` text (`.txt`); the raw pages carried a token that secret scanners
   flag. No pinned hash changed.

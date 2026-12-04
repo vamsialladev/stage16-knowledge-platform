@@ -3,6 +3,7 @@ from __future__ import annotations
 import ipaddress
 import os
 import socket
+from collections.abc import Iterator
 from typing import Any
 from urllib.parse import urlparse
 
@@ -53,6 +54,19 @@ def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(socket, "getaddrinfo", getaddrinfo)
     monkeypatch.setattr(socket.socket, "connect", connect)
     monkeypatch.setattr(socket.socket, "connect_ex", connect_ex)
+
+
+@pytest.fixture
+def store(pg_dsn: str) -> Iterator[Any]:
+    """An empty Postgres store (schema created, every table emptied before and after)."""
+    from kplatform.store import PgStore
+
+    db = PgStore(pg_dsn)
+    db.init_schema()
+    db.reset()
+    yield db
+    db.reset()
+    db.close()
 
 
 @pytest.fixture
