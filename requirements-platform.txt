@@ -1,8 +1,13 @@
-# Heavy extras: the Postgres store and the NER name finder. Installed in CI and in the platform's container, never
-# on the free Explorer host or the laptop (plan section 8). Pinned with ~= (patch updates only).
+# Heavy extras: the Postgres store, the NER name finder and the API service. Installed in CI and in the platform's
+# container, never on the free Explorer host (plan section 8). Pinned with ~= (patch updates only).
 -r requirements.txt
 psycopg[binary]~=3.3.9
 spacy~=3.8.18
+# API v1 (ADR 0003) and traces without document text (ADR 0005).
+fastapi~=0.165.1
+uvicorn~=0.55.0
+opentelemetry-sdk~=1.46.0
+opentelemetry-exporter-otlp-proto-http~=1.46.0
 # en_core_web_sm 3.8.0 (MIT, spaCy >=3.8.0,<3.9.0), the release wheel pinned by the SHA-256 published on its
 # release page (github.com/explosion/spacy-models, tag en_core_web_sm-3.8.0); pip refuses a file that differs.
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85

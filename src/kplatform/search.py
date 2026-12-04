@@ -17,9 +17,10 @@ import hashlib
 import logging
 import time
 from collections import OrderedDict
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
-from typing import Protocol
+from typing import Any, Protocol
 
 from kplatform import access, ranking
 from kplatform.access import DocAccess, Principal
@@ -108,7 +109,9 @@ class Searcher:
         cache_ttl_s: float = 60.0,
         clock: Callable[[], float] = time.monotonic,
         incident: Callable[[dict], None] = _log_incident,
+        stage: Callable[[str], AbstractContextManager[Any]] = lambda name: nullcontext(),
     ) -> None:
+        self.stage = stage
         self.backend = backend
         self.embedder = embedder
         self.reranker = reranker
@@ -141,6 +144,13 @@ class Searcher:
             self.cache.popitem(last=False)
         return result
 
+    @contextmanager
+    def _timed(self, name: str, timings: dict[str, float]) -> Iterator[None]:
+        mark = time.perf_counter()
+        with self.stage(name):
+            yield
+        timings[name] = (time.perf_counter() - mark) * 1000
+
     def _search(self, query: str, who: Principal, mode: str, k: int) -> Result:
         use_keyword, use_vector, use_rerank = MODES[mode]
         cfg = self.config
@@ -150,41 +160,37 @@ class Searcher:
         keyword: list[int] = []
         terms = ranking.query_terms(query)
         if use_keyword and terms:
-            keyword = [
-                cid for cid, _ in self.backend.keyword(terms, who, depth=cfg.bm25_depth, k1=cfg.bm25_k1, b=cfg.bm25_b)
-            ]
-        timings["keyword"] = (time.perf_counter() - started) * 1000
+            with self._timed("keyword", timings):
+                found = self.backend.keyword(terms, who, depth=cfg.bm25_depth, k1=cfg.bm25_k1, b=cfg.bm25_b)
+                keyword = [cid for cid, _ in found]
 
         vector: list[int] = []
         if use_vector and query.strip():
-            mark = time.perf_counter()
-            query_vector = self.embedder.embed_query(query)
-            timings["embed"] = (time.perf_counter() - mark) * 1000
-            mark = time.perf_counter()
-            vector = [cid for cid, _ in self.backend.vector(query_vector, who, depth=cfg.vector_depth)]
-            timings["vector"] = (time.perf_counter() - mark) * 1000
+            with self._timed("embed", timings):
+                query_vector = self.embedder.embed_query(query)
+            with self._timed("vector", timings):
+                vector = [cid for cid, _ in self.backend.vector(query_vector, who, depth=cfg.vector_depth)]
 
         legs = [leg for leg, used in ((keyword, use_keyword), (vector, use_vector)) if used]
-        fused = [cid for cid, _ in ranking.rrf(legs, cfg.rrf_k)] if len(legs) > 1 else (legs[0] if legs else [])
+        with self._timed("fuse", timings):
+            fused = [cid for cid, _ in ranking.rrf(legs, cfg.rrf_k)] if len(legs) > 1 else (legs[0] if legs else [])
 
         scores: dict[int, float] = {}
         if use_rerank and self.reranker is not None and fused:
             candidates = fused[: cfg.rerank_depth]
-            rows = self.backend.rows(candidates)
-            mark = time.perf_counter()
-            for cid, score in zip(
-                candidates, self.reranker.score(query, [rows[cid].embed_text() for cid in candidates]), strict=True
-            ):
-                scores[cid] = score
-            timings["rerank"] = (time.perf_counter() - mark) * 1000
+            with self._timed("rerank", timings):
+                rows = self.backend.rows(candidates)
+                texts = [rows[cid].embed_text() for cid in candidates]
+                scores = dict(zip(candidates, self.reranker.score(query, texts), strict=True))
             fused_pos = {cid: pos for pos, cid in enumerate(fused)}
             order = sorted(candidates, key=lambda cid: (-scores[cid], fused_pos[cid]))
         else:
             order = list(fused)
 
         top = order[:k]
-        rows = self.backend.rows(top)
-        kept_hits = self._post_check(top, rows, who)
+        with self._timed("post_check", timings):
+            rows = self.backend.rows(top)
+            kept_hits = self._post_check(top, rows, who)
         hits = [
             Hit(
                 rank=rank,

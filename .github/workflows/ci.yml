@@ -71,6 +71,8 @@ jobs:
       - run: pip install -r requirements-platform.txt -r requirements-dev.txt
       - name: Tests with coverage, Postgres and the NER model included (full output kept as an artifact)
         run: pytest --cov --cov-report=term-missing -v 2>&1 | tee pytest-output.txt
+      - name: The committed API contract (docs/openapi.json) matches the code
+        run: python scripts/export_openapi.py --check
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -135,7 +137,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements*.txt
-      - run: pip install -r requirements-platform.txt
+      - run: pip install -r requirements-platform.txt -r requirements-dev.txt
       - name: The committed public documents match their pins
         run: python scripts/fetch_corpus.py
       - name: All 29 documents through the pipeline, structure-aware chunks, rules only
@@ -150,15 +152,6 @@ jobs:
           python scripts/pii_eval.py --ner 2>&1 | tee pii-ner.txt
       - name: Load everything into Postgres + pgvector; one current version per family, as the oracle says
         run: python scripts/load_corpus.py --ner 2>&1 | tee load-corpus.txt
-      - name: Cache the two open models (downloaded by FastEmbed; file hashes are logged by the next step)
-        uses: actions/cache@v6
-        with:
-          path: models
-          key: fastembed-${{ hashFiles('config/platform.toml', 'requirements.txt') }}
-      - name: Real models; every dev query in every mode against Postgres; no leak, no stale version (oracle)
-        run: python scripts/search_smoke.py 2>&1 | tee search-smoke.txt
-      - name: docker-compose file is valid
-        run: POSTGRES_PASSWORD=placeholder docker compose config --quiet
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -166,11 +159,57 @@ jobs:
           path: |
             results/ingest/
             results/pii/
-            results/search/
             ingest-*.txt
             pii-*.txt
             load-corpus.txt
+
+  # Split from Ingest after run 47427719755: embedding all 7,811 chunks took 1,012 s and the job 28 of its 30 minutes.
+  search:
+    name: Search and forget (real models)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17
+        env:
+          POSTGRES_DB: kp
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      KP_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kp
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-platform.txt -r requirements-dev.txt
+      - name: The committed public documents match their pins
+        run: python scripts/fetch_corpus.py
+      - name: Load everything into Postgres + pgvector (as in the Ingest job)
+        run: python scripts/load_corpus.py --ner 2>&1 | tee load-corpus.txt
+      - name: Cache the two open models (downloaded by FastEmbed; file hashes are logged by the next step)
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: fastembed-${{ hashFiles('config/platform.toml', 'requirements.txt') }}
+      - name: Real models; every dev query in every mode against Postgres; no leak, no stale version (oracle)
+        run: python scripts/search_smoke.py 2>&1 | tee search-smoke.txt
+      - name: Forget end to end, three runs (canary in every table, cache, span and log line; S6)
+        run: python scripts/verify_forget.py --runs 3 2>&1 | tee verify-forget.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: search-report
+          path: |
+            results/search/
+            results/forget/
+            load-corpus.txt
             search-smoke.txt
+            verify-forget.txt
 
   mutation-proof:
     name: Planted-bug proofs
@@ -205,6 +244,33 @@ jobs:
             mutation-report.md
             mutation-report.json
             mutation-output.txt
+
+  container:
+    name: Container (API)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Throwaway values for this run only (random, never stored)
+        run: |
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+          echo "KP_KEY_A_GUEST_APP=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - name: docker-compose file is valid
+        run: docker compose config --quiet
+      - name: Build the API image and start the stack (database, API, trace viewer)
+        run: docker compose up -d --build --wait db api jaeger
+      - name: Health without a key, 401 without a key, a search with a bound key
+        run: |
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8000/v1/health && break; sleep 2; done
+          body='{"query":"pool hours","property":"beach-resort","role":"guest"}'
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8000/v1/search \
+            -H 'Content-Type: application/json' -d "$body")
+          test "$code" = 401
+          curl -fsS -X POST http://127.0.0.1:8000/v1/search -H "Authorization: Bearer $KP_KEY_A_GUEST_APP" \
+            -H 'Content-Type: application/json' -d "$body"
+      - name: API log on failure
+        if: failure()
+        run: docker compose logs api
 
   dependency-audit:
     name: Dependency audit

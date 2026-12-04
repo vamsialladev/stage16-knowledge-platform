@@ -33,6 +33,30 @@ def test_model_files_are_hashed(monkeypatch: pytest.MonkeyPatch, tmp_path: Path)
     assert list(files) == ["m/model.onnx"] and len(files["m/model.onnx"]) == 64
 
 
+def test_linked_model_files_are_hashed_by_their_bytes(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """The Hugging Face cache links snapshots/<rev>/model.onnx to a content-named blob (CI run 47427719755)."""
+    monkeypatch.setenv("KP_MODEL_DIR", str(tmp_path))
+    blob = tmp_path / "m" / "blobs" / "abc123"
+    blob.parent.mkdir(parents=True)
+    blob.write_bytes(b"onnx")
+    link = tmp_path / "m" / "snapshots" / "rev" / "model.onnx"
+    link.parent.mkdir(parents=True)
+    try:
+        link.symlink_to(blob)
+    except OSError:
+        pytest.skip("this machine does not allow symbolic links (Windows without developer mode)")
+    files = search_smoke.model_files()
+    assert list(files) == ["m/snapshots/rev/model.onnx"]
+    assert files["m/snapshots/rev/model.onnx"] == search_smoke.hashlib.sha256(b"onnx").hexdigest()
+
+
+def test_the_timed_embedder_separates_model_time() -> None:
+    timed = search_smoke.TimedEmbedder(HashEmbedder())
+    vectors = timed.embed_passages(["pool hours", "late checkout"])
+    assert len(vectors) == 2 and timed.texts == 2 and timed.chars == 23 and timed.seconds >= 0
+    assert timed.embed_query("pool") == HashEmbedder().embed_query("pool")
+
+
 def test_a_remote_database_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("KP_DATABASE_URL", "postgresql://u:p@db.example.com/kp")
     assert search_smoke.main([]) == 2

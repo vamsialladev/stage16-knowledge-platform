@@ -300,6 +300,95 @@ class PgStore:
         self.conn.commit()
         return {row[0]: DocAccess(row[1], tuple(row[2]), tuple(row[3]), row[4], bool(row[5])) for row in found}
 
+    # ----- reads for the API -----
+
+    def citations(self, doc_ids: Any) -> dict[str, dict]:
+        """What an app needs to cite a result: family, edition, effective date, source, classification, trust."""
+        ids = list(doc_ids)
+        if not ids:
+            return {}
+        with self.conn.cursor() as cur:
+            cur.execute(
+                "SELECT doc_id, family, version_id, effective, source, classification, trust FROM documents"
+                " WHERE doc_id = ANY(%s)",
+                (ids,),
+            )
+            found = cur.fetchall()
+        self.conn.commit()
+        return {
+            r[0]: {
+                "family": r[1],
+                "version_id": r[2],
+                "effective": r[3].isoformat(),
+                "source": r[4],
+                "classification": r[5],
+                "trust": r[6],
+            }
+            for r in found
+        }
+
+    def status(self, doc_id: str) -> dict | None:
+        """Indexed, quarantined or forgotten, with ids, dates, counts and reason codes only."""
+        with self.conn.cursor() as cur:
+            cur.execute(
+                "SELECT d.version_id, d.tenant, d.family, d.effective, d.is_current, d.chunker, d.warnings,"
+                " d.redactions, (SELECT count(*) FROM chunks c WHERE c.doc_id = d.doc_id),"
+                " (SELECT count(*) FROM chunks c WHERE c.doc_id = d.doc_id AND c.embedding IS NULL)"
+                " FROM documents d WHERE d.doc_id = %s",
+                (doc_id,),
+            )
+            doc = cur.fetchone()
+            cur.execute("SELECT reasons, quarantined_at, expires_at FROM quarantine WHERE doc_id = %s", (doc_id,))
+            held = cur.fetchone()
+            cur.execute("SELECT forgotten_at, reason FROM tombstones WHERE doc_id = %s", (doc_id,))
+            gone = cur.fetchone()
+        self.conn.commit()
+        if doc is not None:
+            return {
+                "doc_id": doc_id,
+                "state": "indexed",
+                "version_id": doc[0],
+                "tenant": doc[1],
+                "family": doc[2],
+                "effective": doc[3].isoformat(),
+                "current": bool(doc[4]),
+                "chunker": doc[5],
+                "warnings": list(doc[6]),
+                "redactions": doc[7],
+                "chunks": int(doc[8]),
+                "chunks_without_vector": int(doc[9]),
+            }
+        if held is not None:
+            return {
+                "doc_id": doc_id,
+                "state": "quarantined",
+                "reasons": list(held[0]),
+                "quarantined_at": held[1].isoformat(),
+                "expires_at": held[2].isoformat(),
+            }
+        if gone is not None:
+            return {"doc_id": doc_id, "state": "forgotten", "forgotten_at": gone[0].isoformat(), "reason": gone[1]}
+        return None
+
+    def lineage(self, doc_id: str) -> list[dict]:
+        with self.conn.cursor() as cur:
+            cur.execute("SELECT event FROM lineage_events WHERE doc_id = %s ORDER BY event_id", (doc_id,))
+            found = [row[0] for row in cur.fetchall()]
+        self.conn.commit()
+        return found
+
+    def family_of(self, doc_id: str) -> list[str]:
+        """Every stored version in the family of ``doc_id`` (empty if the id is unknown)."""
+        with self.conn.cursor() as cur:
+            cur.execute(
+                "SELECT doc_id FROM documents WHERE family = (SELECT family FROM documents WHERE doc_id = %s)"
+                " ORDER BY effective, doc_id",
+                (doc_id,),
+            )
+            found = [row[0] for row in cur.fetchall()]
+        self.conn.commit()
+        return found
+
     # ----- embeddings -----
 
     def embed_pending(self, embedder: Embedder, batch: int = 128) -> int:

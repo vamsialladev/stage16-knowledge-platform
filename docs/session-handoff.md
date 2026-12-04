@@ -53,13 +53,21 @@ None yet.
 | A29 | pgvector HNSW index with `hnsw.iterative_scan = strict_order` and `ef_search = 100` for the vector leg | Pre-filtering with HNSW can return fewer than 50 rows when the access filter is selective (ADR 0004 trade-off). The parity test compares Postgres with an exact NumPy scan on every dev query |
 | A30 | Search results cached 60 s per (query hash, principal, mode, k); query vectors cached by hash; both cleared on every ingest, refresh and forget | Repeated Explorer queries; no query text kept as a key. The 60 s expiry bounds staleness under the 5-minute freshness mark even if a clear were missed |
 | A31 | PII recall is 92.0% with NER on the 200 generated records (seed 16), below the 0.95 mark. Any detector work is tuned on a **new** generated set (seed 17) only; seed 16 is scored again once, at M3, and reported whatever it shows | Seed 16 has been seen, so tuning on it would flatter the score. Honest limit: both seeds share templates, so seed 17 is a weak hold-out |
+| A32 | FastAPI's own OpenTelemetry integration is switched off; the API makes its spans itself through `telemetry.py`'s attribute allow-list | FastAPI 0.165's built-in tracing crashed with OpenTelemetry 1.46 (`get_logger` signature) and puts `url.query` on spans, which would break S7 (no query text on spans). One allow-list is easier to prove than two |
+| A33 | `DELETE /v1/documents/{id}` forgets the whole family by default (ADR 0008); `scope=version` forgets one version and the newest remaining one becomes current (A24) | A deletion request is about content, and older editions usually hold the same personal data. The narrower option is explicit |
+| A34 | A "Container (API)" CI job builds the image and starts database + API + Jaeger 2.23.0 with throwaway random keys, then checks health, a 401 and a bound search; ports bind to 127.0.0.1 only | Proves the compose file and Dockerfile on every pull request without running Docker on the laptop (plan section 8) |
+| A35 | The embedding model is reported as what actually runs: FastEmbed's `BAAI/bge-small-en-v1.5` is Qdrant's quantized ONNX export (`Qdrant/bge-small-en-v1.5-onnx-Q`); the reranker is `Xenova/ms-marco-MiniLM-L-6-v2` (ONNX). File hashes are logged by `search_smoke.py` | The quantized build can score differently from the original PyTorch model; published scores for bge-small are not ours to quote |
+| A36 | The real-model search and the forget proof run in their own CI job ("Search and forget (real models)", 60 minutes); the Ingest job keeps parsing, PII and the Postgres load | The first real-model run took 28 of Ingest's 30 minutes (embedding: 1,012 s). The embed time is now split into model and database time to find the cost before tuning anything |
 
 ## Status in one line
 
 Phase 1 merged (pull request #1, `574f49b`); M1 part 1, the ingest pipeline, merged (pull request #2, `47ff39d`);
 nine CI checks required on `main`. M1 part 2 (Postgres store, versions, NER, folder watcher, docker-compose) merged
-(pull request #3, `0a3af54`). M2 part 1, the retrieval core, in pull request #4; the API, traces and deletion proof
-come next. PII recall with NER is 92.0%, below the 0.95 mark (A31). Spend $0.
+(pull request #3, `0a3af54`). M2 part 1, the retrieval core, merged (pull request #4, `f072ac8`): real models on
+Postgres, 0 leaks and 0 stale results on every dev query in every mode. M2 part 2 (API, keys, traces, container,
+deletion proof) is in its own pull request. Two marks at risk, judged at M3 and never moved: PII recall with NER is
+92.0% (mark 0.95, A31), and the smoke run's hybrid p95 was 2,977 ms on a CI runner (mark 800 ms; the cross-encoder
+rerank of 30 passages is most of it). Spend $0.
 
 ## Where everything is
 

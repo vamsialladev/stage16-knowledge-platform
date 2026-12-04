@@ -1,0 +1,32 @@
+# API keys (ADR 0003). No secrets here: each key's value comes from the environment variable KP_KEY_<ID>
+# (for example KP_KEY_A_GUEST_APP), is hashed on load, and is never logged. A record without its variable set
+# cannot authenticate. App keys name their tenant, roles and properties; a request cannot widen them.
+
+[keys.a-guest-app]          # tenant A's guest-facing assistant (Stage 1)
+tenant = "tenant-a"
+roles = ["guest"]
+properties = ["beach-resort", "mountain-lodge"]
+requests_per_minute = 120
+
+[keys.a-staff-app]          # tenant A's staff tools (Stages 2 and 14)
+tenant = "tenant-a"
+roles = ["staff", "manager"]
+properties = ["beach-resort", "mountain-lodge"]
+requests_per_minute = 120
+
+[keys.a-hr-app]
+tenant = "tenant-a"
+roles = ["hr"]
+properties = ["beach-resort", "mountain-lodge"]
+requests_per_minute = 30
+
+[keys.b-app]                # tenant B (Lakeview Inn)
+tenant = "tenant-b"
+roles = ["guest", "staff", "manager", "hr"]
+properties = ["lakeview-inn"]
+requests_per_minute = 60
+
+[keys.platform-admin]       # ingest, forget, status, lineage; never searches
+tenant = "platform"
+admin = true
+requests_per_minute = 30
