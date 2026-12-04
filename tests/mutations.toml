@@ -313,3 +313,24 @@ find = '''        forgotten = [target for target in targets if self.store.forget
         self.searcher.clear_caches()'''
 replace = '''        forgotten = [target for target in targets if self.store.forget(target, reason, self.today())]'''
 tests = ["tests/test_api_pg.py"]
+
+[[mutation]]
+guard = "Folder watcher serves new versions (O3)"
+bug = "a polled document is stored but never embedded"
+file = "src/kplatform/service.py"
+find = '''        if any(r.status == INDEXED for r in results):
+            self.store.embed_pending(self.embedder)'''
+replace = '''        if False:
+            self.store.embed_pending(self.embedder)'''
+tests = ["tests/test_platform_sync.py"]
+
+[[mutation]]
+guard = "Folder watcher serves new versions (O3)"
+bug = "the caches are not cleared after a poll"
+file = "src/kplatform/service.py"
+find = '''            self.store.embed_pending(self.embedder)
+        self.searcher.clear_caches()
+        return results'''
+replace = '''            self.store.embed_pending(self.embedder)
+        return results'''
+tests = ["tests/test_platform_sync.py"]
