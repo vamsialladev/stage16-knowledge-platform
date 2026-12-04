@@ -1,3 +1,4 @@
 # Runtime core. Phase 1 needs only the PDF reader for the label check; the pipeline's pins arrive with M1.
 # Pinned with ~= (patch updates only).
-pypdf~=6.19.0
+# 6.21.4: pip-audit listed 18 advisories against 6.19.0, the last fixed in 6.21.4 (CI run 47413810430).
+pypdf~=6.21.4

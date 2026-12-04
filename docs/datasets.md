@@ -5,7 +5,8 @@
 
 ## 1. Real public documents
 
-Pinned in [data/public/manifest.toml](../data/public/manifest.toml) by SHA-256. Downloaded by
+Pinned in [data/public/manifest.toml](../data/public/manifest.toml) by SHA-256 (a PDF's bytes; an HTML page's
+`<main>` text, because the FTC page embeds ids that change on every render). Downloaded by
 `scripts/fetch_corpus.py`, which refuses a file whose hash changed. The files themselves are not committed (size,
 and so the pinned original is always what is evaluated); they are public domain, so committing them would be allowed.
 
@@ -28,7 +29,7 @@ dogs in outdoor dining; the 2024 MAHC adds, among others, the 300 ppm cyanuric-a
 parts per million by volume. The 2023 and 2024 MAHC texts are otherwise nearly identical, which is the hardest case
 for a stale-version filter.
 
-**Known extraction issues (pypdf 6.19, seen while writing labels):** degree signs come out as `o` or a replacement
+**Known extraction issues (pypdf 6.19 while writing labels; labels re-checked with 6.21.4, all present):** degree signs come out as `o` or a replacement
 character; in the 2024 MAHC some capitalised words split at line starts ("A QUATIC") and a few line-initial letters
 are lost. Gold spans avoid these places; the span matcher compares alphanumeric tokens only.
 

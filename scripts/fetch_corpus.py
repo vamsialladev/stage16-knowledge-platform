@@ -6,6 +6,10 @@
 A file whose hash differs from the pinned one is moved aside and the run fails: the publisher changed the
 document, so the evaluation would no longer be about the registered text. Re-pinning is a reviewed commit.
 
+What is hashed: a PDF's bytes; for an HTML page, the text of its ``<main>`` element (scripts and styles removed,
+tags stripped, entities decoded, whitespace collapsed). The FTC page embeds per-render Drupal view ids, so its raw
+bytes differ between fetches while its text does not (seen in CI run 47413810430).
+
 The network is used here and in nowhere else that tests touch. Tests read only the manifest.
 """
 
@@ -13,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import re
 import sys
 import time
@@ -38,6 +43,23 @@ def local_path(doc: dict[str, str], raw: Path = RAW) -> Path:
 
 def sha256_of(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def html_main_text(source: str) -> str:
+    """The visible text of the page's ``<main>`` element (the whole page if it has none), whitespace collapsed."""
+    found = re.search(r"<main\b.*?</main>", source, re.S | re.I)
+    body = found.group(0) if found else source
+    body = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", body, flags=re.S | re.I)
+    body = re.sub(r"<[^>]+>", " ", body)
+    return re.sub(r"\s+", " ", html.unescape(body)).strip()
+
+
+def content_digest(doc: dict[str, str], path: Path) -> str:
+    """What the manifest pins: the bytes of a PDF, the main text of an HTML page."""
+    if doc["format"] == "html":
+        text = html_main_text(path.read_text(encoding="utf-8", errors="replace"))
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return sha256_of(path)
 
 
 def download(url: str, target: Path) -> None:
@@ -74,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"fetch {doc['id']} <- {doc['url']}")
             download(doc["url"], target)
             time.sleep(1)
-        digest = sha256_of(target)
+        digest = content_digest(doc, target)
         size = target.stat().st_size
         if not doc["sha256"]:
             if args.pin:
@@ -85,11 +107,12 @@ def main(argv: list[str] | None = None) -> int:
         elif digest != doc["sha256"]:
             aside = target.with_suffix(target.suffix + ".mismatch")
             target.replace(aside)
-            problems.append(f"{doc['id']}: hash changed ({digest}); moved to {aside.name}")
+            problems.append(f"{doc['id']}: hash changed ({digest}, {size:,} bytes); moved to {aside.name}")
         else:
             print(f"ok    {doc['id']} ({size:,} bytes)")
     if new_pins:
-        MANIFEST.write_text(pin_hashes(MANIFEST.read_text(encoding="utf-8"), new_pins), encoding="utf-8")
+        text = pin_hashes(MANIFEST.read_text(encoding="utf-8"), new_pins)
+        MANIFEST.write_text(text, encoding="utf-8", newline="\n")
     for problem in problems:
         print(f"FAIL  {problem}", file=sys.stderr)
     return 1 if problems else 0

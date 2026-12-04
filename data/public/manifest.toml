@@ -12,7 +12,9 @@
 #   format        pdf | html
 #   licence       short licence label
 #   licence_url   the page where the licence statement appears
-#   sha256        pinned after the first fetch; a mismatch stops the fetch
+#   sha256        pinned after the first fetch; a mismatch stops the fetch. PDF: SHA-256 of the file's bytes.
+#                 HTML: SHA-256 of the page's <main> text (scripts/fetch_corpus.py html_main_text), because the
+#                 FTC page carries per-render ids that change its bytes on every fetch (CI run 47413810430).
 
 [[document]]
 id = "fda-food-code-2022"
@@ -67,7 +69,7 @@ url = "https://www.ada.gov/resources/business-brief-hotels/"
 format = "html"
 licence = "US federal government work (17 U.S.C. 105); no page-level statement found"
 licence_url = "https://www.ada.gov/resources/business-brief-hotels/"
-sha256 = "1041e567f5a8bc223f5f467ae9ab73c6d43934b25336a46c4a0acbbcccf2f3dc"
+sha256 = "5957ed9db19a4346c2542d24240ec0768f6a42c19f1b76e2b08e83b7dd25d7f4"
 
 [[document]]
 id = "ftc-fees-rule-faq"
@@ -78,4 +80,4 @@ url = "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-
 format = "html"
 licence = "US federal government work (17 U.S.C. 105); no page-level statement found"
 licence_url = "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions"
-sha256 = "f2d43a123328acbf936ff6cdfcf5cba59deddb2ea296e8733cbb2f4693c54039"
+sha256 = "cac73c4f0b83d9a89a29f3aee392bc138c62333f466088c71f48a9edc42ec59e"

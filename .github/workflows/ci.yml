@@ -97,6 +97,13 @@ jobs:
         run: python scripts/fetch_corpus.py
       - name: Every dev gold span is present in its document
         run: python scripts/check_gold.py eval/queries_dev.jsonl
+      - name: Keep any document whose hash changed, for diagnosis (public-domain files)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mismatched-documents
+          path: data/public/raw/*.mismatch
+          if-no-files-found: ignore
 
   dependency-audit:
     name: Dependency audit
