@@ -21,6 +21,7 @@ import statistics
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -34,13 +35,38 @@ from kplatform.store import PgStore, is_local_dsn  # noqa: E402
 
 
 def model_files() -> dict[str, str]:
-    """SHA-256 of every ONNX and tokenizer file under the model directory."""
+    """SHA-256 of every ONNX and tokenizer file under the model directory.
+
+    The Hugging Face cache keeps the real files as content-named blobs and links to them from ``snapshots/``; the
+    links are followed, so the hash is of the model bytes themselves (CI run 47427719755 skipped them and hashed
+    only metadata)."""
     found: dict[str, str] = {}
     base = models.model_dir()
     for path in sorted(base.rglob("*")):
-        if path.is_file() and path.suffix in {".onnx", ".json", ".txt"} and not path.is_symlink():
+        if path.is_file() and path.suffix in {".onnx", ".json", ".txt"}:
             found[path.relative_to(base).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     return found
+
+
+class TimedEmbedder:
+    """Wraps an embedder to separate model time from database time during the bulk embed."""
+
+    def __init__(self, inner: Any) -> None:
+        self.inner = inner
+        self.seconds = 0.0
+        self.texts = 0
+        self.chars = 0
+
+    def embed_passages(self, texts: list[str]) -> list[list[float]]:
+        started = time.perf_counter()
+        vectors = self.inner.embed_passages(texts)
+        self.seconds += time.perf_counter() - started
+        self.texts += len(texts)
+        self.chars += sum(len(t) for t in texts)
+        return vectors
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.inner, name)
 
 
 def run(searcher: Searcher) -> tuple[dict, list[str]]:
@@ -93,8 +119,9 @@ def main(argv: list[str] | None = None) -> int:
     store = PgStore(dsn)
     problems: list[str] = []
     try:
+        timed = TimedEmbedder(embedder)
         started = time.perf_counter()
-        embedded = store.embed_pending(embedder)
+        embedded = store.embed_pending(timed)
         embed_seconds = time.perf_counter() - started
         with store.conn.cursor() as cur:
             cur.execute("SELECT count(*) FROM chunks WHERE embedding IS NULL")
@@ -115,6 +142,8 @@ def main(argv: list[str] | None = None) -> int:
         "reranker_model": cfg.reranker,
         "chunks_embedded": embedded,
         "embed_seconds": round(embed_seconds, 1),
+        "embed_model_seconds": round(timed.seconds, 1),
+        "embed_mean_chars": round(timed.chars / timed.texts) if timed.texts else 0,
         "modes": per_mode,
         "model_files_sha256": model_files(),
         "problems": problems,
@@ -123,6 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     target = args.out / "search-smoke.json"
     target.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"embedded {embedded} chunks in {embed_seconds:.1f} s with {cfg.embedding}")
+    print(f"  of which the model {timed.seconds:.1f} s; mean passage {report['embed_mean_chars']} characters")
     for mode, row in per_mode.items():
         print(f"{mode:>9}: {row['results']} results, p50 {row['p50_ms']} ms, p95 {row['p95_ms']} ms (not a mark)")
     for name, digest in report["model_files_sha256"].items():
