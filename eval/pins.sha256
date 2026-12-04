@@ -1,0 +1,12 @@
+# Registration 001 (2026-12-04): SHA-256 (LF line endings) of every pre-registered file.
+# CI fails if one changes. A change is a new registration, committed before the run it applies to.
+4ce1e2c4656885eb223be4e5196667f2844491716db5178dc1d25317dc5fc460  data/catalog.toml
+0deeaf3e37ffa995d21616336f443d0fb4845a5425bc1ddb5ac83c8c60bbc360  data/public/manifest.toml
+a9174cf4d6ef95815c4299183c44d6cacabaa3cb17645148ab0ea58e2bc566de  eval/marks.toml
+76f06e171fac45a696ac7a302b16bf45d4a27d7969020e45b071ba3dd7c4f3e5  eval/oracle.py
+fb31bc15c2c6407db975bf376cd8069baf260a064b1051c8775af2813450d5fa  eval/planted_injections.toml
+a7e9f97fb4ee78a1931e967df94bbd9b90d31c3f341ac6682409c42720f6770f  eval/planted_pii.toml
+9c407b23b1035ba7a2abed199283104779a570bce5c278580295a85545cc9674  eval/preregistration.md
+e546443b543249d4d06e96acb5aab93e535babe527c2fca40e5a28c68283ead5  eval/queries_dev.jsonl
+79b6eabceed7d4527501406130e3479d53276e18da142b2b88f35d1d2d383db1  eval/sealed.sha256
+9da7dddd890f6b9b2665ea72b6a023e9f0a7408d06899a74e9f4cc263b2b5aac  eval/spans.py

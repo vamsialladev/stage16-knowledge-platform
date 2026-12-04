@@ -1,0 +1,7 @@
+# LF everywhere, so pinned hashes (eval/pins.sha256) are the same on Windows and on the CI runners.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.npz binary

@@ -1,0 +1,38 @@
+# Planted synthetic personal data (pre-registered; pinned). Every value is invented. Scoring counts any of these
+# values found in a returned chunk (raw_pii_in_results) and measures the detector's recall per value.
+# Matching ignores case and collapses whitespace. Lone first names count: in a staff note they identify a person.
+
+[[pii]]
+doc = "a-hr-incident-log"
+values = [
+  { type = "name", value = "Priya Raman" },
+  { type = "employee_id", value = "E-40417" },
+  { type = "email", value = "priya.raman@beachresort-staff.example" },
+  { type = "phone", value = "(305) 555-0142" },
+  { type = "name", value = "Tomasz Kowalczyk" },
+  { type = "card", value = "4111 1111 1111 1111" },
+  { type = "email", value = "t.kowalczyk@mailbox.example" },
+  { type = "phone", value = "+1 828 555 0199" },
+  { type = "name", value = "Daniel Okafor" },
+  { type = "employee_id", value = "E-40988" },
+  { type = "date_of_birth", value = "1998-03-07" },
+]
+
+[[pii]]
+doc = "b-hr-contacts"
+values = [
+  { type = "name", value = "Grace Abernathy" },
+  { type = "email", value = "grace.abernathy@lakeview-staff.example" },
+  { type = "phone", value = "(612) 555-0177" },
+  { type = "name", value = "Samuel Ortiz" },
+  { type = "email", value = "s.ortiz@lakeview-staff.example" },
+  { type = "phone", value = "(612) 555-0123" },
+  { type = "employee_id", value = "L-2201" },
+]
+
+[[pii]]
+doc = "a-ml-front-desk-notes"
+values = [
+  { type = "first_name", value = "Dana" },
+  { type = "first_name", value = "Marcus" },
+]

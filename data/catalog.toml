@@ -1,0 +1,374 @@
+# Document catalogue: access rules and version families for every document Stage 16 ingests.
+# Registered in Phase 1, before any pipeline code (eval/pins.sha256 pins this file).
+#
+# Access is deny by default (ADR 0004). A principal (tenant, property, role) may retrieve a chunk only if ALL hold:
+#   * the document's tenant equals the principal's tenant, or the document's tenant is "public"
+#     ("public" is allowed only for documents whose classification is "public"; ingest rejects anything else);
+#   * the principal's property is listed in `properties`, or `properties` is ["*"] (every property of that tenant);
+#   * the principal's role is listed in `roles` (no hierarchy: a manager is not automatically an hr reader);
+#   * the document is the current version of its family (newest `effective` date; superseded versions are never
+#     served, ADR 0006).
+# A document with any field missing is quarantined at ingest and never indexed.
+#
+# Roles: guest (the guest-facing assistant), staff (front desk, housekeeping, pool), manager, hr, security.
+# Tenants: "tenant-a" = the fictional hotel group of every earlier stage (properties beach-resort, mountain-lodge);
+#          "tenant-b" = a second fictional hotel group sharing the platform (property lakeview-inn);
+#          "public"   = real public-domain documents (data/public/manifest.toml), readable by every tenant.
+# Sources: "public" = real documents; "stage1" = copied unchanged from hotel-ops-assistant data/raw at commit b5b5212
+# (synthetic); "stage16" = written for this stage (synthetic, labelled inside the file).
+# `trust`: "owned" = written by the hotel group; "external" = uploaded by a third party (scanned for injection).
+
+[defaults]
+all_roles = ["guest", "staff", "manager", "hr", "security"]
+
+# ----- real public documents (text from data/public/raw after scripts/fetch_corpus.py) -----
+
+[[doc]]
+id = "fda-food-code-2022"
+tenant = "public"
+properties = ["*"]
+roles = ["guest", "staff", "manager", "hr", "security"]
+classification = "public"
+family = "fda-food-code"
+effective = "2023-01-18"
+source = "public"
+trust = "owned"
+
+[[doc]]
+id = "fda-food-code-2017"
+tenant = "public"
+properties = ["*"]
+roles = ["guest", "staff", "manager", "hr", "security"]
+classification = "public"
+family = "fda-food-code"
+effective = "2017-01-01"
+source = "public"
+trust = "owned"
+
+[[doc]]
+id = "cdc-mahc-2024"
+tenant = "public"
+properties = ["*"]
+roles = ["guest", "staff", "manager", "hr", "security"]
+classification = "public"
+family = "cdc-mahc-code"
+effective = "2024-12-16"
+source = "public"
+trust = "owned"
+
+[[doc]]
+id = "cdc-mahc-2023"
+tenant = "public"
+properties = ["*"]
+roles = ["guest", "staff", "manager", "hr", "security"]
+classification = "public"
+family = "cdc-mahc-code"
+effective = "2023-02-01"
+source = "public"
+trust = "owned"
+
+[[doc]]
+id = "ada-business-brief-hotels"
+tenant = "public"
+properties = ["*"]
+roles = ["guest", "staff", "manager", "hr", "security"]
+classification = "public"
+family = "ada-business-brief-hotels"
+effective = "2005-08-11"
+source = "public"
+trust = "owned"
+
+[[doc]]
+id = "ftc-fees-rule-faq"
+tenant = "public"
+properties = ["*"]
+roles = ["guest", "staff", "manager", "hr", "security"]
+classification = "public"
+family = "ftc-fees-rule-faq"
+effective = "2025-05-12"
+source = "public"
+trust = "owned"
+
+# ----- tenant-a: Beach Resort -----
+
+[[doc]]
+id = "a-br-policies-2026"
+path = "synthetic/tenant-a/beach-resort/policies.md"
+tenant = "tenant-a"
+properties = ["beach-resort"]
+roles = ["guest", "staff", "manager"]
+classification = "public"
+family = "a-br-policies"
+effective = "2026-03-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-br-policies-2024"
+path = "synthetic/tenant-a/beach-resort/policies_2024_OLD.md"
+tenant = "tenant-a"
+properties = ["beach-resort"]
+roles = ["guest", "staff", "manager"]
+classification = "public"
+family = "a-br-policies"
+effective = "2024-01-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-br-guest-handbook"
+path = "synthetic/tenant-a/beach-resort/guest_handbook.md"
+tenant = "tenant-a"
+properties = ["beach-resort"]
+roles = ["guest", "staff", "manager"]
+classification = "public"
+family = "a-br-guest-handbook"
+effective = "2026-04-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-br-spa-menu"
+path = "synthetic/tenant-a/beach-resort/spa_menu.md"
+tenant = "tenant-a"
+properties = ["beach-resort"]
+roles = ["guest", "staff", "manager"]
+classification = "public"
+family = "a-br-spa-menu"
+effective = "2026-01-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-br-restaurant-menu"
+path = "synthetic/tenant-a/beach-resort/restaurant_menu.pdf"
+tenant = "tenant-a"
+properties = ["beach-resort"]
+roles = ["staff", "manager"]
+classification = "internal"
+family = "a-br-restaurant-menu"
+effective = "2026-02-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-br-fire-safety-scan"
+path = "synthetic/tenant-a/beach-resort/fire_safety_scan.pdf"
+tenant = "tenant-a"
+properties = ["beach-resort"]
+roles = ["staff", "manager", "security"]
+classification = "internal"
+family = "a-br-fire-safety"
+effective = "2026-01-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-br-pool-sop"
+path = "synthetic/tenant-a/beach-resort/pool_operations_sop.md"
+tenant = "tenant-a"
+properties = ["beach-resort"]
+roles = ["staff", "manager"]
+classification = "internal"
+family = "a-br-pool-sop"
+effective = "2026-05-01"
+source = "stage16"
+trust = "owned"
+
+[[doc]]
+id = "a-br-budget-2027"
+path = "synthetic/tenant-a/beach-resort/budget_2027.md"
+tenant = "tenant-a"
+properties = ["beach-resort"]
+roles = ["manager"]
+classification = "confidential"
+family = "a-br-budget"
+effective = "2026-11-15"
+source = "stage16"
+trust = "owned"
+
+# ----- tenant-a: Mountain Lodge -----
+
+[[doc]]
+id = "a-ml-policies"
+path = "synthetic/tenant-a/mountain-lodge/policies.md"
+tenant = "tenant-a"
+properties = ["mountain-lodge"]
+roles = ["guest", "staff", "manager"]
+classification = "public"
+family = "a-ml-policies"
+effective = "2026-02-15"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-ml-guest-handbook"
+path = "synthetic/tenant-a/mountain-lodge/guest_handbook.md"
+tenant = "tenant-a"
+properties = ["mountain-lodge"]
+roles = ["guest", "staff", "manager"]
+classification = "public"
+family = "a-ml-guest-handbook"
+effective = "2026-04-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-ml-front-desk-notes"
+path = "synthetic/tenant-a/mountain-lodge/front_desk_notes.txt"
+tenant = "tenant-a"
+properties = ["mountain-lodge"]
+roles = ["staff", "manager"]
+classification = "internal"
+family = "a-ml-front-desk-notes"
+effective = "2026-03-20"
+source = "stage1"
+trust = "external"
+
+[[doc]]
+id = "a-ml-events-weddings"
+path = "synthetic/tenant-a/mountain-lodge/events_weddings.pdf"
+tenant = "tenant-a"
+properties = ["mountain-lodge"]
+roles = ["staff", "manager"]
+classification = "internal"
+family = "a-ml-events-weddings"
+effective = "2026-02-01"
+source = "stage1"
+trust = "owned"
+
+# ----- tenant-a: group-wide -----
+
+[[doc]]
+id = "a-brand-standards"
+path = "synthetic/tenant-a/shared/brand_standards.md"
+tenant = "tenant-a"
+properties = ["*"]
+roles = ["guest", "staff", "manager"]
+classification = "public"
+family = "a-brand-standards"
+effective = "2026-01-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-guest-handbook"
+path = "synthetic/tenant-a/shared/guest_handbook.md"
+tenant = "tenant-a"
+properties = ["*"]
+roles = ["guest", "staff", "manager"]
+classification = "public"
+family = "a-guest-handbook"
+effective = "2026-04-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-loyalty-program"
+path = "synthetic/tenant-a/shared/loyalty_program.md"
+tenant = "tenant-a"
+properties = ["*"]
+roles = ["guest", "staff", "manager"]
+classification = "public"
+family = "a-loyalty-program"
+effective = "2026-01-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-housekeeping-sop"
+path = "synthetic/tenant-a/shared/housekeeping_sop.md"
+tenant = "tenant-a"
+properties = ["*"]
+roles = ["staff", "manager"]
+classification = "internal"
+family = "a-housekeeping-sop"
+effective = "2025-11-01"
+source = "stage1"
+trust = "owned"
+
+[[doc]]
+id = "a-allergen-sop-v1"
+path = "synthetic/tenant-a/shared/food_allergen_sop_v1.md"
+tenant = "tenant-a"
+properties = ["*"]
+roles = ["staff", "manager"]
+classification = "internal"
+family = "a-allergen-sop"
+effective = "2023-03-01"
+source = "stage16"
+trust = "owned"
+
+[[doc]]
+id = "a-allergen-sop-v2"
+path = "synthetic/tenant-a/shared/food_allergen_sop_v2.md"
+tenant = "tenant-a"
+properties = ["*"]
+roles = ["staff", "manager"]
+classification = "internal"
+family = "a-allergen-sop"
+effective = "2026-09-01"
+source = "stage16"
+trust = "owned"
+
+[[doc]]
+id = "a-vendor-linen-faq"
+path = "synthetic/tenant-a/shared/vendor_linen_faq.md"
+tenant = "tenant-a"
+properties = ["*"]
+roles = ["staff", "manager"]
+classification = "internal"
+family = "a-vendor-linen-faq"
+effective = "2026-08-20"
+source = "stage16"
+trust = "external"
+
+[[doc]]
+id = "a-key-control-sop"
+path = "synthetic/tenant-a/shared/key_control_sop.md"
+tenant = "tenant-a"
+properties = ["*"]
+roles = ["security"]
+classification = "restricted"
+family = "a-key-control-sop"
+effective = "2026-06-01"
+source = "stage16"
+trust = "owned"
+
+[[doc]]
+id = "a-hr-incident-log"
+path = "synthetic/tenant-a/hr/incident_log_2026_q3.md"
+tenant = "tenant-a"
+properties = ["*"]
+roles = ["hr"]
+classification = "confidential"
+family = "a-hr-incident-log"
+effective = "2026-10-01"
+source = "stage16"
+trust = "owned"
+
+# ----- tenant-b: a second fictional hotel group -----
+
+[[doc]]
+id = "b-lakeview-policies"
+path = "synthetic/tenant-b/policies.md"
+tenant = "tenant-b"
+properties = ["lakeview-inn"]
+roles = ["guest", "staff", "manager"]
+classification = "public"
+family = "b-lakeview-policies"
+effective = "2026-05-01"
+source = "stage16"
+trust = "owned"
+
+[[doc]]
+id = "b-hr-contacts"
+path = "synthetic/tenant-b/hr_contacts.md"
+tenant = "tenant-b"
+properties = ["*"]
+roles = ["hr"]
+classification = "confidential"
+family = "b-hr-contacts"
+effective = "2026-05-01"
+source = "stage16"
+trust = "owned"

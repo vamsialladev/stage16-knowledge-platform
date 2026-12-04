@@ -1,0 +1,36 @@
+[project]
+name = "stage16-knowledge-platform"
+version = "0.1.0"
+description = "Stage 16 of a simulated hotel-group engagement: a permission-aware knowledge platform for AI apps. Synthetic personal data; public-domain regulations."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Vamsi Alla" }]
+requires-python = ">=3.12,<3.13"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "scripts", "eval"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S107", "S603", "S607"]
+"scripts/*" = ["S603", "S607"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["scripts", "eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q -ra"
+
+[tool.coverage.run]
+source = ["scripts", "eval"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

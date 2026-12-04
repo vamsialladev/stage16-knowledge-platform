@@ -1,0 +1,4 @@
+# SHA-256 of the sealed held-out file. The file lives only in the private store repository
+# vamsialladev/stage16-knowledge-platform-sealed (commit d8de122, cloned at C:\projects\project1\stage16-knowledge-platform-sealed).
+# Written 2026-12-04, before any retrieval code of this stage. scripts/check_sealed.py --verify DIR compares it.
+7027539cc5ae8a15300fc9b292e069500a9d39a5ccbdd9e579e3f5521225fbcc  heldout_queries.jsonl

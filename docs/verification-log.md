@@ -1,0 +1,16 @@
+# Verification log
+
+> Every number in this repository's documents comes from a row here. Local rows are quick checks on the laptop (no
+> model, no database); every reported result comes from a GitHub Actions run, named by its run id.
+
+| # | Date | Where | What was checked | Result |
+|---|---|---|---|---|
+| 1 | 2026-12-04 | GitHub API | Public repository created; secret scanning and push protection enabled **before the first push** | `secret_scanning: enabled`, `secret_scanning_push_protection: enabled` |
+| 2 | 2026-12-04 | GitHub API | Dependabot alerts and security updates enabled | `dependabot_security_updates: enabled` |
+| 3 | 2026-12-04 | laptop | First commit `c80cade` pushed; pre-push gitleaks (pinned image v8.30.1) | "gitleaks scanned 1 commit(s), no leaks" |
+| 4 | 2026-12-04 | GitHub API | Branch protection on `main`: required check "Secret scan (gitleaks)", admins included, no force push, no deletion | as set; the CI checks are added to the required list once they have run once |
+| 5 | 2026-12-04 | laptop | Private store created; commits `10e3f74`, `d8de122` (held-out file), `9ba27ef` (byte-exact attributes) | pre-push gitleaks: "scanned 3 commit(s), no leaks" |
+| 6 | 2026-12-04 | laptop | `scripts/fetch_corpus.py --pin`: six documents fetched, SHA-256 pinned in the manifest | sizes in [datasets.md](datasets.md); the two HTML pages re-fetched: identical hashes |
+| 7 | 2026-12-04 | laptop | `scripts/check_gold.py` on dev and held-out (pypdf 6.19) | dev "62 queries (52 answer, 10 none); 0 problem(s)"; held-out "40 queries (33 answer, 7 none); 0 problem(s)" |
+| 8 | 2026-12-04 | laptop | Held-out file hash; `scripts/check_sealed.py --write-pins --verify` | `7027539c…25fbcc` (blob in the store equals the working file); "OK … the sealed file matches its hash" |
+| 9 | 2026-12-04 | laptop | `pytest --cov` (full output kept), `ruff check`, `ruff format --check` | 61 passed, coverage 92.64%; ruff clean |
