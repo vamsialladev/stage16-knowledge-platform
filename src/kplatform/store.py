@@ -260,6 +260,18 @@ class PgStore:
         self.conn.commit()
         return [(int(cid), float(score)) for cid, score in rows]
 
+    def explain_keyword(
+        self, terms: list[str] | tuple[str, ...], who: Principal, *, depth: int, k1: float, b: float
+    ) -> str:
+        """The executed plan of the keyword leg (EXPLAIN ANALYZE), for latency diagnosis in CI on the public dev
+        queries. A plan shows the query's stemmed terms, so it is never called on live traffic (S7)."""
+        params = {**access.sql_params(who), "terms": list(terms), "k1": float(k1), "b": float(b), "depth": depth}
+        with self.conn.cursor() as cur:
+            cur.execute("EXPLAIN (ANALYZE, BUFFERS) " + KEYWORD_SQL, params)
+            plan = "\n".join(str(row[0]) for row in cur.fetchall())
+        self.conn.commit()
+        return plan
+
     def vector(self, query_vector: Any, who: Principal, *, depth: int) -> list[tuple[int, float]]:
         params = {**access.sql_params(who), "q": vector_literal(query_vector), "depth": depth}
         with self.transaction() as cur:

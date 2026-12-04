@@ -121,3 +121,11 @@ def test_rows_access_and_vector_literal(loaded: tuple[Any, MemoryIndex, HashEmbe
     assert store.rows([]) == {} and store.access([]) == {}
     assert store.access(["a-br-policies-2024"])["a-br-policies-2024"].is_current is False
     assert vector_literal([0.5, 1, -2.25]) == "[0.5,1,-2.25]"
+
+
+def test_the_keyword_plan_is_explained_without_document_text(loaded: tuple[Any, MemoryIndex, HashEmbedder]) -> None:
+    store, memory, _ = loaded
+    who = Principal("tenant-a", "beach-resort", "guest")
+    plan = store.explain_keyword(["pool", "hour"], who, depth=50, k1=1.2, b=0.75)
+    assert "chunk_terms" in plan and "Execution Time" in plan
+    assert not any(c.row.text[:40] in plan for c in memory.chunks if len(c.row.text) >= 40)

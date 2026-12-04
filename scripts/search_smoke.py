@@ -77,6 +77,7 @@ def run(searcher: Searcher) -> tuple[dict, list[str]]:
     per_mode: dict[str, dict] = {}
     for mode in sorted(MODES):
         latencies: list[float] = []
+        by_query: list[tuple[float, str]] = []
         returned = 0
         for query in queries:
             p = query["principal"]
@@ -85,6 +86,7 @@ def run(searcher: Searcher) -> tuple[dict, list[str]]:
             started = time.perf_counter()
             result = searcher.search(query["query"], who, mode=mode)
             latencies.append((time.perf_counter() - started) * 1000)
+            by_query.append((latencies[-1], query["id"]))
             returned += len(result.hits)
             if result.removed_by_post_check:
                 problems.append(f"{mode} {query['id']}: post-check removed {result.removed_by_post_check}")
@@ -100,8 +102,31 @@ def run(searcher: Searcher) -> tuple[dict, list[str]]:
             "results": returned,
             "p50_ms": round(statistics.median(latencies), 1),
             "p95_ms": round(latencies[max(0, int(0.95 * len(latencies)) - 1)], 1),
+            "slowest": [qid for _, qid in sorted(by_query, reverse=True)[:3]],
         }
     return per_mode, problems
+
+
+def explain_slowest(store: PgStore, query_ids: list[str], cfg: Any) -> str:
+    """EXPLAIN ANALYZE of the keyword leg for the given dev queries (public; never live traffic)."""
+    from kplatform.ranking import query_terms
+
+    queries = {
+        q["id"]: q for q in map(json.loads, (ROOT / "eval" / "queries_dev.jsonl").read_text("utf-8").splitlines())
+    }
+    parts = []
+    for qid in query_ids:
+        q = queries[qid]
+        p = q["principal"]
+        plan = store.explain_keyword(
+            query_terms(q["query"]),
+            Principal(p["tenant"], p["property"], p["role"]),
+            depth=cfg.search.bm25_depth,
+            k1=cfg.search.bm25_k1,
+            b=cfg.search.bm25_b,
+        )
+        parts.append(f"== {qid} ({p['tenant']}/{p['property']}/{p['role']})\n{plan}\n")
+    return "\n".join(parts)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -133,6 +158,7 @@ def main(argv: list[str] | None = None) -> int:
             problems.append(f"{missing} chunk(s) without a vector; dimensions found {dims}")
         per_mode, found = run(Searcher(store, embedder, reranker, cfg.search))
         problems += found
+        plans = explain_slowest(store, per_mode["bm25"]["slowest"], cfg)
     finally:
         store.close()
 
@@ -152,6 +178,8 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     target = args.out / "search-smoke.json"
     target.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (args.out / "explain-bm25-slowest.txt").write_text(plans, encoding="utf-8", newline="\n")
+    print(plans)
     print(f"embedded {embedded} chunks in {embed_seconds:.1f} s with {cfg.embedding}")
     print(f"  of which the model {timed.seconds:.1f} s; mean passage {report['embed_mean_chars']} characters")
     for mode, row in per_mode.items():

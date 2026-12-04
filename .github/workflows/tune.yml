@@ -1,0 +1,81 @@
+name: Dev tuning sweep
+
+# Tuning on dev only (registration 001). Runs on demand, and on pull requests that change the search path or its
+# configuration. Not a required check: it reports a table and the pre-declared rule's choice (scripts/tune_dev.py).
+
+on:
+  workflow_dispatch:
+    inputs:
+      rerank_depths:
+        description: Comma-separated rerank depths
+        default: "5,10,15,20,30"
+  pull_request:
+    paths:
+      - config/platform.toml
+      - scripts/tune_dev.py
+      - src/kplatform/search.py
+      - src/kplatform/store.py
+      - src/kplatform/models.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tune-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  sweep:
+    name: Rerank-depth sweep (dev, real models)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17
+        env:
+          POSTGRES_DB: kp
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      KP_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kp
+      DEPTHS: ${{ github.event.inputs.rerank_depths || '5,10,15,20,30' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-platform.txt -r requirements-dev.txt
+      - name: The committed public documents match their pins
+        run: python scripts/fetch_corpus.py
+      - name: Load the platform into Postgres
+        run: python scripts/load_corpus.py --ner 2>&1 | tee load-structure.txt
+      - name: Cache the two open models
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: fastembed-${{ hashFiles('config/platform.toml', 'requirements.txt') }}
+      - name: Passage vectors from earlier runs (restore only)
+        uses: actions/cache/restore@v6
+        with:
+          path: vector-cache
+          key: vectors-${{ hashFiles('config/platform.toml', 'requirements.txt') }}-none
+          restore-keys: vectors-${{ hashFiles('config/platform.toml', 'requirements.txt') }}-
+      - name: The platform at each rerank depth, three runs each, scored like the dev evaluation
+        run: >-
+          python scripts/tune_dev.py --rerank-depths "$DEPTHS" --runs 3
+          --vector-cache vector-cache/vectors.sqlite --label "tune-${{ github.run_id }}" 2>&1 | tee tune.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: tuning-report
+          path: |
+            results/tuning/
+            tune.txt
