@@ -153,6 +153,39 @@ replace = '''              "additionalProperties": true,
 tests = ["tests/test_kp_lineage.py"]
 
 [[mutation]]
+guard = "Version flip (ADR 0006)"
+bug = "the old version is not cleared when a newer one lands"
+file = "src/kplatform/store.py"
+find = '''            " WHERE family = %(f)s",'''
+replace = '''            " WHERE family = %(f)s AND NOT is_current",'''
+tests = ["tests/test_store.py"]
+
+[[mutation]]
+guard = "Version flip (ADR 0006)"
+bug = "chunk flags only ever set, never cleared"
+file = "src/kplatform/store.py"
+find = "AND chunks.is_current IS DISTINCT FROM d.is_current"
+replace = "AND d.is_current"
+tests = ["tests/test_store.py"]
+
+[[mutation]]
+guard = "Version flip (ADR 0006)"
+bug = "a future-dated version is served before its date"
+file = "src/kplatform/store.py"
+find = '''"  SELECT doc_id FROM documents WHERE family = %(f)s AND effective <= %(t)s"'''
+replace = '''"  SELECT doc_id FROM documents WHERE family = %(f)s"'''
+tests = ["tests/test_store.py"]
+
+[[mutation]]
+guard = "Deletion (ADR 0008)"
+bug = "forget leaves no tombstone, so the content can come back"
+file = "src/kplatform/store.py"
+find = '''"INSERT INTO tombstones (content_hash, doc_id, reason) VALUES (%s, %s, %s)"
+                " ON CONFLICT (content_hash) DO NOTHING",'''
+replace = '''"SELECT %s, %s, %s",'''
+tests = ["tests/test_store.py"]
+
+[[mutation]]
 guard = "Sealed-file guard"
 bug = "a held-out file allowed in the tree"
 file = "scripts/check_sealed.py"

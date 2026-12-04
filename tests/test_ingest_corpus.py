@@ -18,7 +18,8 @@ def test_hotel_documents_ingest_cleanly(tmp_path: Path) -> None:
     assert report["problems"] == []
     assert report["injection"]["documents_with_flags"] == ["a-ml-front-desk-notes", "a-vendor-linen-faq"]
     assert report["gold_spans_dev"]["unreachable"] == []
-    pii = report["pii_recall_rules_only"]
+    assert report["pii_mode"] == "rules"
+    pii = report["pii_recall_planted"]
     assert pii["total"] == 20 and pii["caught"] == 20 and pii["missed"] == []
 
 

@@ -48,7 +48,19 @@ jobs:
   tests:
     name: Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    # A throwaway database on the runner (localhost only); the password is not a secret.
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17
+        env:
+          POSTGRES_DB: kp_test
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      KP_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kp_test
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -56,8 +68,8 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements*.txt
-      - run: pip install -r requirements-dev.txt
-      - name: Tests with coverage (full output kept as an artifact)
+      - run: pip install -r requirements-platform.txt -r requirements-dev.txt
+      - name: Tests with coverage, Postgres and the NER model included (full output kept as an artifact)
         run: pytest --cov --cov-report=term-missing -v 2>&1 | tee pytest-output.txt
       - uses: actions/upload-artifact@v7
         if: always()
@@ -104,7 +116,18 @@ jobs:
   ingest:
     name: Ingest (real documents)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17
+        env:
+          POSTGRES_DB: kp
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      KP_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kp
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -112,25 +135,49 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements*.txt
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-platform.txt
       - name: The committed public documents match their pins
         run: python scripts/fetch_corpus.py
-      - name: All 29 documents through the pipeline, structure-aware chunks (quarantine, PII, injection, lineage)
+      - name: All 29 documents through the pipeline, structure-aware chunks, rules only
         run: python scripts/ingest_corpus.py 2>&1 | tee ingest-structure.txt
+      - name: The same with the NER name finder (planted PII and over-redaction on the public documents)
+        run: python scripts/ingest_corpus.py --ner 2>&1 | tee ingest-structure-ner.txt
       - name: The same with the baseline's fixed windows
         run: python scripts/ingest_corpus.py --chunker fixed 2>&1 | tee ingest-fixed.txt
+      - name: PII recall on 200 generated synthetic records, rules only and rules + NER
+        run: |
+          python scripts/pii_eval.py 2>&1 | tee pii-rules.txt
+          python scripts/pii_eval.py --ner 2>&1 | tee pii-ner.txt
+      - name: Load everything into Postgres + pgvector; one current version per family, as the oracle says
+        run: python scripts/load_corpus.py --ner 2>&1 | tee load-corpus.txt
+      - name: docker-compose file is valid
+        run: POSTGRES_PASSWORD=placeholder docker compose config --quiet
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ingest-report
           path: |
             results/ingest/
+            results/pii/
             ingest-*.txt
+            pii-*.txt
+            load-corpus.txt
 
   mutation-proof:
     name: Planted-bug proofs
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17
+        env:
+          POSTGRES_DB: kp_test
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      KP_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kp_test
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -138,7 +185,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements*.txt
-      - run: pip install -r requirements-dev.txt
+      - run: pip install -r requirements-platform.txt -r requirements-dev.txt
       - name: Plant one bug per guard; a test must fail each time; the tree must be clean afterwards
         run: python scripts/mutation_proof.py 2>&1 | tee mutation-output.txt
       - uses: actions/upload-artifact@v7
@@ -161,8 +208,8 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements*.txt
-      - run: pip install -r requirements-dev.txt
-      - name: Known vulnerabilities in the installed dependencies
+      - run: pip install -r requirements-platform.txt -r requirements-dev.txt
+      - name: Known vulnerabilities in the installed dependencies (core, platform extras and dev tools)
         run: pip-audit
 
   links:

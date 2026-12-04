@@ -56,6 +56,16 @@ def run_event(
     }
 
 
+def forget_events(doc_id: str, content_hash: str, reason: str) -> list[dict]:
+    """START and COMPLETE for "forget this document": the id, the content hash and a short reason; no text."""
+    run_id = new_run_id()
+    target = dataset("stage16.index", doc_id, sha256=content_hash, status="forgotten", reason=reason[:80])
+    return [
+        run_event("START", "forget", run_id, inputs=[target]),
+        run_event("COMPLETE", "forget", run_id, inputs=[target]),
+    ]
+
+
 def load_schema(path: Path = SCHEMA) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 

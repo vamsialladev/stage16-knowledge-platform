@@ -44,6 +44,7 @@ class IngestResult:
     redactions: dict[str, int] = field(default_factory=dict)
     events: list[dict] = field(default_factory=list)
     seconds: float = 0.0
+    chunker: str = "structure"
 
     @property
     def reasons(self) -> list[str]:
@@ -86,7 +87,7 @@ def ingest(
     source = lineage.dataset(
         "file", source_uri or doc_id, sha256=digest, licence=licence or "unknown", source=str(entry.get("source", ""))
     )
-    result = IngestResult(doc_id=doc_id, status=QUARANTINED, content_hash=digest)
+    result = IngestResult(doc_id=doc_id, status=QUARANTINED, content_hash=digest, chunker=chunker)
     result.events.append(lineage.run_event("START", "ingest", run_id, inputs=[source]))
 
     meta, issues = validate(entry, tenants)

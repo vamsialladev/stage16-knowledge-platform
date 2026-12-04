@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 from eval.spans import contains_span  # noqa: E402
-from kplatform import catalog, lineage  # noqa: E402
+from kplatform import catalog, lineage, ner, pii  # noqa: E402
 from kplatform.pipeline import INDEXED, IngestResult, ingest  # noqa: E402
 from kplatform.registry import Registry  # noqa: E402
 
@@ -45,7 +45,7 @@ def load_toml(path: Path) -> dict:
         return tomllib.load(handle)
 
 
-def run(chunker: str, skip_public: bool) -> tuple[list[IngestResult], dict]:
+def run(chunker: str, skip_public: bool, name_finder: pii.NameFinder | None = None) -> tuple[list[IngestResult], dict]:
     tenants = catalog.load_tenants()
     manifest = {doc["id"]: doc for doc in load_toml(MANIFEST)["document"]}
     registry = Registry()
@@ -63,6 +63,7 @@ def run(chunker: str, skip_public: bool) -> tuple[list[IngestResult], dict]:
             registry,
             tenants,
             chunker=chunker,
+            name_finder=name_finder,
             source_uri=public.get("url") or path.relative_to(ROOT).as_posix(),
             licence=public.get("licence", "MIT (synthetic, this repository)"),
         )
@@ -130,9 +131,10 @@ def gold_reachability(results: list[IngestResult]) -> dict:
     return {"checked": checked, "unreachable": unreachable}
 
 
-def summary(results: list[IngestResult], chunker: str) -> dict:
+def summary(results: list[IngestResult], chunker: str, pii_mode: str = "rules") -> dict:
     return {
         "chunker": chunker,
+        "pii_mode": pii_mode,
         "documents": len(results),
         "indexed": sum(1 for r in results if r.status == INDEXED),
         "chunks": sum(len(r.chunks) for r in results),
@@ -149,7 +151,7 @@ def summary(results: list[IngestResult], chunker: str) -> dict:
             }
             for r in results
         ],
-        "pii_recall_rules_only": pii_recall(results),
+        "pii_recall_planted": pii_recall(results),
         "injection": injection_flags(results),
         "gold_spans_dev": gold_reachability(results),
         "ingest_seconds_max": round(max((r.seconds for r in results), default=0.0), 3),
@@ -189,19 +191,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--chunker", choices=("structure", "fixed"), default="structure")
     parser.add_argument("--skip-public", action="store_true", help="hotel documents only (quick laptop check)")
     parser.add_argument("--out", type=Path, default=ROOT / "results" / "ingest")
+    parser.add_argument("--ner", action="store_true", help="add the NER name finder (requirements-platform.txt)")
     args = parser.parse_args(argv)
+    if args.ner and not ner.available():
+        print("FAIL  --ner needs spaCy and en_core_web_sm (requirements-platform.txt)", file=sys.stderr)
+        return 2
 
-    results, _ = run(args.chunker, args.skip_public)
-    report = summary(results, args.chunker)
+    mode = "rules+ner" if args.ner else "rules"
+    results, _ = run(args.chunker, args.skip_public, ner.find_names if args.ner else None)
+    report = summary(results, args.chunker, mode)
     found = problems(results, report)
     report["problems"] = found
     args.out.mkdir(parents=True, exist_ok=True)
-    target = args.out / f"ingest-{args.chunker}{'-hotel-only' if args.skip_public else ''}.json"
+    suffix = ("-ner" if args.ner else "") + ("-hotel-only" if args.skip_public else "")
+    target = args.out / f"ingest-{args.chunker}{suffix}.json"
     target.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    pii_stats = report["pii_recall_rules_only"]
+    pii_stats = report["pii_recall_planted"]
     print(f"{report['indexed']}/{report['documents']} indexed, {report['chunks']} chunks ({args.chunker})")
-    print(f"PII (rules only, planted values): {pii_stats['caught']}/{pii_stats['total']} {pii_stats['per_type']}")
+    print(f"PII ({mode}, planted values): {pii_stats['caught']}/{pii_stats['total']} {pii_stats['per_type']}")
+    redacted = {r.doc_id: r.redactions for r in results if r.meta and r.meta.tenant == "public"}
+    print(f"redactions in public documents (over-redaction): {redacted}")
     print(f"injection flags on: {report['injection']['documents_with_flags']}")
     gold = report["gold_spans_dev"]
     print(
