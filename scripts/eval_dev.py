@@ -482,7 +482,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs both
         "config_sha256": config.digest(),
         "embedding_model": cfg.embedding,
         "reranker_model": cfg.reranker,
-        "model_files_sha256": model_files(),
+        # A list with the hash first: a "tokenizer.json": <hash> pair reads as an API key to the secret scanner (A46)
+        "model_files": [{"sha256": digest, "file": name} for name, digest in model_files().items()],
         "runs": args.runs,
         "queries": len(queries),
         "answerable": sum(q.answerable for q in queries),
