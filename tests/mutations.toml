@@ -272,3 +272,44 @@ file = "src/kplatform/models.py"
 find = "self.cache.clear()"
 replace = "pass"
 tests = ["tests/test_config_and_models.py"]
+
+[[mutation]]
+guard = "Key binding (property)"
+bug = "a key can search any property"
+file = "src/kplatform/keys.py"
+find = "if property_ not in self.properties:"
+replace = "if False:"
+tests = ["tests/test_api.py"]
+
+[[mutation]]
+guard = "Key binding (role)"
+bug = "a key can search as any role"
+file = "src/kplatform/keys.py"
+find = "if role not in self.roles:"
+replace = "if False:"
+tests = ["tests/test_api.py"]
+
+[[mutation]]
+guard = "Admin-only endpoints"
+bug = "an app key can ingest and forget"
+file = "src/kplatform/api.py"
+find = "if not key.admin:"
+replace = "if False:"
+tests = ["tests/test_api.py"]
+
+[[mutation]]
+guard = "No query text on spans (S7)"
+bug = "the raw query is put on the search span"
+file = "src/kplatform/api.py"
+find = '"kp.query.sha256": telemetry.query_hash(body.query),'
+replace = '"kp.query.sha256": body.query,'
+tests = ["tests/test_api.py"]
+
+[[mutation]]
+guard = "Forget end to end (S6)"
+bug = "forget leaves the search cache in place"
+file = "src/kplatform/service.py"
+find = '''        forgotten = [target for target in targets if self.store.forget(target, reason, self.today())]
+        self.searcher.clear_caches()'''
+replace = '''        forgotten = [target for target in targets if self.store.forget(target, reason, self.today())]'''
+tests = ["tests/test_api_pg.py"]
