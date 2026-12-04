@@ -34,6 +34,21 @@ def planted_values(doc_id: str) -> list[str]:
     return [value["value"] for group in groups if group["doc"] == doc_id for value in group["values"]]
 
 
+def test_the_name_model_runs_on_tenant_documents_and_never_on_public_ones() -> None:
+    seen: list[int] = []
+
+    def finder(text: str) -> list[tuple[int, int]]:
+        seen.append(len(text))
+        return []
+
+    assert run("ada-business-brief-hotels", name_finder=finder).status == INDEXED
+    assert seen == []
+    assert run("a-br-spa-menu", name_finder=finder).status == INDEXED
+    assert len(seen) == 1
+    assert run("a-hr-incident-log", name_finder=finder).status == INDEXED
+    assert len(seen) == 2
+
+
 def test_a_good_document_is_indexed_with_a_version_id_and_lineage() -> None:
     result = run("a-br-policies-2026")
     assert result.status == INDEXED and result.issues == []

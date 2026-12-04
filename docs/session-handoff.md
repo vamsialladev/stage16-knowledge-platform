@@ -48,6 +48,7 @@ None yet.
 | A24 | Forgetting the current version makes the newest remaining version current again | Follows "newest effective date wins" (ADR 0006). A data owner who wants no version served forgets them all; the runbook says so |
 | A25 | "Current" = newest effective date that is not in the future, recomputed in the ingest transaction and on every poll | A version dated tomorrow becomes current within one poll interval (60 s) of midnight |
 | A26 | Store and NER tests run against a Postgres 17 + pgvector 0.8.7 service container in CI (password `postgres`, localhost only, not a secret); the laptop skips them | Plan section 8 and the standing order: no Docker stacks on the laptop without "machine is free" |
+| A27 | The NER name model runs on every tenant document and never on the six public government documents; the rules (emails, phones, cards, cue-word names) run on all | With the model on, the Food Code 2022 lost 611 words, led by "Listeria" (85), journal abbreviations and citation authors (CI run 47424697749). Those names are already published; removing them protects no one and hurts food-safety search. Reversible: one line in `pipeline.names_for` |
 
 ## Status in one line
 

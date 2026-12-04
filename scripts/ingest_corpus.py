@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from eval.spans import contains_span  # noqa: E402
 from kplatform import catalog, lineage, ner, pii  # noqa: E402
+from kplatform.parsers import parse_bytes  # noqa: E402
 from kplatform.pipeline import INDEXED, IngestResult, ingest  # noqa: E402
 from kplatform.registry import Registry  # noqa: E402
 
@@ -46,29 +47,10 @@ def load_toml(path: Path) -> dict:
         return tomllib.load(handle)
 
 
-class _Recorder:
-    """Wraps the name finder so the text it saw and the spans it returned can be replayed without running the
-    model twice (used to list what was redacted in the public documents)."""
-
-    def __init__(self, finder: pii.NameFinder | None) -> None:
-        self.finder = finder
-        self.text = ""
-        self.spans: list[tuple[int, int]] = []
-
-    def __call__(self, text: str) -> list[tuple[int, int]]:
-        self.text = text
-        self.spans = list(self.finder(text)) if self.finder else []
-        return self.spans
-
-    def replay(self, text: str) -> list[tuple[int, int]]:
-        return self.spans if text == self.text else []
-
-
-def top_redacted_names(text: str, recorder: _Recorder, n: int = 12) -> list[list]:
-    """The most frequent strings redacted as names. Public documents only: their text is public."""
-    found = Counter(
-        text[span.start : span.end] for span in pii.find_spans(text, recorder.replay) if span.kind == "name"
-    )
+def top_redacted_names(text: str, n: int = 12) -> list[list]:
+    """The strings most often redacted as names, by the rules (the NER model never runs on public documents,
+    ``pipeline.names_for``). Public documents only: their text is public."""
+    found = Counter(text[span.start : span.end] for span in pii.find_spans(text) if span.kind == "name")
     return [[name, count] for name, count in found.most_common(n)]
 
 
@@ -77,27 +59,27 @@ def run(chunker: str, skip_public: bool, name_finder: pii.NameFinder | None = No
     manifest = {doc["id"]: doc for doc in load_toml(MANIFEST)["document"]}
     registry = Registry()
     results: list[IngestResult] = []
-    recorder = _Recorder(name_finder)
     for entry in catalog.load_entries():
         if skip_public and entry["source"] == "public":
             continue
         meta, _ = catalog.validate(entry, tenants)
         path = catalog.source_file(meta) if meta else ROOT / "data" / str(entry.get("path", ""))
         public = manifest.get(entry["id"], {})
-        recorder.text, recorder.spans = "", []
+        data = path.read_bytes()
         result = ingest(
             entry,
-            path.read_bytes(),
+            data,
             path.suffix,
             registry,
             tenants,
             chunker=chunker,
-            name_finder=recorder,
+            name_finder=name_finder,
             source_uri=public.get("url") or path.relative_to(ROOT).as_posix(),
             licence=public.get("licence", "MIT (synthetic, this repository)"),
         )
-        if meta and meta.tenant == "public" and recorder.text:
-            manifest.setdefault(entry["id"], {})["top_redacted_names"] = top_redacted_names(recorder.text, recorder)
+        if meta and meta.tenant == "public" and result.status == INDEXED:
+            names = top_redacted_names(parse_bytes(data, path.suffix).text)
+            manifest.setdefault(entry["id"], {})["top_redacted_names"] = names
         registry.record(result)
         results.append(result)
     return results, manifest

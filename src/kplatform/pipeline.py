@@ -59,6 +59,16 @@ def version_id(doc_id: str, digest: str) -> str:
     return f"{doc_id}@{digest[:12]}"
 
 
+def names_for(meta: DocMeta, name_finder: pii.NameFinder | None) -> pii.NameFinder | None:
+    """The NER name finder runs on every tenant document, never on the real public government documents.
+
+    Those are published, and their names are citation authors and committee members. Run on them, the model
+    redacted 611 words in the Food Code 2022, led by "Listeria" (85), journal abbreviations and authors
+    (CI run 47424697749): words a food-safety question needs, removed for no privacy gain. The rules (emails,
+    phones, cards, cue-word names) still run on every document. Handoff A27."""
+    return None if meta.tenant == "public" else name_finder
+
+
 def make_chunks(text: str, chunker: str, cap: int) -> list[chunking.Chunk]:
     if chunker == "structure":
         return chunking.structure_chunks(text, cap=cap)
@@ -102,7 +112,7 @@ def ingest(
             outcome = quality.check(quality.Candidate(meta, parsed, digest, len(data)), index)
             result.issues.extend(outcome.issues)
             if outcome.passed:
-                redaction = pii.redact(parsed.text, name_finder)
+                redaction = pii.redact(parsed.text, names_for(meta, name_finder))
                 result.redactions = redaction.counts
                 pieces = make_chunks(redaction.text, chunker, cap)
                 result.chunks = [

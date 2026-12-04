@@ -126,6 +126,14 @@ tests = ["tests/test_kp_pii.py", "tests/test_kp_pipeline.py"]
 
 [[mutation]]
 guard = "PII redaction"
+bug = "the name model is skipped on tenant documents (it should be skipped on public documents only)"
+file = "src/kplatform/pipeline.py"
+find = 'return None if meta.tenant == "public" else name_finder'
+replace = "return None"
+tests = ["tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "PII redaction"
 bug = "model-found names skip the ordinary-word and name-shape filters (30,522 false names, CI run 47423298644)"
 file = "src/kplatform/pii.py"
 find = "cleaned = _clean_name(text, start, end, ordinary, strict=True)"
