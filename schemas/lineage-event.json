@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vamsialladev/stage16-knowledge-platform/schemas/lineage-event.json",
+  "title": "Stage 16 lineage run event (OpenLineage 2-0-2 field names; ids, hashes and counts only)",
+  "type": "object",
+  "required": ["eventType", "eventTime", "run", "job", "inputs", "outputs", "producer", "schemaURL"],
+  "additionalProperties": false,
+  "properties": {
+    "eventType": { "enum": ["START", "COMPLETE", "FAIL"] },
+    "eventTime": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$" },
+    "run": {
+      "type": "object",
+      "required": ["runId"],
+      "additionalProperties": false,
+      "properties": {
+        "runId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      }
+    },
+    "job": {
+      "type": "object",
+      "required": ["namespace", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "namespace": { "const": "stage16" },
+        "name": { "enum": ["ingest", "reindex", "forget"] }
+      }
+    },
+    "inputs": { "type": "array", "items": { "$ref": "#/$defs/dataset" } },
+    "outputs": { "type": "array", "items": { "$ref": "#/$defs/dataset" } },
+    "producer": { "type": "string", "format": "uri" },
+    "schemaURL": { "type": "string", "format": "uri" }
+  },
+  "$defs": {
+    "dataset": {
+      "type": "object",
+      "required": ["namespace", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "namespace": { "type": "string", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 200 },
+        "facets": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stage16": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "licence": { "type": "string", "maxLength": 80 },
+                "source": { "type": "string", "maxLength": 40 },
+                "version_id": { "type": "string", "maxLength": 120 },
+                "chunks": { "type": "integer", "minimum": 0 },
+                "chunker": { "type": "string", "maxLength": 40 },
+                "embedding_model": { "type": "string", "maxLength": 120 },
+                "status": { "enum": ["indexed", "quarantined", "forgotten", "superseded"] },
+                "reasons": {
+                  "type": "array",
+                  "items": { "type": "string", "pattern": "^[QW][0-9]_[A-Z_]+$" }
+                },
+                "redactions": {
+                  "type": "object",
+                  "additionalProperties": { "type": "integer", "minimum": 0 }
+                },
+                "reason": { "type": "string", "maxLength": 80 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

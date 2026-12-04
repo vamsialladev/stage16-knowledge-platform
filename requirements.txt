@@ -1,4 +1,6 @@
-# Runtime core. Phase 1 needs only the PDF reader for the label check; the pipeline's pins arrive with M1.
-# Pinned with ~= (patch updates only).
+# Runtime core: the ingest pipeline (no database, no model). Pinned with ~= (patch updates only).
+# The database, model and API pins arrive with the store and retrieval work, in their own file.
 # 6.21.4: pip-audit listed 18 advisories against 6.19.0, the last fixed in 6.21.4 (CI run 47413810430).
 pypdf~=6.21.4
+# Lineage events are validated against schemas/lineage-event.json (ADR 0016).
+jsonschema~=4.26.0

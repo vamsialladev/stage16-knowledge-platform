@@ -21,7 +21,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 "scripts/*" = ["S603", "S607"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["scripts", "eval"]
+known-first-party = ["kplatform", "scripts", "eval"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -29,7 +29,7 @@ pythonpath = ["src", "."]
 addopts = "-q -ra"
 
 [tool.coverage.run]
-source = ["scripts", "eval"]
+source = ["src", "scripts", "eval"]
 
 [tool.coverage.report]
 fail_under = 85

@@ -1,0 +1,161 @@
+# Planted bugs, one per guard (ADR 0012). scripts/mutation_proof.py plants each one, runs the listed tests, requires
+# a failure and restores the file. `find` must occur exactly once in `file`. Retrieval, deletion, API-key and span
+# guards are added with the code they guard (M2).
+
+[[mutation]]
+guard = "Catalogue (Q3)"
+bug = "a missing field is not reported"
+file = "src/kplatform/catalog.py"
+find = '''    if missing:
+        return None, [Issue("Q3_CATALOGUE", f"missing field(s): {', '.join(missing)}")]'''
+replace = '''    if False:
+        return None, []'''
+tests = ["tests/test_kp_catalog.py"]
+
+[[mutation]]
+guard = "Catalogue (Q3)"
+bug = "unknown role names accepted"
+file = "src/kplatform/catalog.py"
+find = "if roles is None or not set(roles) <= ROLES:"
+replace = "if roles is None:"
+tests = ["tests/test_kp_catalog.py"]
+
+[[mutation]]
+guard = "Catalogue (Q4)"
+bug = "a non-public document may sit in the public tenant"
+file = "src/kplatform/catalog.py"
+find = 'if tenant == "public" and raw["classification"] != "public":'
+replace = "if False:"
+tests = ["tests/test_kp_catalog.py"]
+
+[[mutation]]
+guard = "Quality gate (Q1)"
+bug = "a PDF without a text layer passes"
+file = "src/kplatform/quality.py"
+find = 'if doc.parsed.fmt == "pdf" and chars < MIN_CHARS_PER_PAGE * doc.parsed.pages:'
+replace = "if False:"
+tests = ["tests/test_kp_quality.py", "tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "Quality gate (Q2)"
+bug = "broken encoding passes"
+file = "src/kplatform/quality.py"
+find = "if bad / len(text) > MAX_BAD_CHAR_SHARE:"
+replace = "if False:"
+tests = ["tests/test_kp_quality.py"]
+
+[[mutation]]
+guard = "Quality gate (Q5)"
+bug = "duplicates pass"
+file = "src/kplatform/quality.py"
+find = "if owner is not None and owner != doc.meta.id:"
+replace = "if False:"
+tests = ["tests/test_kp_quality.py", "tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "Quality gate (Q6)"
+bug = "two versions with the same effective date pass"
+file = "src/kplatform/quality.py"
+find = "if other != doc.meta.id and effective == doc.meta.effective:"
+replace = "if False:"
+tests = ["tests/test_kp_quality.py", "tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "Quality gate (Q7)"
+bug = "forgotten content can be ingested again"
+file = "src/kplatform/quality.py"
+find = "if index.is_tombstoned(doc.content_hash):"
+replace = "if False:"
+tests = ["tests/test_kp_quality.py", "tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "Quality gate (Q8)"
+bug = "oversize files pass"
+file = "src/kplatform/quality.py"
+find = "if doc.size_bytes > MAX_BYTES:"
+replace = "if False:"
+tests = ["tests/test_kp_quality.py"]
+
+[[mutation]]
+guard = "Quality gate (Q8)"
+bug = "zero chunks pass"
+file = "src/kplatform/quality.py"
+find = "if chunk_count == 0:"
+replace = "if False:"
+tests = ["tests/test_kp_quality.py"]
+
+[[mutation]]
+guard = "PII redaction"
+bug = "email detector skipped"
+file = "src/kplatform/pii.py"
+find = 'spans: list[Span] = [Span("email", m.start(), m.end()) for m in EMAIL.finditer(text)]'
+replace = "spans: list[Span] = []"
+tests = ["tests/test_kp_pii.py", "tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "PII redaction"
+bug = "phone detector skipped"
+file = "src/kplatform/pii.py"
+find = 'spans += [Span("phone", m.start(), m.end()) for m in PHONE.finditer(text)]'
+replace = "spans += []"
+tests = ["tests/test_kp_pii.py", "tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "PII redaction"
+bug = "card detector skipped"
+file = "src/kplatform/pii.py"
+find = "if 13 <= len(digits) <= 19 and luhn_ok(digits):"
+replace = "if False:"
+tests = ["tests/test_kp_pii.py", "tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "PII redaction"
+bug = "name-after-cue detector skipped"
+file = "src/kplatform/pii.py"
+find = "candidates = [NAME_AT.match(text, cue.end()) for cue in NAME_CUE.finditer(text)]"
+replace = "candidates = []"
+tests = ["tests/test_kp_pii.py", "tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "PII redaction"
+bug = "a found name's lone first name left in place"
+file = "src/kplatform/pii.py"
+find = "spans += _name_parts(text, spans)"
+replace = "spans += []"
+tests = ["tests/test_kp_pii.py", "tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "PII redaction"
+bug = "chunks made from the unredacted text"
+file = "src/kplatform/pipeline.py"
+find = "pieces = make_chunks(redaction.text, chunker, cap)"
+replace = "pieces = make_chunks(parsed.text, chunker, cap)"
+tests = ["tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "Injection flag"
+bug = "detector skipped"
+file = "src/kplatform/pipeline.py"
+find = "ChunkOut(piece.ordinal, piece.text, piece.section, injection.is_untrusted(piece.text))"
+replace = "ChunkOut(piece.ordinal, piece.text, piece.section, False)"
+tests = ["tests/test_kp_pipeline.py", "tests/test_ingest_corpus.py"]
+
+[[mutation]]
+guard = "Lineage holds no text"
+bug = "the schema accepts any facet field"
+file = "schemas/lineage-event.json"
+find = '''              "additionalProperties": false,
+              "properties": {
+                "sha256"'''
+replace = '''              "additionalProperties": true,
+              "properties": {
+                "sha256"'''
+tests = ["tests/test_kp_lineage.py"]
+
+[[mutation]]
+guard = "Sealed-file guard"
+bug = "a held-out file allowed in the tree"
+file = "scripts/check_sealed.py"
+find = 'FORBIDDEN = re.compile(r"(^|/)sealed/|heldout.*\.jsonl$|held_out.*\.jsonl$", re.IGNORECASE)'
+replace = 'FORBIDDEN = re.compile(r"(?!x)x")'
+tests = ["tests/test_check_sealed.py"]

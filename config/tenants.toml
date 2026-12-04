@@ -1,0 +1,14 @@
+# Tenants and their properties (fictional). "public" holds real public-domain documents readable by every tenant.
+# The platform refuses a catalogue entry that names a tenant or property not listed here (quality check Q3).
+
+[tenant.tenant-a]
+name = "The hotel group of every earlier stage (fictional)"
+properties = ["beach-resort", "mountain-lodge"]
+
+[tenant.tenant-b]
+name = "Lakeview Inn, a second fictional hotel group sharing the platform"
+properties = ["lakeview-inn"]
+
+[tenant.public]
+name = "Real public-domain documents"
+properties = []

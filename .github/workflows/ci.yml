@@ -101,6 +101,55 @@ jobs:
           path: data/public/raw/*.mismatch
           if-no-files-found: ignore
 
+  ingest:
+    name: Ingest (real documents)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt
+      - name: The committed public documents match their pins
+        run: python scripts/fetch_corpus.py
+      - name: All 29 documents through the pipeline, structure-aware chunks (quarantine, PII, injection, lineage)
+        run: python scripts/ingest_corpus.py 2>&1 | tee ingest-structure.txt
+      - name: The same with the baseline's fixed windows
+        run: python scripts/ingest_corpus.py --chunker fixed 2>&1 | tee ingest-fixed.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ingest-report
+          path: |
+            results/ingest/
+            ingest-*.txt
+
+  mutation-proof:
+    name: Planted-bug proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Plant one bug per guard; a test must fail each time; the tree must be clean afterwards
+        run: python scripts/mutation_proof.py 2>&1 | tee mutation-output.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mutation-report
+          path: |
+            mutation-report.md
+            mutation-report.json
+            mutation-output.txt
+
   dependency-audit:
     name: Dependency audit
     runs-on: ubuntu-latest
