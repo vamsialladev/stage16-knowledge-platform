@@ -56,6 +56,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   models)" CI job. `load_corpus.py --chunker fixed` loads the chunking ablation.
 - `scripts/ops_metrics.py`: ingest latency (O2) and a wall-clock freshness simulation (O3, 20 changes, 60-second
   poll); an "Operations" CI job. The dev report adds a per-stage time breakdown.
+- `scripts/tune_dev.py` and a "Dev tuning sweep" workflow: the platform at several rerank depths on dev, with a
+  selection rule fixed before any result. The Search job writes `EXPLAIN ANALYZE` plans of the three slowest
+  keyword queries (`PgStore.explain_keyword`, dev queries only).
+- Committed results: `results/ops/` (O2, O3) and a second dev report with stage times.
 
 ### Changed
 

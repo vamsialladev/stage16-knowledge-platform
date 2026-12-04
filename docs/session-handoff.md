@@ -68,6 +68,7 @@ None yet.
 | A44 | O2 ingest latency: every catalogue document under 1 MB through `Platform.ingest` into an empty database, models loaded before timing, three runs. O3 freshness: one synthetic SOP family in a temporary folder, 60-second poll, 20 new versions at random moments (seed 16), lag until a search returns the new version and no older one; an empty database except for that family | The registration fixes the poll and the count, not the setup. Loading the models is a process start cost, not a per-document one. Neighbouring documents do not change when a poll picks up a file |
 | A45 | The dev report shows each search stage's p50 and p95 (keyword, embed, vector, fuse, rerank, post-check) from the slowest run | The smoke runs put hybrid p95 at 3.0 to 3.5 s against an 800 ms mark; tuning must be aimed at the stage that costs the time, on dev only |
 | A46 | Reports list model-file hashes as `{"sha256", "file"}` entries, hash first; the committed first dev report was re-shaped the same way before it was pushed (values unchanged, noted in the file) | The pre-push gitleaks hook blocked `"…/tokenizer.json": "<hash>"` as a generic API key (6 findings, all public model-file hashes). **No allowlist was added**: that would weaken a gate, which is yours to approve. The run's own artifact keeps the original shape |
+| A47 | Latency tuning is a dev-only sweep of the rerank depth (5, 10, 15, 20, 30; `scripts/tune_dev.py`, its own non-required workflow). **Rule fixed before any sweep result:** among depths whose worst-run p95 is within 800 ms, the highest recall@5, then MRR@10, then the lowest p95; if none is within, keep 30 and report O1 as FAIL. The keyword leg is diagnosed with `EXPLAIN ANALYZE` of the slowest dev queries in the Search job | Registration 001 allows tuning the rerank depth on dev. A rule written after the table could be fitted to it. The keyword leg's p95 (825 ms) breaks the mark on its own, so both must change; plans show the cause instead of a guess |
 ## Status in one line
 
 Phase 1 merged (pull request #1, `574f49b`); M1 part 1, the ingest pipeline, merged (pull request #2, `47ff39d`);
@@ -75,8 +76,10 @@ nine CI checks required on `main`. M1 part 2 (Postgres store, versions, NER, fol
 (pull request #3, `0a3af54`). M2 merged: retrieval core (#4, `f072ac8`), API, keys, traces, container and deletion
 proof (#5, `5cd29a4`; forget 3/3 with 0 canary hits). M3 part 1, the dev harness, merged (#6, `79d2889`). **First
 dev run, untuned (verification log 25): recall@5 0.923, +0.250 over B0 (CI +0.135 to +0.365), every safety mark 0;
-latency p95 3,000 ms against 800: FAIL.** Next: the operations measurements (O2, O3), the watcher fix (A43), then
-tuning on dev aimed at the slowest stages. PII recall with NER 92.0% (mark 0.95, A31) is still open. Spend $0.
+latency p95 3,000 ms against 800: FAIL.** M3 part 2 merged (#7, `ee1ea83`): watcher fix (A43); **O2 ingest p95
+0.49 s and O3 freshness p95 55.9 s, both PASS** (log 26); thirteen checks required. Now: latency tuning on dev
+(A47): rerank p95 1,864 ms and keyword p95 825 ms are the two costs. PII recall with NER 92.0% (mark 0.95, A31) is
+still open. Spend $0.
 
 ## Where everything is
 

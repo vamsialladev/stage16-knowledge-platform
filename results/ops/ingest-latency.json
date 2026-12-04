@@ -1,0 +1,154 @@
+{
+  "per_run": [
+    {
+      "documents": 25,
+      "p50_s": 0.077,
+      "p95_s": 0.48,
+      "max_s": 1.295
+    },
+    {
+      "documents": 25,
+      "p50_s": 0.075,
+      "p95_s": 0.483,
+      "max_s": 1.296
+    },
+    {
+      "documents": 25,
+      "p50_s": 0.084,
+      "p95_s": 0.493,
+      "max_s": 1.308
+    }
+  ],
+  "worst_run_p95_s": 0.493,
+  "mark_p95_s": 30,
+  "result": "PASS",
+  "per_document_s": {
+    "ada-business-brief-hotels": [
+      0.48,
+      0.483,
+      0.493
+    ],
+    "ftc-fees-rule-faq": [
+      1.295,
+      1.296,
+      1.308
+    ],
+    "a-br-policies-2026": [
+      0.113,
+      0.109,
+      0.173
+    ],
+    "a-br-policies-2024": [
+      0.028,
+      0.028,
+      0.036
+    ],
+    "a-br-guest-handbook": [
+      0.101,
+      0.099,
+      0.099
+    ],
+    "a-br-spa-menu": [
+      0.077,
+      0.076,
+      0.077
+    ],
+    "a-br-restaurant-menu": [
+      0.223,
+      0.061,
+      0.06
+    ],
+    "a-br-fire-safety-scan": [
+      0.003,
+      0.002,
+      0.002
+    ],
+    "a-br-pool-sop": [
+      0.086,
+      0.085,
+      0.084
+    ],
+    "a-br-budget-2027": [
+      0.078,
+      0.077,
+      0.079
+    ],
+    "a-ml-policies": [
+      0.089,
+      0.088,
+      0.089
+    ],
+    "a-ml-guest-handbook": [
+      0.075,
+      0.075,
+      0.119
+    ],
+    "a-ml-front-desk-notes": [
+      0.04,
+      0.044,
+      0.04
+    ],
+    "a-ml-events-weddings": [
+      0.044,
+      0.043,
+      0.044
+    ],
+    "a-brand-standards": [
+      0.11,
+      0.116,
+      0.109
+    ],
+    "a-guest-handbook": [
+      0.091,
+      0.081,
+      0.082
+    ],
+    "a-loyalty-program": [
+      0.101,
+      0.103,
+      0.094
+    ],
+    "a-housekeeping-sop": [
+      0.05,
+      0.047,
+      0.047
+    ],
+    "a-allergen-sop-v1": [
+      0.061,
+      0.06,
+      0.061
+    ],
+    "a-allergen-sop-v2": [
+      0.062,
+      0.063,
+      0.065
+    ],
+    "a-vendor-linen-faq": [
+      0.073,
+      0.065,
+      0.102
+    ],
+    "a-key-control-sop": [
+      0.077,
+      0.075,
+      0.132
+    ],
+    "a-hr-incident-log": [
+      0.138,
+      0.139,
+      0.221
+    ],
+    "b-lakeview-policies": [
+      0.07,
+      0.07,
+      0.108
+    ],
+    "b-hr-contacts": [
+      0.043,
+      0.044,
+      0.044
+    ]
+  },
+  "commit": "24f05dc89b778c24cdc3c63d80c6b0946eaa4c9d",
+  "actions_run": "47443844931"
+}

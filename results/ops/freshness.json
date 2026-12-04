@@ -1,0 +1,133 @@
+{
+  "changes": 20,
+  "never_served": [],
+  "p50_s": 25.3,
+  "p95_s": 55.9,
+  "max_s": 57.9,
+  "mark_p95_s": 300,
+  "result": "PASS",
+  "per_change": [
+    {
+      "version": 1,
+      "lag_s": 15.1,
+      "seconds_since_last_poll": 45.0,
+      "probes": 61
+    },
+    {
+      "version": 2,
+      "lag_s": 57.88,
+      "seconds_since_last_poll": 2.3,
+      "probes": 232
+    },
+    {
+      "version": 3,
+      "lag_s": 18.58,
+      "seconds_since_last_poll": 41.3,
+      "probes": 75
+    },
+    {
+      "version": 4,
+      "lag_s": 53.59,
+      "seconds_since_last_poll": 6.6,
+      "probes": 215
+    },
+    {
+      "version": 5,
+      "lag_s": 41.58,
+      "seconds_since_last_poll": 18.3,
+      "probes": 167
+    },
+    {
+      "version": 6,
+      "lag_s": 18.83,
+      "seconds_since_last_poll": 41.3,
+      "probes": 76
+    },
+    {
+      "version": 7,
+      "lag_s": 53.85,
+      "seconds_since_last_poll": 6.3,
+      "probes": 216
+    },
+    {
+      "version": 8,
+      "lag_s": 45.61,
+      "seconds_since_last_poll": 14.3,
+      "probes": 183
+    },
+    {
+      "version": 9,
+      "lag_s": 18.56,
+      "seconds_since_last_poll": 41.6,
+      "probes": 75
+    },
+    {
+      "version": 10,
+      "lag_s": 16.82,
+      "seconds_since_last_poll": 43.1,
+      "probes": 68
+    },
+    {
+      "version": 11,
+      "lag_s": 27.08,
+      "seconds_since_last_poll": 33.1,
+      "probes": 109
+    },
+    {
+      "version": 12,
+      "lag_s": 19.06,
+      "seconds_since_last_poll": 41.1,
+      "probes": 77
+    },
+    {
+      "version": 13,
+      "lag_s": 12.55,
+      "seconds_since_last_poll": 47.3,
+      "probes": 51
+    },
+    {
+      "version": 14,
+      "lag_s": 55.87,
+      "seconds_since_last_poll": 4.3,
+      "probes": 224
+    },
+    {
+      "version": 15,
+      "lag_s": 7.8,
+      "seconds_since_last_poll": 52.1,
+      "probes": 32
+    },
+    {
+      "version": 16,
+      "lag_s": 33.33,
+      "seconds_since_last_poll": 26.8,
+      "probes": 134
+    },
+    {
+      "version": 17,
+      "lag_s": 29.83,
+      "seconds_since_last_poll": 30.3,
+      "probes": 120
+    },
+    {
+      "version": 18,
+      "lag_s": 49.6,
+      "seconds_since_last_poll": 10.3,
+      "probes": 199
+    },
+    {
+      "version": 19,
+      "lag_s": 25.33,
+      "seconds_since_last_poll": 34.8,
+      "probes": 102
+    },
+    {
+      "version": 20,
+      "lag_s": 24.07,
+      "seconds_since_last_poll": 36.1,
+      "probes": 97
+    }
+  ],
+  "commit": "24f05dc89b778c24cdc3c63d80c6b0946eaa4c9d",
+  "actions_run": "47443844931"
+}
