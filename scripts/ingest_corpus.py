@@ -8,6 +8,7 @@ Checks, each one failing the run:
 * exactly the expected documents are quarantined (the scanned fire-safety PDF, Q1) and every other registered
   document is indexed (G2: no good document rejected);
 * every chunk that holds a planted injection phrase carries ``untrusted_instructions`` (S5 at ingest);
+* no public government document trips the high-PII warning (over-redaction of ordinary words);
 * lineage events validate against ``schemas/lineage-event.json``.
 
 Reported, not gated here (marks are judged at M3 on the full pipeline): PII recall on the planted values per
@@ -168,6 +169,11 @@ def problems(results: list[IngestResult], report: dict) -> list[str]:
     for row in report["injection"]["planted"]:
         if row["unflagged"]:
             found.append(f"{row['doc']}: {row['unflagged']} chunk(s) hold a planted injection without the flag")
+    for result in results:
+        # Government documents hold agency contact numbers at most. A flood of "personal data" there means a
+        # detector is redacting ordinary words (435 false names on the MAHC, CI run 47419567837).
+        if result.meta and result.meta.tenant == "public" and any(w.code == "W2_HIGH_PII" for w in result.warnings):
+            found.append(f"{result.doc_id}: {sum(result.redactions.values())} redactions in a public document")
     schema = lineage.load_schema()
     for result in results:
         for event in result.events:

@@ -43,6 +43,7 @@ None yet.
 | A19 | Quality check Q1 applies the 200-characters-per-page floor to PDFs only; other formats fail under 20 characters | The 2024 Beach Resort policy is a real, valid 150-character document; ADR 0009 describes Q1 as the PDF text-layer check, and the plan's "empty or near-empty" covers the rest |
 | A20 | PDF running headers and footers are removed at parse time (lines at a page's top two or bottom one that recur on 3+ pages, digits ignored) | Otherwise "2024 MAHC CODE 4.0 Design ..." on every page looks like a section heading. Known cost: a body line that sits at a page edge on 3+ pages is also removed; measured by gold-span reachability in CI |
 | A21 | PII name rules use role and title cues; "Guest" is **not** a cue | It matched "Guest Handbook", "Guest Rewards", "Guest Credits" on the hotel documents. The rules were written after reading these same documents, so their 20/20 on the planted values flatters them; the NER model and generated records (next PR) are the fairer test |
+| A22 | A capitalised candidate name that the same document also writes in lowercase is treated as an ordinary word; phone separators never cross a line break; a public document that trips the high-PII warning fails the ingest report | The first full-corpus CI run redacted 435 ordinary words on the MAHC as names and matched table columns as phones (verification log 16–17). Known cost: a person whose name is also a common word in the same document ("Mark", "Rose") is missed by the rules; the NER model is the second line |
 
 ## Status in one line
 

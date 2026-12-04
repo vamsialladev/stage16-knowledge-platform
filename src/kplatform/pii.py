@@ -26,9 +26,11 @@ PLACEHOLDER = {
 
 EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 # North American numbers, with or without +1, and E.164 international numbers.
+# Separators are a space, dot or hyphen, never a line break: "600\n800\n1000" is a table column (MAHC, CI run
+# 47419567837), not a phone number.
 PHONE = re.compile(
-    r"(?<![\w-])(?:\+1[\s.-]?)?(?:\(\d{3}\)\s?|\d{3}[\s.-])\d{3}[\s.-]\d{4}(?![\w-])"
-    r"|(?<![\w+])\+(?:[2-9]\d{0,2})[\s.-]?\d{2,4}(?:[\s.-]?\d{2,4}){2,4}(?!\w)"
+    r"(?<![\w-])(?:\+1[ .-]?)?(?:\(\d{3}\) ?|\d{3}[ .-])\d{3}[ .-]\d{4}(?![\w-])"
+    r"|(?<![\w+])\+(?:[2-9]\d{0,2})[ .-]?\d{2,4}(?:[ .-]?\d{2,4}){2,4}(?!\w)"
 )
 CARD_CANDIDATE = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
 DATE_OF_BIRTH = re.compile(
@@ -127,11 +129,21 @@ def _value_span(kind: str, match: re.Match[str]) -> Span:
     return Span(kind, match.start("value"), match.end("value"))
 
 
-def _clean_name(text: str, start: int, end: int) -> tuple[int, int] | None:
-    """The leading name-like words of a candidate, up to the first known non-name word; None if there are none."""
+def lowercase_words(text: str) -> frozenset[str]:
+    """Words the document itself writes in lowercase. A capitalised candidate that also appears in lowercase in the
+    same document ("Supervisor" next to "supervisor") is an ordinary word, not a name. Seen on the MAHC, where
+    "Lifeguard Supervisor Training" after the "Lifeguard" cue gave 435 false names (CI run 47419567837).
+    Email addresses and web addresses are left out: ``priya.raman@...`` must not make "Raman" an ordinary word."""
+    prose = re.sub(r"\S+@\S+|https?://\S+|www\.\S+", " ", text)
+    return frozenset(re.findall(r"(?<![A-Za-z])[a-z][a-z'-]*", prose))
+
+
+def _clean_name(text: str, start: int, end: int, ordinary: frozenset[str] = frozenset()) -> tuple[int, int] | None:
+    """The leading name-like words of a candidate, up to the first non-name word; None if there are none."""
     kept: list[re.Match[str]] = []
     for word in re.finditer(r"\S+", text[start:end]):
-        if word.group(0).strip(".,:;'") in NOT_NAMES:
+        bare = word.group(0).strip(".,:;'")
+        if bare in NOT_NAMES or bare.lower() in ordinary:
             break
         kept.append(word)
     if not kept:
@@ -150,10 +162,11 @@ def find_rule_spans(text: str) -> list[Span]:
     spans += [Span("phone", m.start(), m.end()) for m in PHONE.finditer(text)]
     candidates = [NAME_AT.match(text, cue.end()) for cue in NAME_CUE.finditer(text)]
     candidates += list(NAME_FROM_NOTE.finditer(text))
+    ordinary = lowercase_words(text)
     for match in candidates:
         if match is None:
             continue
-        cleaned = _clean_name(text, match.start("value"), match.end("value"))
+        cleaned = _clean_name(text, match.start("value"), match.end("value"), ordinary)
         if cleaned:
             spans.append(Span("name", *cleaned))
     return spans

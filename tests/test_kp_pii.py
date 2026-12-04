@@ -60,6 +60,21 @@ def test_ordinary_hotel_and_code_text_is_left_alone(text: str) -> None:
     assert kinds(text) == []
 
 
+def test_table_columns_split_over_lines_are_not_phone_numbers() -> None:
+    assert kinds("Flow rate\n600\n800\n1000\ngallons") == []
+
+
+def test_a_capitalised_term_the_document_also_writes_in_lowercase_is_not_a_name() -> None:
+    text = "4.1 Lifeguard Supervisor Training\nThe lifeguard supervisor completes training each year."
+    assert kinds(text) == []
+    assert ("name", "Daniel Okafor") in kinds("Lifeguard Daniel Okafor fell. The supervisor called.")
+
+
+def test_email_addresses_do_not_make_a_person_an_ordinary_word() -> None:
+    text = "HR lead: Grace Abernathy, grace.abernathy@lakeview-staff.example"
+    assert ("name", "Grace Abernathy") in kinds(text)
+
+
 def test_redaction_uses_typed_placeholders_and_counts_only() -> None:
     text = "Payroll: Samuel Ortiz, s.ortiz@lakeview-staff.example, (612) 555-0123, employee no. L-2201."
     redacted = pii.redact(text)
