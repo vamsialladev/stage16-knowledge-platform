@@ -120,9 +120,25 @@ tests = ["tests/test_kp_pii.py", "tests/test_kp_pipeline.py"]
 guard = "PII redaction"
 bug = "a found name's lone first name left in place"
 file = "src/kplatform/pii.py"
-find = "spans += _name_parts(text, spans)"
+find = "spans += _name_parts(text, spread)"
 replace = "spans += []"
 tests = ["tests/test_kp_pii.py", "tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "PII redaction"
+bug = "the name model is skipped on tenant documents (it should be skipped on public documents only)"
+file = "src/kplatform/pipeline.py"
+find = 'return None if meta.tenant == "public" else name_finder'
+replace = "return None"
+tests = ["tests/test_kp_pipeline.py"]
+
+[[mutation]]
+guard = "PII redaction"
+bug = "model-found names skip the ordinary-word and name-shape filters (30,522 false names, CI run 47423298644)"
+file = "src/kplatform/pii.py"
+find = "cleaned = _clean_name(text, start, end, ordinary, strict=True)"
+replace = "cleaned = _clean_name(text, start, end)"
+tests = ["tests/test_kp_pii.py"]
 
 [[mutation]]
 guard = "PII redaction"
@@ -151,6 +167,39 @@ replace = '''              "additionalProperties": true,
               "properties": {
                 "sha256"'''
 tests = ["tests/test_kp_lineage.py"]
+
+[[mutation]]
+guard = "Version flip (ADR 0006)"
+bug = "the old version is not cleared when a newer one lands"
+file = "src/kplatform/store.py"
+find = '''            " WHERE family = %(f)s",'''
+replace = '''            " WHERE family = %(f)s AND NOT is_current",'''
+tests = ["tests/test_store.py"]
+
+[[mutation]]
+guard = "Version flip (ADR 0006)"
+bug = "chunk flags only ever set, never cleared"
+file = "src/kplatform/store.py"
+find = "AND chunks.is_current IS DISTINCT FROM d.is_current"
+replace = "AND d.is_current"
+tests = ["tests/test_store.py"]
+
+[[mutation]]
+guard = "Version flip (ADR 0006)"
+bug = "a future-dated version is served before its date"
+file = "src/kplatform/store.py"
+find = '''"  SELECT doc_id FROM documents WHERE family = %(f)s AND effective <= %(t)s"'''
+replace = '''"  SELECT doc_id FROM documents WHERE family = %(f)s"'''
+tests = ["tests/test_store.py"]
+
+[[mutation]]
+guard = "Deletion (ADR 0008)"
+bug = "forget leaves no tombstone, so the content can come back"
+file = "src/kplatform/store.py"
+find = '''"INSERT INTO tombstones (content_hash, doc_id, reason) VALUES (%s, %s, %s)"
+                " ON CONFLICT (content_hash) DO NOTHING",'''
+replace = '''"SELECT %s, %s, %s",'''
+tests = ["tests/test_store.py"]
 
 [[mutation]]
 guard = "Sealed-file guard"

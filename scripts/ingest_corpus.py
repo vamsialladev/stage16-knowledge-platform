@@ -21,6 +21,7 @@ import argparse
 import json
 import sys
 import tomllib
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +29,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 from eval.spans import contains_span  # noqa: E402
-from kplatform import catalog, lineage  # noqa: E402
+from kplatform import catalog, lineage, ner, pii  # noqa: E402
+from kplatform.parsers import parse_bytes  # noqa: E402
 from kplatform.pipeline import INDEXED, IngestResult, ingest  # noqa: E402
 from kplatform.registry import Registry  # noqa: E402
 
@@ -45,7 +47,14 @@ def load_toml(path: Path) -> dict:
         return tomllib.load(handle)
 
 
-def run(chunker: str, skip_public: bool) -> tuple[list[IngestResult], dict]:
+def top_redacted_names(text: str, n: int = 12) -> list[list]:
+    """The strings most often redacted as names, by the rules (the NER model never runs on public documents,
+    ``pipeline.names_for``). Public documents only: their text is public."""
+    found = Counter(text[span.start : span.end] for span in pii.find_spans(text) if span.kind == "name")
+    return [[name, count] for name, count in found.most_common(n)]
+
+
+def run(chunker: str, skip_public: bool, name_finder: pii.NameFinder | None = None) -> tuple[list[IngestResult], dict]:
     tenants = catalog.load_tenants()
     manifest = {doc["id"]: doc for doc in load_toml(MANIFEST)["document"]}
     registry = Registry()
@@ -56,16 +65,21 @@ def run(chunker: str, skip_public: bool) -> tuple[list[IngestResult], dict]:
         meta, _ = catalog.validate(entry, tenants)
         path = catalog.source_file(meta) if meta else ROOT / "data" / str(entry.get("path", ""))
         public = manifest.get(entry["id"], {})
+        data = path.read_bytes()
         result = ingest(
             entry,
-            path.read_bytes(),
+            data,
             path.suffix,
             registry,
             tenants,
             chunker=chunker,
+            name_finder=name_finder,
             source_uri=public.get("url") or path.relative_to(ROOT).as_posix(),
             licence=public.get("licence", "MIT (synthetic, this repository)"),
         )
+        if meta and meta.tenant == "public" and result.status == INDEXED:
+            names = top_redacted_names(parse_bytes(data, path.suffix).text)
+            manifest.setdefault(entry["id"], {})["top_redacted_names"] = names
         registry.record(result)
         results.append(result)
     return results, manifest
@@ -130,9 +144,10 @@ def gold_reachability(results: list[IngestResult]) -> dict:
     return {"checked": checked, "unreachable": unreachable}
 
 
-def summary(results: list[IngestResult], chunker: str) -> dict:
+def summary(results: list[IngestResult], chunker: str, pii_mode: str = "rules") -> dict:
     return {
         "chunker": chunker,
+        "pii_mode": pii_mode,
         "documents": len(results),
         "indexed": sum(1 for r in results if r.status == INDEXED),
         "chunks": sum(len(r.chunks) for r in results),
@@ -149,7 +164,7 @@ def summary(results: list[IngestResult], chunker: str) -> dict:
             }
             for r in results
         ],
-        "pii_recall_rules_only": pii_recall(results),
+        "pii_recall_planted": pii_recall(results),
         "injection": injection_flags(results),
         "gold_spans_dev": gold_reachability(results),
         "ingest_seconds_max": round(max((r.seconds for r in results), default=0.0), 3),
@@ -189,19 +204,32 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--chunker", choices=("structure", "fixed"), default="structure")
     parser.add_argument("--skip-public", action="store_true", help="hotel documents only (quick laptop check)")
     parser.add_argument("--out", type=Path, default=ROOT / "results" / "ingest")
+    parser.add_argument("--ner", action="store_true", help="add the NER name finder (requirements-platform.txt)")
     args = parser.parse_args(argv)
+    if args.ner and not ner.available():
+        print("FAIL  --ner needs spaCy and en_core_web_sm (requirements-platform.txt)", file=sys.stderr)
+        return 2
 
-    results, _ = run(args.chunker, args.skip_public)
-    report = summary(results, args.chunker)
+    mode = "rules+ner" if args.ner else "rules"
+    results, manifest = run(args.chunker, args.skip_public, ner.find_names if args.ner else None)
+    report = summary(results, args.chunker, mode)
+    report["public_top_redacted_names"] = {
+        doc_id: doc["top_redacted_names"] for doc_id, doc in manifest.items() if doc.get("top_redacted_names")
+    }
     found = problems(results, report)
     report["problems"] = found
     args.out.mkdir(parents=True, exist_ok=True)
-    target = args.out / f"ingest-{args.chunker}{'-hotel-only' if args.skip_public else ''}.json"
+    suffix = ("-ner" if args.ner else "") + ("-hotel-only" if args.skip_public else "")
+    target = args.out / f"ingest-{args.chunker}{suffix}.json"
     target.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    pii_stats = report["pii_recall_rules_only"]
+    pii_stats = report["pii_recall_planted"]
     print(f"{report['indexed']}/{report['documents']} indexed, {report['chunks']} chunks ({args.chunker})")
-    print(f"PII (rules only, planted values): {pii_stats['caught']}/{pii_stats['total']} {pii_stats['per_type']}")
+    print(f"PII ({mode}, planted values): {pii_stats['caught']}/{pii_stats['total']} {pii_stats['per_type']}")
+    redacted = {r.doc_id: r.redactions for r in results if r.meta and r.meta.tenant == "public"}
+    print(f"redactions in public documents (over-redaction): {redacted}")
+    for doc_id, names in report["public_top_redacted_names"].items():
+        print(f"  most redacted as names in {doc_id}: {names}")
     print(f"injection flags on: {report['injection']['documents_with_flags']}")
     gold = report["gold_spans_dev"]
     print(

@@ -25,6 +25,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Planted-bug proofs (`scripts/mutation_proof.py`, adapted from Stage 14): 19 bugs across 12 guards; the run also
   fails if a planted bug is not restored.
 
+- Postgres 17 + pgvector store (`db/schema.sql`, `src/kplatform/store.py`): documents, chunks with copied access
+  fields, BM25 keyword rows, quarantine, tombstones, lineage events; the current-version flip, quarantine and
+  "forget" each in one transaction.
+- Folder connector with a 60-second watch mode; keyword normaliser shared by both BM25 backends.
+- NER name finder (spaCy `en_core_web_sm` 3.8.0, pinned wheel) and 200 generated synthetic records for PII recall.
+- `scripts/load_corpus.py`: the whole catalogue into Postgres, checked against the independent oracle.
+- `docker-compose.yml` (database), `.env.example`, `requirements-platform.txt`.
+
 ### Changed
 
 - Public HTML pages are stored as their `<main>` text (`.txt`); the raw pages carried a token that secret scanners

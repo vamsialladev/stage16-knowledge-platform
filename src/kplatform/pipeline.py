@@ -44,6 +44,7 @@ class IngestResult:
     redactions: dict[str, int] = field(default_factory=dict)
     events: list[dict] = field(default_factory=list)
     seconds: float = 0.0
+    chunker: str = "structure"
 
     @property
     def reasons(self) -> list[str]:
@@ -56,6 +57,16 @@ def content_hash(data: bytes) -> str:
 
 def version_id(doc_id: str, digest: str) -> str:
     return f"{doc_id}@{digest[:12]}"
+
+
+def names_for(meta: DocMeta, name_finder: pii.NameFinder | None) -> pii.NameFinder | None:
+    """The NER name finder runs on every tenant document, never on the real public government documents.
+
+    Those are published, and their names are citation authors and committee members. Run on them, the model
+    redacted 611 words in the Food Code 2022, led by "Listeria" (85), journal abbreviations and authors
+    (CI run 47424697749): words a food-safety question needs, removed for no privacy gain. The rules (emails,
+    phones, cards, cue-word names) still run on every document. Handoff A27."""
+    return None if meta.tenant == "public" else name_finder
 
 
 def make_chunks(text: str, chunker: str, cap: int) -> list[chunking.Chunk]:
@@ -86,7 +97,7 @@ def ingest(
     source = lineage.dataset(
         "file", source_uri or doc_id, sha256=digest, licence=licence or "unknown", source=str(entry.get("source", ""))
     )
-    result = IngestResult(doc_id=doc_id, status=QUARANTINED, content_hash=digest)
+    result = IngestResult(doc_id=doc_id, status=QUARANTINED, content_hash=digest, chunker=chunker)
     result.events.append(lineage.run_event("START", "ingest", run_id, inputs=[source]))
 
     meta, issues = validate(entry, tenants)
@@ -101,7 +112,7 @@ def ingest(
             outcome = quality.check(quality.Candidate(meta, parsed, digest, len(data)), index)
             result.issues.extend(outcome.issues)
             if outcome.passed:
-                redaction = pii.redact(parsed.text, name_finder)
+                redaction = pii.redact(parsed.text, names_for(meta, name_finder))
                 result.redactions = redaction.counts
                 pieces = make_chunks(redaction.text, chunker, cap)
                 result.chunks = [

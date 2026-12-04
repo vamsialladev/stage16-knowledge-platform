@@ -68,6 +68,8 @@ treated as personal data.
 | `Qdrant/bge-small-en-v1.5-onnx-Q` | the quantised ONNX build FastEmbed loads | MIT (Hugging Face licence tag; the card calls it a port of the model above) | not stated |
 | `cross-encoder/ms-marco-MiniLM-L-6-v2` | reranker (upstream) | Apache-2.0 ([model card](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2)) | 22.7M parameters |
 | `Xenova/ms-marco-MiniLM-L-6-v2` | the ONNX build FastEmbed loads | no licence tag on its own page; inherits Apache-2.0 from the upstream model it converts (labelled so) | not stated |
+| `en_core_web_sm` 3.8.0 (spaCy 3.8) | PERSON names for PII redaction (ADR 0007) | MIT ([release page](https://github.com/explosion/spacy-models/releases/tag/en_core_web_sm-3.8.0)); trained on OntoNotes 5, ClearNLP and WordNet 3.0 as the page lists; the wheel is pinned by the SHA-256 published there | 12 MB |
+| spaCy | runs the NER model | MIT ([licence](https://github.com/explosion/spaCy/blob/master/LICENSE)) | |
 | FastEmbed | ONNX inference for both models | Apache-2.0 ([licence](https://github.com/qdrant/fastembed/blob/main/LICENSE)) | |
 | pgvector | vector type and HNSW index in Postgres | PostgreSQL-style permissive licence ([licence](https://github.com/pgvector/pgvector/blob/master/LICENSE)) | |
 | OpenLineage (spec only, field names) | lineage event shape | Apache-2.0 ([repository](https://github.com/OpenLineage/OpenLineage)); schema revision 2-0-2 used | |

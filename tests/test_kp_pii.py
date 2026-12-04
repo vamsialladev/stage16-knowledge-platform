@@ -93,6 +93,37 @@ def test_an_optional_name_finder_adds_names_the_rules_miss() -> None:
     assert pii.redact(text, finder).text == "Yesterday [NAME] fixed the boiler."
 
 
+def _finder_for(*names: str):
+    def finder(source: str) -> list[tuple[int, int]]:
+        found = []
+        for name in names:
+            start = source.find(name)
+            if start >= 0:
+                found.append((start, start + len(name)))
+        return found
+
+    return finder
+
+
+def test_model_names_that_the_document_also_writes_in_lowercase_are_ordinary_words() -> None:
+    # CI run 47423298644: model guesses like these, spread to every later use, gave 30,522 "names" in the Food Code.
+    text = "Food Establishment permits. A food establishment shall post the permit. Contact Food Establishment staff."
+    redacted = pii.redact(text, _finder_for("Food Establishment"))
+    assert "[NAME]" not in redacted.text
+
+
+def test_model_names_must_look_like_names() -> None:
+    text = "See FOOD CODE 3-501.14 before cooling."
+    assert pii.redact(text, _finder_for("FOOD CODE", "3-501.14")).counts == {}
+
+
+def test_only_full_model_names_spread_to_lone_uses() -> None:
+    text = "Ask Nadia Volkov. Volkov keeps the keys. Celsius readings are logged; Celsius is the unit."
+    redacted = pii.redact(text, _finder_for("Nadia Volkov", "Celsius"))
+    # The two-word name spreads to "Volkov"; the one-word guess is redacted where found, nowhere else.
+    assert redacted.text == "Ask [NAME]. [NAME] keeps the keys. [NAME] readings are logged; Celsius is the unit."
+
+
 def test_overlapping_detections_become_one_placeholder() -> None:
     spans = pii._merge([pii.Span("name", 0, 5), pii.Span("email", 3, 9), pii.Span("phone", 20, 25)])
     assert spans == [pii.Span("name", 0, 9), pii.Span("phone", 20, 25)]

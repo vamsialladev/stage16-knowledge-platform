@@ -32,6 +32,13 @@ class Registry:
         self._hash_owner[result.content_hash] = result.doc_id
         self._families.setdefault(result.meta.family, {})[result.doc_id] = result.meta.effective
 
+    def apply(self, result: IngestResult, today: date) -> None:
+        """The store interface used by the folder connector (no versions are served from a registry)."""
+        self.record(result)
+
+    def refresh_all(self, today: date) -> None:
+        """Nothing to refresh: a registry serves nothing."""
+
     def forget(self, doc_id: str) -> None:
         for digest, owner in list(self._hash_owner.items()):
             if owner == doc_id:

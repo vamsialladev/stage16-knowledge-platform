@@ -44,11 +44,17 @@ None yet.
 | A20 | PDF running headers and footers are removed at parse time (lines at a page's top two or bottom one that recur on 3+ pages, digits ignored) | Otherwise "2024 MAHC CODE 4.0 Design ..." on every page looks like a section heading. Known cost: a body line that sits at a page edge on 3+ pages is also removed; measured by gold-span reachability in CI |
 | A21 | PII name rules use role and title cues; "Guest" is **not** a cue | It matched "Guest Handbook", "Guest Rewards", "Guest Credits" on the hotel documents. The rules were written after reading these same documents, so their 20/20 on the planted values flatters them; the NER model and generated records (next PR) are the fairer test |
 | A22 | A capitalised candidate name that the same document also writes in lowercase is treated as an ordinary word; phone separators never cross a line break; a public document that trips the high-PII warning fails the ingest report | The first full-corpus CI run redacted 435 ordinary words on the MAHC as names and matched table columns as phones (verification log 16–17). Known cost: a person whose name is also a common word in the same document ("Mark", "Rose") is missed by the rules; the NER model is the second line |
+| A23 | Names beyond the rules come from spaCy `en_core_web_sm` 3.8.0 (MIT, 12 MB, CPU), installed from its release wheel pinned by the published SHA-256; CI only | ADR 0007 asks for "a small open NER model"; spaCy's small English model is the common choice and needs no PyTorch. Measured on 200 generated records (seed 16), whose templates were written before the model ran; half carry no cue word |
+| A24 | Forgetting the current version makes the newest remaining version current again | Follows "newest effective date wins" (ADR 0006). A data owner who wants no version served forgets them all; the runbook says so |
+| A25 | "Current" = newest effective date that is not in the future, recomputed in the ingest transaction and on every poll | A version dated tomorrow becomes current within one poll interval (60 s) of midnight |
+| A26 | Store and NER tests run against a Postgres 17 + pgvector 0.8.7 service container in CI (password `postgres`, localhost only, not a secret); the laptop skips them | Plan section 8 and the standing order: no Docker stacks on the laptop without "machine is free" |
+| A27 | The NER name model runs on every tenant document and never on the six public government documents; the rules (emails, phones, cards, cue-word names) run on all | With the model on, the Food Code 2022 lost 611 words, led by "Listeria" (85), journal abbreviations and citation authors (CI run 47424697749). Those names are already published; removing them protects no one and hurts food-safety search. Reversible: one line in `pipeline.names_for` |
 
 ## Status in one line
 
-Phase 1 merged (pull request #1, `574f49b`); all seven CI checks are required on `main`. M1 part 1 (the ingest
-pipeline without database or model) in pull request #2. Spend $0.
+Phase 1 merged (pull request #1, `574f49b`); M1 part 1, the ingest pipeline, merged (pull request #2, `47ff39d`);
+nine CI checks required on `main`. M1 part 2 (Postgres store, versions, NER, folder watcher, docker-compose) in pull
+request #3. Spend $0.
 
 ## Where everything is
 

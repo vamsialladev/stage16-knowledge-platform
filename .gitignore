@@ -41,6 +41,7 @@ dist/
 # Local run output
 results/tmp/
 results/ingest/
+results/pii/
 /mutation-report.md
 /mutation-report.json
 /pytest-output.txt

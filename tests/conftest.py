@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import ipaddress
+import os
 import socket
 from typing import Any
+from urllib.parse import urlparse
 
 import pytest
 
@@ -51,3 +53,15 @@ def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(socket, "getaddrinfo", getaddrinfo)
     monkeypatch.setattr(socket.socket, "connect", connect)
     monkeypatch.setattr(socket.socket, "connect_ex", connect_ex)
+
+
+@pytest.fixture
+def pg_dsn() -> str:
+    """The CI Postgres service (pgvector image). psycopg connects through libpq, outside the socket guard above,
+    so the address is checked here: a test database is always on this machine."""
+    dsn = os.environ.get("KP_TEST_DATABASE_URL", "")
+    if not dsn:
+        pytest.skip("needs KP_TEST_DATABASE_URL (the Postgres service in CI)")
+    if not _local(urlparse(dsn).hostname or ""):
+        pytest.fail("KP_TEST_DATABASE_URL must point at localhost")
+    return dsn

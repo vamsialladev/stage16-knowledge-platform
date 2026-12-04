@@ -10,6 +10,8 @@ to be erased (GDPR Article 17) and it may be inside documents.
 2. **Run** `DELETE /v1/documents/{id}` with an admin key and the reason. The routine (ADR 0008) removes every version
    from the documents, chunks, keyword statistics, vectors, query cache, embedding cache and the Explorer snapshot
    manifest, writes a tombstone (id, content hash, time, reason; no text) and a lineage event.
+   **Note:** forgetting the current version makes the newest remaining version of its family current again ("newest
+   effective date wins", ADR 0006). If no version of the document should be served, forget every id in the family.
 3. **Verify.** Run `scripts/verify_forget.py {id}`: it checks that no chunk, term statistic, vector, cache entry,
    snapshot entry, log line or exported span holds the document's text or canary, and that a search as a permitted
    principal no longer returns it. Expected output: zero hits.

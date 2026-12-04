@@ -1,0 +1,26 @@
+# Local development stack. Stage 16, simulated engagement; synthetic personal data.
+#   copy .env.example .env      (set POSTGRES_PASSWORD and KP_DATABASE_URL)
+#   docker compose up -d db
+#   python scripts/load_corpus.py
+# Heavy runs (model downloads, the full corpus, evaluations) happen in GitHub Actions (plan section 8).
+# The API and the trace viewer join this file with the retrieval work (M2).
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: kp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - kp-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kp"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  kp-data:
