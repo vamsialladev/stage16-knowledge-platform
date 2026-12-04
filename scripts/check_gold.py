@@ -23,7 +23,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from eval.spans import contains_span  # noqa: E402
-from scripts.fetch_corpus import html_main_text  # noqa: E402
 
 CATEGORIES = frozenset(
     {
@@ -60,10 +59,8 @@ def plain_text(doc: dict, raw_public: Path) -> str:
         from pypdf import PdfReader
 
         return "\n".join((page.extract_text() or "") for page in PdfReader(str(path)).pages)
-    text = path.read_text(encoding="utf-8", errors="replace")
-    if path.suffix == ".html":
-        return html_main_text(text)
-    return text
+    # Markdown, and public HTML pages, which fetch_corpus stores as their main text (.txt)
+    return path.read_text(encoding="utf-8", errors="replace")
 
 
 def may_read(doc: dict, principal: dict) -> bool:

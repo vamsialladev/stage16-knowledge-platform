@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from scripts import check_gold
 
 CATALOG = check_gold.load_catalog()
@@ -60,12 +62,15 @@ def test_pdf_and_text_documents_are_read() -> None:
     assert run(menu) == [] and run(notes) == []
 
 
-def test_html_text_is_stripped_of_tags(tmp_path: Path) -> None:
-    (tmp_path / "ada-business-brief-hotels.html").write_text(
-        "<html><script>var x = 1;</script><p>the hotel must <b>provide</b> a TTY</p></html>", encoding="utf-8"
-    )
+def test_a_public_html_page_is_read_from_its_stored_main_text(tmp_path: Path) -> None:
+    (tmp_path / "ada-business-brief-hotels.txt").write_text("the hotel must provide a TTY", encoding="utf-8")
     text = check_gold.plain_text(CATALOG["ada-business-brief-hotels"], tmp_path)
-    assert "provide" in text and "var x" not in text and "<b>" not in text
+    assert text == "the hotel must provide a TTY"
+
+
+def test_a_missing_public_document_is_reported(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError, match="not fetched"):
+        check_gold.plain_text(CATALOG["ada-business-brief-hotels"], tmp_path)
 
 
 def test_main_counts_and_quiet_mode_hides_details(tmp_path: Path, capsys: object) -> None:

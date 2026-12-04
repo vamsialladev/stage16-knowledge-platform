@@ -1,16 +1,22 @@
-"""Download the real public documents listed in data/public/manifest.toml and check their SHA-256.
+"""Check (and, when missing, download) the real public documents listed in data/public/manifest.toml.
 
-    python scripts/fetch_corpus.py            # download what is missing, verify every pinned hash
+    python scripts/fetch_corpus.py            # verify every pinned hash; download only files that are missing
     python scripts/fetch_corpus.py --pin      # first fetch only: write the hashes of files whose hash is empty
+    python scripts/fetch_corpus.py --raw DIR  # re-download into an empty folder: did a publisher change a file?
+
+The six documents are public domain and committed in data/public/raw/, so CI only verifies them: the agencies'
+servers turned CI runners away intermittently (FDA answered 401 in run 47415106141 after serving the same file in
+the run before).
 
 A file whose hash differs from the pinned one is moved aside and the run fails: the publisher changed the
 document, so the evaluation would no longer be about the registered text. Re-pinning is a reviewed commit.
 
-What is hashed: a PDF's bytes; for an HTML page, the text of its ``<main>`` element (scripts and styles removed,
-tags stripped, entities decoded, whitespace collapsed). The FTC page embeds per-render Drupal view ids, so its raw
-bytes differ between fetches while its text does not (seen in CI run 47413810430).
+What is stored and hashed: a PDF's bytes; for an HTML page, only the text of its ``<main>`` element (scripts and
+styles removed, tags stripped, entities decoded, whitespace collapsed), saved as ``<id>.txt``. The raw page is not
+kept: the FTC page embeds per-render Drupal view ids, so its bytes differ between fetches (CI run 47413810430), and
+its page settings carry a public per-render "theme_token" that secret scanners flag (pre-push hook, 2026-12-04).
 
-The network is used here and in nowhere else that tests touch. Tests read only the manifest.
+The network is used here and nowhere else; tests never reach it (tests/conftest.py blocks sockets).
 """
 
 from __future__ import annotations
@@ -29,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "data" / "public" / "manifest.toml"
 RAW = ROOT / "data" / "public" / "raw"
 USER_AGENT = "stage16-knowledge-platform corpus fetcher (research; public-domain documents)"
-SUFFIX = {"pdf": ".pdf", "html": ".html"}
+SUFFIX = {"pdf": ".pdf", "html": ".txt"}  # an HTML page is stored as its main text
 
 
 def load_manifest(path: Path = MANIFEST) -> list[dict[str, str]]:
@@ -54,22 +60,21 @@ def html_main_text(source: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(body)).strip()
 
 
-def content_digest(doc: dict[str, str], path: Path) -> str:
-    """What the manifest pins: the bytes of a PDF, the main text of an HTML page."""
-    if doc["format"] == "html":
-        text = html_main_text(path.read_text(encoding="utf-8", errors="replace"))
-        return hashlib.sha256(text.encode("utf-8")).hexdigest()
-    return sha256_of(path)
+def stored_bytes(fmt: str, data: bytes) -> bytes:
+    """What is kept for a downloaded file: a PDF as is, an HTML page as its main text (UTF-8, no trailing newline)."""
+    if fmt == "html":
+        return html_main_text(data.decode("utf-8", errors="replace")).encode("utf-8")
+    return data
 
 
-def download(url: str, target: Path) -> None:
+def download(url: str, target: Path, fmt: str = "pdf") -> None:
     if not url.startswith("https://"):
         raise ValueError(f"only https URLs are fetched: {url}")
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})  # noqa: S310 - https checked above
     with urllib.request.urlopen(request, timeout=120) as response:  # noqa: S310 - https checked above
         data = response.read()
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(data)
+    target.write_bytes(stored_bytes(fmt, data))
 
 
 def pin_hashes(text: str, hashes: dict[str, str]) -> str:
@@ -94,9 +99,9 @@ def main(argv: list[str] | None = None) -> int:
         target = local_path(doc, args.raw)
         if not target.exists():
             print(f"fetch {doc['id']} <- {doc['url']}")
-            download(doc["url"], target)
+            download(doc["url"], target, doc["format"])
             time.sleep(1)
-        digest = content_digest(doc, target)
+        digest = sha256_of(target)
         size = target.stat().st_size
         if not doc["sha256"]:
             if args.pin:

@@ -1,7 +1,7 @@
 # Registration 001 (2026-12-04): SHA-256 (LF line endings) of every pre-registered file.
 # CI fails if one changes. A change is a new registration, committed before the run it applies to.
 4ce1e2c4656885eb223be4e5196667f2844491716db5178dc1d25317dc5fc460  data/catalog.toml
-f944ca11f59c0380bf6859d58b94b71107371a86b7f943352d6a8027748e3ad4  data/public/manifest.toml
+fff46afb97a935a1b00e700f977e4a41d10d437c3bebf03488d200ba7fa4f952  data/public/manifest.toml
 a9174cf4d6ef95815c4299183c44d6cacabaa3cb17645148ab0ea58e2bc566de  eval/marks.toml
 76f06e171fac45a696ac7a302b16bf45d4a27d7969020e45b071ba3dd7c4f3e5  eval/oracle.py
 fb31bc15c2c6407db975bf376cd8069baf260a064b1051c8775af2813450d5fa  eval/planted_injections.toml

@@ -1,7 +1,7 @@
 # Real public documents used by Stage 16. Every entry records where the file came from, its licence evidence and
-# its SHA-256. scripts/fetch_corpus.py downloads each file into data/public/raw/ (git-ignored) and refuses a file
-# whose hash differs from the one pinned here. Licences were read on the agencies' own pages on 2026-12-04
-# (docs/datasets.md quotes and links them).
+# its SHA-256. The stored files are committed in data/public/raw/ (public domain); scripts/fetch_corpus.py verifies
+# them and refuses a file whose hash differs from the one pinned here. Licences were read on the agencies' own pages
+# on 2026-12-04 (docs/datasets.md quotes and links them).
 #
 # Fields:
 #   id            stable document id (also the lineage dataset name)
@@ -13,8 +13,9 @@
 #   licence       short licence label
 #   licence_url   the page where the licence statement appears
 #   sha256        pinned after the first fetch; a mismatch stops the fetch. PDF: SHA-256 of the file's bytes.
-#                 HTML: SHA-256 of the page's <main> text (scripts/fetch_corpus.py html_main_text), because the
-#                 FTC page carries per-render ids that change its bytes on every fetch (CI run 47413810430).
+#                 HTML: only the page's <main> text is stored, as <id>.txt (scripts/fetch_corpus.py
+#                 html_main_text), and that file's SHA-256 is pinned: the FTC page carries per-render ids that change
+#                 its bytes on every fetch (CI run 47413810430) and a page token that secret scanners flag.
 
 [[document]]
 id = "fda-food-code-2022"

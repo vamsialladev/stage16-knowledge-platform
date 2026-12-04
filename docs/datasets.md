@@ -5,10 +5,14 @@
 
 ## 1. Real public documents
 
-Pinned in [data/public/manifest.toml](../data/public/manifest.toml) by SHA-256 (a PDF's bytes; an HTML page's
-`<main>` text, because the FTC page embeds ids that change on every render). Downloaded by
-`scripts/fetch_corpus.py`, which refuses a file whose hash changed. The files themselves are not committed (size,
-and so the pinned original is always what is evaluated); they are public domain, so committing them would be allowed.
+Pinned in [data/public/manifest.toml](../data/public/manifest.toml) by SHA-256. A PDF is stored as downloaded; an
+HTML page is stored only as the text of its `<main>` element (`<id>.txt`), because the FTC page embeds ids that change
+on every render and a public page token that the secret scanner flags (the raw page was never committed, and no
+scanner exception was added). Downloaded once by `scripts/fetch_corpus.py` on 2026-12-04 and **committed** in
+`data/public/raw/` (public domain, about 18 MB), because
+the agencies' servers turned CI runners away intermittently (FDA answered 401 in Actions run 47415106141 after
+serving the same file in the run before). CI verifies the committed files against the pinned hashes and never
+downloads; `fetch_corpus.py --raw <empty folder>` re-downloads to check whether a publisher has changed a document.
 
 | Id | Document | Publisher | Edition / date | Size | Licence evidence |
 |---|---|---|---|---|---|
@@ -16,8 +20,8 @@ and so the pinned original is always what is evaluated); they are public domain,
 | `fda-food-code-2017` | FDA Food Code 2017 (9th edition) | FDA | 2017 (no day given on the page; `2017-01-01` used for ordering) | 5,929,119 bytes, 767 pages | same FDA policy |
 | `cdc-mahc-2024` | Model Aquatic Health Code, 5th edition, Code part | US Centers for Disease Control and Prevention | posted 2024-12-16 | 3,958,785 bytes, 227 pages | CDC: material on its site "is not subject to copyright, is in the public domain", with listed exceptions (contractor, licensed, state or local material, images) ([Use of Agency Materials](https://www.cdc.gov/other/agencymaterials.html)). No third-party notice was found on the MAHC pages; the PDF's front matter is checked at M1 and the result logged |
 | `cdc-mahc-2023` | Model Aquatic Health Code, 4th edition | CDC | 2023-02-01 | 3,350,510 bytes, 204 pages | same CDC statement |
-| `ada-business-brief-hotels` | ADA Business Brief: Communicating with Guests who are Deaf or Hard of Hearing in Hotels, Motels, and Other Places of Transient Lodging | US Department of Justice (ada.gov) | updated 2005-08-11 | 62,219 bytes (HTML) | No statement on the page. A work of the US federal government, not protected by copyright under 17 U.S.C. 105. Labelled "no page-level statement found" |
-| `ftc-fees-rule-faq` | The Rule on Unfair or Deceptive Fees: Frequently Asked Questions | US Federal Trade Commission | May 2025 (rule effective 2025-05-12) | 1,008,433 bytes (HTML) | No statement on the page; 17 U.S.C. 105 as above, labelled the same way |
+| `ada-business-brief-hotels` | ADA Business Brief: Communicating with Guests who are Deaf or Hard of Hearing in Hotels, Motels, and Other Places of Transient Lodging | US Department of Justice (ada.gov) | updated 2005-08-11 | 62,219 bytes (HTML page); 7,501 bytes stored (main text) | No statement on the page. A work of the US federal government, not protected by copyright under 17 U.S.C. 105. Labelled "no page-level statement found" |
+| `ftc-fees-rule-faq` | The Rule on Unfair or Deceptive Fees: Frequently Asked Questions | US Federal Trade Commission | May 2025 (rule effective 2025-05-12) | 1,008,433 bytes (HTML page); 20,569 bytes stored (main text) | No statement on the page; 17 U.S.C. 105 as above, labelled the same way |
 
 Not used: OSHA hospitality pages (the pages tried returned 404 on 2026-12-04, and no OSHA copyright statement was
 reached); the MAHC Annex (separate document, 250 pages, not needed for the queries).

@@ -89,11 +89,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements.txt
-      - uses: actions/cache@v4
-        with:
-          path: data/public/raw
-          key: public-docs-${{ hashFiles('data/public/manifest.toml') }}
-      - name: Fetch the six public documents and check their pinned SHA-256
+      - name: The six committed public documents match their pinned SHA-256 (no download in CI)
         run: python scripts/fetch_corpus.py
       - name: Every dev gold span is present in its document
         run: python scripts/check_gold.py eval/queries_dev.jsonl

@@ -40,7 +40,7 @@ def test_a_changed_file_is_moved_aside_and_fails(tmp_path: Path, monkeypatch: py
 
 
 def test_an_unpinned_file_fails_without_pin(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    (tmp_path / "x.html").write_bytes(b"<p>x</p>")
+    (tmp_path / "x.txt").write_bytes(b"x")
     monkeypatch.setattr(
         fetch_corpus, "load_manifest", lambda: [{"id": "x", "format": "html", "url": "https://h/x", "sha256": ""}]
     )
@@ -56,26 +56,24 @@ def test_a_matching_file_passes_without_network(tmp_path: Path, monkeypatch: pyt
     assert fetch_corpus.main(["--raw", str(tmp_path)]) == 0
 
 
-def test_html_is_pinned_by_main_text_not_bytes(tmp_path: Path) -> None:
-    doc = {"id": "p", "format": "html"}
-    one = tmp_path / "one.html"
-    two = tmp_path / "two.html"
-    one.write_text('<nav>menu</nav><main><div class="js-view-dom-id-aaa">Fee &amp; total</div></main>', "utf-8")
-    two.write_text('<nav>other</nav><main><div class="js-view-dom-id-bbb">Fee  &amp;\n total</div></main>', "utf-8")
-    assert fetch_corpus.content_digest(doc, one) == fetch_corpus.content_digest(doc, two)
-    assert fetch_corpus.html_main_text(one.read_text("utf-8")) == "Fee & total"
-    two.write_text("<main><div>Fee changed</div></main>", "utf-8")
-    assert fetch_corpus.content_digest(doc, one) != fetch_corpus.content_digest(doc, two)
+def test_html_is_stored_as_main_text_so_render_ids_and_tokens_do_not_change_it() -> None:
+    one = b'<nav>menu</nav><main><div class="js-view-dom-id-aaa">Fee &amp; total</div></main>'
+    two = b'<script>{"theme_token":"abc"}</script><main><div class="js-view-dom-id-bbb">Fee  &amp;\n total</div></main>'
+    assert fetch_corpus.stored_bytes("html", one) == fetch_corpus.stored_bytes("html", two) == b"Fee & total"
+    changed = b"<main><div>Fee changed</div></main>"
+    assert fetch_corpus.stored_bytes("html", changed) != fetch_corpus.stored_bytes("html", one)
+
+
+def test_html_is_stored_under_a_txt_name() -> None:
+    assert fetch_corpus.local_path({"id": "p", "format": "html"}, Path("raw")) == Path("raw") / "p.txt"
 
 
 def test_html_without_main_uses_the_whole_page_minus_scripts() -> None:
     assert fetch_corpus.html_main_text("<p>a</p><script>var b;</script><style>c{}</style><p>d</p>") == "a d"
 
 
-def test_pdf_is_pinned_by_bytes(tmp_path: Path) -> None:
-    path = tmp_path / "x.pdf"
-    path.write_bytes(b"%PDF-1.7 bytes")
-    assert fetch_corpus.content_digest({"id": "x", "format": "pdf"}, path) == fetch_corpus.sha256_of(path)
+def test_pdf_is_stored_as_its_bytes() -> None:
+    assert fetch_corpus.stored_bytes("pdf", b"%PDF-1.7 bytes") == b"%PDF-1.7 bytes"
 
 
 def test_only_https_is_fetched(tmp_path: Path) -> None:

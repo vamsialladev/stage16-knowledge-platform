@@ -35,6 +35,10 @@ None yet.
 | A11 | CI runs on pull requests and on pushes to `main` | Public repository: Actions minutes are free |
 | A12 | Gold spans are matched as alphanumeric token runs | PDF extraction mangles degree signs and line breaks; the rule is registered and unit-tested |
 | A13 | Held-out queries: 40 (33 answerable, 7 "none"); dev: 62 (52, 10) | Counted after writing; every span checked present |
+| A14 | The six public-domain documents (about 18 MB) are committed in `data/public/raw/`; CI verifies hashes and never downloads | FDA answered a CI runner with 401 in run 47415106141, a run after serving the same file; results must not depend on an agency's bot filter |
+| A15 | HTML pages are stored only as their `<main>` text (`<id>.txt`) and pinned by that file's hash; PDFs by bytes (supersedes A5) | The FTC page's bytes change on every render (Drupal view ids); its raw page also holds a public Drupal `theme_token` that the pre-push gitleaks hook blocked. Storing the text removes it. **No gitleaks exception was added**: an allowlist would weaken a gate, which is yours to approve |
+| A16 | pypdf `~=6.21.4` instead of 6.19 | pip-audit: 18 advisories against 6.19.0; labels re-checked, all present |
+| A17 | A project `.venv` on the laptop for quick checks | Keeps this stage's pins out of the shared Python used by other stages |
 
 ## Status in one line
 
