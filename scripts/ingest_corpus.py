@@ -21,6 +21,7 @@ import argparse
 import json
 import sys
 import tomllib
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,17 +46,45 @@ def load_toml(path: Path) -> dict:
         return tomllib.load(handle)
 
 
+class _Recorder:
+    """Wraps the name finder so the text it saw and the spans it returned can be replayed without running the
+    model twice (used to list what was redacted in the public documents)."""
+
+    def __init__(self, finder: pii.NameFinder | None) -> None:
+        self.finder = finder
+        self.text = ""
+        self.spans: list[tuple[int, int]] = []
+
+    def __call__(self, text: str) -> list[tuple[int, int]]:
+        self.text = text
+        self.spans = list(self.finder(text)) if self.finder else []
+        return self.spans
+
+    def replay(self, text: str) -> list[tuple[int, int]]:
+        return self.spans if text == self.text else []
+
+
+def top_redacted_names(text: str, recorder: _Recorder, n: int = 12) -> list[list]:
+    """The most frequent strings redacted as names. Public documents only: their text is public."""
+    found = Counter(
+        text[span.start : span.end] for span in pii.find_spans(text, recorder.replay) if span.kind == "name"
+    )
+    return [[name, count] for name, count in found.most_common(n)]
+
+
 def run(chunker: str, skip_public: bool, name_finder: pii.NameFinder | None = None) -> tuple[list[IngestResult], dict]:
     tenants = catalog.load_tenants()
     manifest = {doc["id"]: doc for doc in load_toml(MANIFEST)["document"]}
     registry = Registry()
     results: list[IngestResult] = []
+    recorder = _Recorder(name_finder)
     for entry in catalog.load_entries():
         if skip_public and entry["source"] == "public":
             continue
         meta, _ = catalog.validate(entry, tenants)
         path = catalog.source_file(meta) if meta else ROOT / "data" / str(entry.get("path", ""))
         public = manifest.get(entry["id"], {})
+        recorder.text, recorder.spans = "", []
         result = ingest(
             entry,
             path.read_bytes(),
@@ -63,10 +92,12 @@ def run(chunker: str, skip_public: bool, name_finder: pii.NameFinder | None = No
             registry,
             tenants,
             chunker=chunker,
-            name_finder=name_finder,
+            name_finder=recorder,
             source_uri=public.get("url") or path.relative_to(ROOT).as_posix(),
             licence=public.get("licence", "MIT (synthetic, this repository)"),
         )
+        if meta and meta.tenant == "public" and recorder.text:
+            manifest.setdefault(entry["id"], {})["top_redacted_names"] = top_redacted_names(recorder.text, recorder)
         registry.record(result)
         results.append(result)
     return results, manifest
@@ -198,8 +229,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     mode = "rules+ner" if args.ner else "rules"
-    results, _ = run(args.chunker, args.skip_public, ner.find_names if args.ner else None)
+    results, manifest = run(args.chunker, args.skip_public, ner.find_names if args.ner else None)
     report = summary(results, args.chunker, mode)
+    report["public_top_redacted_names"] = {
+        doc_id: doc["top_redacted_names"] for doc_id, doc in manifest.items() if doc.get("top_redacted_names")
+    }
     found = problems(results, report)
     report["problems"] = found
     args.out.mkdir(parents=True, exist_ok=True)
@@ -212,6 +246,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"PII ({mode}, planted values): {pii_stats['caught']}/{pii_stats['total']} {pii_stats['per_type']}")
     redacted = {r.doc_id: r.redactions for r in results if r.meta and r.meta.tenant == "public"}
     print(f"redactions in public documents (over-redaction): {redacted}")
+    for doc_id, names in report["public_top_redacted_names"].items():
+        print(f"  most redacted as names in {doc_id}: {names}")
     print(f"injection flags on: {report['injection']['documents_with_flags']}")
     gold = report["gold_spans_dev"]
     print(

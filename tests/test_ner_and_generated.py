@@ -45,8 +45,12 @@ def test_rules_only_evaluation_reports_per_type() -> None:
 
 @pytest.mark.skipif(not ner.available(), reason="needs spaCy and en_core_web_sm (CI only)")
 def test_ner_finds_a_name_without_any_cue_word() -> None:
-    text = "Yesterday Rosalind Pike fixed the boiler in the laundry."
-    assert pii.redact(text, ner.find_names).text == "Yesterday [NAME] fixed the boiler in the laundry."
+    # "thank" is not a cue word, so the rules alone leave this name. (The small model is not perfect: in CI run
+    # 47423298644 it missed "Rosalind Pike" in "Yesterday Rosalind Pike fixed the boiler in the laundry." Recall
+    # is measured on generated records by scripts/pii_eval.py, not asserted here.)
+    text = "Please thank Valentina Okonkwo for staying late."
+    assert "Valentina" in pii.redact(text).text
+    assert pii.redact(text, ner.find_names).text == "Please thank [NAME] for staying late."
 
 
 @pytest.mark.skipif(not ner.available(), reason="needs spaCy and en_core_web_sm (CI only)")

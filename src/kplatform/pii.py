@@ -138,12 +138,23 @@ def lowercase_words(text: str) -> frozenset[str]:
     return frozenset(re.findall(r"(?<![A-Za-z])[a-z][a-z'-]*", prose))
 
 
-def _clean_name(text: str, start: int, end: int, ordinary: frozenset[str] = frozenset()) -> tuple[int, int] | None:
-    """The leading name-like words of a candidate, up to the first non-name word; None if there are none."""
+# A word that can be part of a person's name: a capital, then letters with at least one lowercase ("McDonald",
+# "O'Brien", "Okonkwo"); never all capitals ("FOOD", "CFR") and never digits.
+NAME_WORD = re.compile(r"[A-Z][A-Za-z'-]*[a-z][A-Za-z'-]*")
+
+
+def _clean_name(
+    text: str, start: int, end: int, ordinary: frozenset[str] = frozenset(), *, strict: bool = False
+) -> tuple[int, int] | None:
+    """The leading name-like words of a candidate, up to the first non-name word; None if there are none.
+
+    ``strict`` (model-found names) also requires every word to look like a name (``NAME_WORD``)."""
     kept: list[re.Match[str]] = []
     for word in re.finditer(r"\S+", text[start:end]):
         bare = word.group(0).strip(".,:;'")
         if bare in NOT_NAMES or bare.lower() in ordinary:
+            break
+        if strict and not NAME_WORD.fullmatch(bare):
             break
         kept.append(word)
     if not kept:
@@ -151,7 +162,7 @@ def _clean_name(text: str, start: int, end: int, ordinary: frozenset[str] = froz
     return start + kept[0].start(), start + kept[-1].end()
 
 
-def find_rule_spans(text: str) -> list[Span]:
+def find_rule_spans(text: str, ordinary: frozenset[str] | None = None) -> list[Span]:
     spans: list[Span] = [Span("email", m.start(), m.end()) for m in EMAIL.finditer(text)]
     spans += [_value_span("date_of_birth", m) for m in DATE_OF_BIRTH.finditer(text)]
     spans += [_value_span("employee_id", m) for m in EMPLOYEE_ID.finditer(text)]
@@ -162,7 +173,7 @@ def find_rule_spans(text: str) -> list[Span]:
     spans += [Span("phone", m.start(), m.end()) for m in PHONE.finditer(text)]
     candidates = [NAME_AT.match(text, cue.end()) for cue in NAME_CUE.finditer(text)]
     candidates += list(NAME_FROM_NOTE.finditer(text))
-    ordinary = lowercase_words(text)
+    ordinary = lowercase_words(text) if ordinary is None else ordinary
     for match in candidates:
         if match is None:
             continue
@@ -197,13 +208,21 @@ def _merge(spans: list[Span]) -> list[Span]:
 
 
 def find_spans(text: str, name_finder: NameFinder | None = None) -> list[Span]:
-    spans = find_rule_spans(text)
+    """Rule spans, then model-found names under the same "ordinary word" filter as the rules (CI run 47423298644:
+    without it the model's guesses on the FDA Food Code, spread to every later use, gave 30,522 "names"). Only
+    rule-found names and model-found names of two or more words are spread to their lone parts."""
+    ordinary = lowercase_words(text)
+    spans = find_rule_spans(text, ordinary)
+    spread = list(spans)
     if name_finder is not None:
         for start, end in name_finder(text):
-            cleaned = _clean_name(text, start, end)
+            cleaned = _clean_name(text, start, end, ordinary, strict=True)
             if cleaned:
-                spans.append(Span("name", *cleaned))
-    spans += _name_parts(text, spans)
+                span = Span("name", *cleaned)
+                spans.append(span)
+                if len(text[span.start : span.end].split()) > 1:
+                    spread.append(span)
+    spans += _name_parts(text, spread)
     return _merge(spans)
 
 
