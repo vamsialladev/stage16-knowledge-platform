@@ -5,12 +5,13 @@ Every write clears the search caches afterwards (ADR 0008), so no cached result 
 
 from __future__ import annotations
 
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
-from kplatform import catalog, pii
+from kplatform import catalog, connectors, pii
 from kplatform.access import Principal
 from kplatform.models import Embedder
 from kplatform.pipeline import INDEXED, IngestResult, ingest
@@ -75,6 +76,33 @@ class Platform:
         survivors = [d for d in members if d not in forgotten]
         now_current = [d for d in survivors if (self.store.status(d) or {}).get("current")]
         return Forgotten(forgotten, now_current)
+
+    def sync(self, connector: connectors.FolderConnector, known: dict[str, str]) -> list[IngestResult]:
+        """One poll of a folder connector, as the watcher runs it: new or changed files through the pipeline,
+        current versions recomputed, vectors for the new chunks, then the caches cleared. Without the last two a
+        document dropped in the folder would be keyword-searchable only and a cached result could outlive it."""
+        results = connectors.poll_once(connector, self.store, known, self.today(), self.name_finder)
+        if any(r.status == INDEXED for r in results):
+            self.store.embed_pending(self.embedder)
+        self.searcher.clear_caches()
+        return results
+
+    def watch(
+        self,
+        connector: connectors.FolderConnector,
+        interval: float = 60.0,
+        polls: int | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> dict[str, str]:
+        """``sync`` every ``interval`` seconds (ADR 0006) until ``polls`` polls have run (forever if None)."""
+        known: dict[str, str] = {}
+        done = 0
+        while polls is None or done < polls:
+            self.sync(connector, known)
+            done += 1
+            if polls is None or done < polls:
+                sleep(interval)
+        return known
 
     def refresh(self) -> None:
         """Recompute current versions (a version dated today becomes current) and clear the caches."""

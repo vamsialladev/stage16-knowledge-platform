@@ -54,6 +54,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   (`eval/stats.py`), the naive baseline B0 (`eval/baseline.py`), a passage-vector cache (`eval/vector_cache.py`) and
   `scripts/eval_dev.py` (B0, the platform and four ablations, three runs, report per run); a "Dev evaluation (real
   models)" CI job. `load_corpus.py --chunker fixed` loads the chunking ablation.
+- `scripts/ops_metrics.py`: ingest latency (O2) and a wall-clock freshness simulation (O3, 20 changes, 60-second
+  poll); an "Operations" CI job. The dev report adds a per-stage time breakdown.
 
 ### Changed
 
@@ -62,3 +64,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Public HTML pages are stored as their `<main>` text (`.txt`); the raw pages carried a token that secret scanners
   flag. No pinned hash changed.
+
+### Fixed
+
+- The folder watcher now embeds new chunks and clears the search caches after every poll (`Platform.sync`,
+  `Platform.watch`); before, a document dropped in the folder was keyword-searchable only until something else
+  embedded it. Two planted bugs guard the fix (40 in all).

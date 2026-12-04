@@ -180,6 +180,21 @@ def test_the_platform_on_the_in_memory_twin_scores_without_safety_events() -> No
     assert all(v["count"] == 0 for v in safety.values()), safety
 
 
+def test_stage_timings_are_summarised_per_stage() -> None:
+    searcher = Searcher(hotel_index(), HashEmbedder(), OverlapReranker(), SearchConfig())
+
+    def search(q: metrics.Query) -> tuple[list[Hit], int, dict[str, float]]:
+        result = searcher.search(q.text, Principal(q.tenant, q.property, q.role), mode="hybrid", k=eval_dev.DEPTH)
+        return eval_dev.platform_hits(result, CATALOG), result.removed_by_post_check, result.timings_ms
+
+    runs = eval_dev.collect(search, QUERIES, 1, searcher.clear_caches)
+    stages = eval_dev.summarise({"P": runs}, QUERIES, CATALOG, PII, INJECTIONS, MARKS)["systems"]["P"][
+        "stage_ms_slowest_run"
+    ]
+    assert {"keyword", "embed", "vector", "fuse", "rerank", "post_check"} <= set(stages)
+    assert all(v["p95"] >= v["p50"] >= 0 for v in stages.values())
+
+
 def test_the_markdown_report_renders_every_system_and_mark() -> None:
     summary = eval_dev.summarise(
         {"B0": fake_runs(lambda q: [], 1), "P": fake_runs(gold_hits, 1)}, QUERIES, CATALOG, PII, INJECTIONS, MARKS

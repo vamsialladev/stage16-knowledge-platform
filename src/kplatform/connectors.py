@@ -94,7 +94,10 @@ def watch(
     sleep: Callable[[float], None] = time.sleep,
     name_finder: pii.NameFinder | None = None,
 ) -> dict[str, str]:
-    """Poll until ``polls`` polls have run (forever if None). Returns the digests last ingested, by id."""
+    """Poll until ``polls`` polls have run (forever if None). Returns the digests last ingested, by id.
+
+    Store only: no vectors and no cache to clear. A running platform watches through ``Platform.watch``, which
+    also embeds new chunks and clears the search caches after each poll."""
     known: dict[str, str] = {}
     done = 0
     while polls is None or done < polls:

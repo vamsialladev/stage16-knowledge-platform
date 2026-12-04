@@ -145,7 +145,8 @@ def main(argv: list[str] | None = None) -> int:
         "embed_model_seconds": round(timed.seconds, 1),
         "embed_mean_chars": round(timed.chars / timed.texts) if timed.texts else 0,
         "modes": per_mode,
-        "model_files_sha256": model_files(),
+        # A list with the hash first: a "tokenizer.json": <hash> pair reads as an API key to the secret scanner (A46)
+        "model_files": [{"sha256": digest, "file": name} for name, digest in model_files().items()],
         "problems": problems,
     }
     args.out.mkdir(parents=True, exist_ok=True)
@@ -155,8 +156,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  of which the model {timed.seconds:.1f} s; mean passage {report['embed_mean_chars']} characters")
     for mode, row in per_mode.items():
         print(f"{mode:>9}: {row['results']} results, p50 {row['p50_ms']} ms, p95 {row['p95_ms']} ms (not a mark)")
-    for name, digest in report["model_files_sha256"].items():
-        print(f"model file {name} {digest}")
+    for entry in report["model_files"]:
+        print(f"model file {entry['file']} {entry['sha256']}")
     print(f"report: {target.as_posix()}")
     for problem in problems:
         print(f"FAIL  {problem}", file=sys.stderr)

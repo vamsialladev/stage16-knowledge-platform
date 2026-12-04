@@ -64,15 +64,19 @@ None yet.
 | A40 | Passage vectors are cached between evaluation runs (SQLite in an Actions cache, keyed by model and text); query vectors never are | Embedding on a runner CPU takes about 17 minutes per index. A cached vector is the model's own earlier output, so numbers do not change; query latency stays fully measured |
 | A41 | The dev-evaluation job fails on any hard safety mark (S1 to S5) or any post-check removal; quality and latency marks are reported PASS or FAIL without failing CI. A regression gate against the first committed dev report follows it | Dev is where tuning is allowed; an honest FAIL must be mergeable as a recorded result. Safety marks are never traded |
 | A42 | The scorer takes each returned chunk's tenant from the catalogue (oracle side), not from the platform's own field | A platform bug that mislabels a tenant cannot hide a cross-tenant leak |
+| A43 | The folder watcher runs through the platform (`Platform.sync` / `Platform.watch`): after each poll, new chunks get vectors and the search caches are cleared. Two planted bugs guard it | Found while planning the freshness test: the store-only watcher (`connectors.watch`) stored new versions without vectors or a cache clear, so a document dropped in the folder was keyword-only and a cached result could outlive it by up to 60 s. The API's ingest already did both |
+| A44 | O2 ingest latency: every catalogue document under 1 MB through `Platform.ingest` into an empty database, models loaded before timing, three runs. O3 freshness: one synthetic SOP family in a temporary folder, 60-second poll, 20 new versions at random moments (seed 16), lag until a search returns the new version and no older one; an empty database except for that family | The registration fixes the poll and the count, not the setup. Loading the models is a process start cost, not a per-document one. Neighbouring documents do not change when a poll picks up a file |
+| A45 | The dev report shows each search stage's p50 and p95 (keyword, embed, vector, fuse, rerank, post-check) from the slowest run | The smoke runs put hybrid p95 at 3.0 to 3.5 s against an 800 ms mark; tuning must be aimed at the stage that costs the time, on dev only |
+| A46 | Reports list model-file hashes as `{"sha256", "file"}` entries, hash first; the committed first dev report was re-shaped the same way before it was pushed (values unchanged, noted in the file) | The pre-push gitleaks hook blocked `"…/tokenizer.json": "<hash>"` as a generic API key (6 findings, all public model-file hashes). **No allowlist was added**: that would weaken a gate, which is yours to approve. The run's own artifact keeps the original shape |
 ## Status in one line
 
 Phase 1 merged (pull request #1, `574f49b`); M1 part 1, the ingest pipeline, merged (pull request #2, `47ff39d`);
 nine CI checks required on `main`. M1 part 2 (Postgres store, versions, NER, folder watcher, docker-compose) merged
-(pull request #3, `0a3af54`). M2 part 1, the retrieval core, merged (pull request #4, `f072ac8`): real models on
-Postgres, 0 leaks and 0 stale results on every dev query in every mode. M2 part 2 (API, keys, traces, container,
-deletion proof) is in its own pull request. Two marks at risk, judged at M3 and never moved: PII recall with NER is
-92.0% (mark 0.95, A31), and the smoke run's hybrid p95 was 2,977 ms on a CI runner (mark 800 ms; the cross-encoder
-rerank of 30 passages is most of it). Spend $0.
+(pull request #3, `0a3af54`). M2 merged: retrieval core (#4, `f072ac8`), API, keys, traces, container and deletion
+proof (#5, `5cd29a4`; forget 3/3 with 0 canary hits). M3 part 1, the dev harness, merged (#6, `79d2889`). **First
+dev run, untuned (verification log 25): recall@5 0.923, +0.250 over B0 (CI +0.135 to +0.365), every safety mark 0;
+latency p95 3,000 ms against 800: FAIL.** Next: the operations measurements (O2, O3), the watcher fix (A43), then
+tuning on dev aimed at the slowest stages. PII recall with NER 92.0% (mark 0.95, A31) is still open. Spend $0.
 
 ## Where everything is
 

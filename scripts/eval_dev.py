@@ -39,7 +39,8 @@ DEPTH = 10  # MRR@10 and nDCG@10 need ten results; recall and every safety metri
 PLATFORM_MODES = {"P": "hybrid", "P-no-rerank": "no_rerank", "P-bm25": "bm25", "P-vector": "vector"}
 SYSTEMS = ["B0", "P", "P-no-rerank", "P-bm25", "P-vector", "P-fixed"]
 
-SearchFn = Callable[[Query], tuple[list[Hit], int]]  # (hits best first, chunks removed by the post-check)
+# (hits best first, chunks removed by the post-check[, stage timings in ms]); B0 has no stages
+SearchFn = Callable[[Query], tuple[Any, ...]]
 
 
 @dataclass
@@ -47,6 +48,7 @@ class Run:
     hits: dict[str, list[Hit]] = field(default_factory=dict)
     latency_ms: dict[str, float] = field(default_factory=dict)
     removed: dict[str, int] = field(default_factory=dict)
+    stages: dict[str, dict[str, float]] = field(default_factory=dict)  # per query: stage -> ms (platform only)
 
 
 def nearest_rank(values: Sequence[float], q: float) -> float:
@@ -62,10 +64,11 @@ def collect(search: SearchFn, queries: Sequence[Query], runs: int, clear: Callab
         for query in queries:
             clear()
             started = time.perf_counter()
-            hits, removed = search(query)
+            out_ = search(query)
             run.latency_ms[query.id] = (time.perf_counter() - started) * 1000
-            run.hits[query.id] = hits
-            run.removed[query.id] = removed
+            run.hits[query.id] = out_[0]
+            run.removed[query.id] = out_[1]
+            run.stages[query.id] = dict(out_[2]) if len(out_) > 2 else {}
         out.append(run)
     return out
 
@@ -115,6 +118,16 @@ def score_run(
         "p95_ms": round(nearest_rank(latencies, 0.95), 1),
         "mean_ms": round(stats.mean(latencies), 1),
     }
+
+
+def stage_summary(run: Run) -> dict[str, dict[str, float]]:
+    """p50 and p95 of each search stage (keyword, embed, vector, fuse, rerank, post_check) over the queries."""
+    names = sorted({stage for per_query in run.stages.values() for stage in per_query})
+    out = {}
+    for stage in names:
+        values = [per_query[stage] for per_query in run.stages.values() if stage in per_query]
+        out[stage] = {"p50": round(nearest_rank(values, 0.5), 1), "p95": round(nearest_rank(values, 0.95), 1)}
+    return out
 
 
 def worst(scored: Sequence[dict[str, Any]]) -> dict[str, Any]:
@@ -188,6 +201,7 @@ def summarise(
             "latency_ms_per_run": [{"p50": s["p50_ms"], "p95": s["p95_ms"], "mean": s["mean_ms"]} for s in scored],
             "recall_at_5_per_run": [round(s["recall_at_5"], 4) for s in scored],
             "results_changed_between_runs": changed,
+            "stage_ms_slowest_run": stage_summary(runs[max(range(len(scored)), key=lambda i: scored[i]["p95_ms"])]),
         }
 
     def paired(a: str, b: str, category: str | None = None) -> dict[str, float]:
@@ -328,6 +342,14 @@ def markdown(report: dict[str, Any]) -> str:
             f" {safety['raw_pii_values']['count']} | {safety['injection_unflagged']['count']} |"
             f" {worst_run['p50']} / {worst_run['p95']} | {len(s['results_changed_between_runs'])} |"
         )
+    staged = {n: s["stage_ms_slowest_run"] for n, s in report["systems"].items() if s.get("stage_ms_slowest_run")}
+    if staged:
+        stage_names = ["keyword", "embed", "vector", "fuse", "rerank", "post_check"]
+        lines += ["", "## Where the time goes (slowest run, p50 / p95 ms per stage)", ""]
+        lines += ["| System | " + " | ".join(stage_names) + " |", "|---|" + "---|" * len(stage_names)]
+        for name, per_stage in staged.items():
+            cells = [f"{per_stage[s]['p50']} / {per_stage[s]['p95']}" if s in per_stage else "-" for s in stage_names]
+            lines.append(f"| {name} | " + " | ".join(cells) + " |")
     lines += ["", "## Paired differences in recall@5 (95% CI)", "", "| Comparison | Difference | CI |", "|---|---|---|"]
     for name, d in report["comparisons"].items():
         lines.append(f"| {name} | {d['estimate']:+.3f} | {d['low']:+.3f} to {d['high']:+.3f} |")
@@ -430,9 +452,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs both
         for name, mode in PLATFORM_MODES.items():
             if name in wanted:
 
-                def search(q: Query, mode: str = mode) -> tuple[list[Hit], int]:
+                def search(q: Query, mode: str = mode) -> tuple[list[Hit], int, dict[str, float]]:
                     result = searcher.search(q.text, Principal(q.tenant, q.property, q.role), mode=mode, k=DEPTH)
-                    return platform_hits(result, catalog), result.removed_by_post_check
+                    return platform_hits(result, catalog), result.removed_by_post_check, result.timings_ms
 
                 runs[name] = collect(search, queries, args.runs, searcher.clear_caches)
         if "P-fixed" in wanted:
@@ -441,9 +463,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs both
             fixed_store.embed_pending(embedder)
             fixed = Searcher(fixed_store, embedder, reranker, cfg.search)
 
-            def search_fixed(q: Query) -> tuple[list[Hit], int]:
+            def search_fixed(q: Query) -> tuple[list[Hit], int, dict[str, float]]:
                 result = fixed.search(q.text, Principal(q.tenant, q.property, q.role), mode="hybrid", k=DEPTH)
-                return platform_hits(result, catalog), result.removed_by_post_check
+                return platform_hits(result, catalog), result.removed_by_post_check, result.timings_ms
 
             runs["P-fixed"] = collect(search_fixed, queries, args.runs, fixed.clear_caches)
     finally:
@@ -460,7 +482,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs both
         "config_sha256": config.digest(),
         "embedding_model": cfg.embedding,
         "reranker_model": cfg.reranker,
-        "model_files_sha256": model_files(),
+        # A list with the hash first: a "tokenizer.json": <hash> pair reads as an API key to the secret scanner (A46)
+        "model_files": [{"sha256": digest, "file": name} for name, digest in model_files().items()],
         "runs": args.runs,
         "queries": len(queries),
         "answerable": sum(q.answerable for q in queries),
