@@ -39,11 +39,15 @@ None yet.
 | A15 | HTML pages are stored only as their `<main>` text (`<id>.txt`) and pinned by that file's hash; PDFs by bytes (supersedes A5) | The FTC page's bytes change on every render (Drupal view ids); its raw page also holds a public Drupal `theme_token` that the pre-push gitleaks hook blocked. Storing the text removes it. **No gitleaks exception was added**: an allowlist would weaken a gate, which is yours to approve |
 | A16 | pypdf `~=6.21.4` instead of 6.19 | pip-audit: 18 advisories against 6.19.0; labels re-checked, all present |
 | A17 | A project `.venv` on the laptop for quick checks | Keeps this stage's pins out of the shared Python used by other stages |
+| A18 | M1 is split into two pull requests: the pure ingest pipeline first (no database, no model), then Postgres, versions, the NER name finder and docker-compose | Small PRs; the first can be fully tested on the laptop and in CI without services |
+| A19 | Quality check Q1 applies the 200-characters-per-page floor to PDFs only; other formats fail under 20 characters | The 2024 Beach Resort policy is a real, valid 150-character document; ADR 0009 describes Q1 as the PDF text-layer check, and the plan's "empty or near-empty" covers the rest |
+| A20 | PDF running headers and footers are removed at parse time (lines at a page's top two or bottom one that recur on 3+ pages, digits ignored) | Otherwise "2024 MAHC CODE 4.0 Design ..." on every page looks like a section heading. Known cost: a body line that sits at a page edge on 3+ pages is also removed; measured by gold-span reachability in CI |
+| A21 | PII name rules use role and title cues; "Guest" is **not** a cue | It matched "Guest Handbook", "Guest Rewards", "Guest Credits" on the hotel documents. The rules were written after reading these same documents, so their 20/20 on the planted values flatters them; the NER model and generated records (next PR) are the fairer test |
 
 ## Status in one line
 
-Phase 1 (plan, pre-registration, sealed held-out, data cards, threat model, 16 ADRs, SLOs, runbooks, governance) in
-pull request #1. No pipeline code yet. Spend $0.
+Phase 1 merged (pull request #1, `574f49b`); all seven CI checks are required on `main`. M1 part 1 (the ingest
+pipeline without database or model) in pull request #2. Spend $0.
 
 ## Where everything is
 

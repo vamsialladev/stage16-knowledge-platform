@@ -1,0 +1,206 @@
+"""Find personal data and replace it with typed placeholders before anything is chunked, embedded or logged (ADR 0007).
+
+Detectors are rules (emails, phone numbers, Luhn-checked card numbers, dates of birth after a cue, employee numbers
+after a cue, names after a title, role word or "from <Name>:") plus an optional name finder (a small NER model,
+added with the database pipeline). Once a full name is found, its first and last names are also redacted where
+they appear alone ("Daniel's date of birth").
+
+Only counts per type leave this module; the values themselves are never returned to a caller that logs.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import Counter
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+
+PLACEHOLDER = {
+    "email": "[EMAIL]",
+    "phone": "[PHONE]",
+    "card": "[CARD]",
+    "date_of_birth": "[DATE_OF_BIRTH]",
+    "employee_id": "[EMPLOYEE_ID]",
+    "name": "[NAME]",
+}
+
+EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+# North American numbers, with or without +1, and E.164 international numbers.
+PHONE = re.compile(
+    r"(?<![\w-])(?:\+1[\s.-]?)?(?:\(\d{3}\)\s?|\d{3}[\s.-])\d{3}[\s.-]\d{4}(?![\w-])"
+    r"|(?<![\w+])\+(?:[2-9]\d{0,2})[\s.-]?\d{2,4}(?:[\s.-]?\d{2,4}){2,4}(?!\w)"
+)
+CARD_CANDIDATE = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
+DATE_OF_BIRTH = re.compile(
+    r"(?i:date of birth|d\.?o\.?b\.?|born(?: on)?)\b[^0-9\n]{0,25}"
+    r"(?P<value>\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4}|\d{1,2} [A-Z][a-z]+ \d{4}|[A-Z][a-z]+ \d{1,2}, \d{4})"
+)
+EMPLOYEE_ID = re.compile(r"(?i:employee (?:no\.|number|id|#))[:\s]*(?P<value>[A-Z]{1,3}-?\d{3,6})")
+
+_NAME = r"(?P<value>[A-Z][a-z]+(?:[-'][A-Z][a-z]+)?(?:[ \t]+[A-Z][a-z]+(?:[-'][A-Z][a-z]+)?){0,2})"
+# "Guest" is not a cue: "Guest Handbook", "Guest Rewards" (seen on the hotel documents, 2026-12-04).
+_ROLE_WORDS = (
+    r"Mr\.|Mrs\.|Ms\.|Miss|Dr\.|lifeguard|Lifeguard|attendant|Attendant|auditor|housekeeper|"
+    r"Housekeeper|lead:|Lead:|Payroll:|payroll:|Contact:|contact:|manager|Manager:"
+)
+# Cues and names are matched separately, so back-to-back cues ("guest, Mr. Tomasz ...") each get a chance.
+NAME_CUE = re.compile(rf"(?:{_ROLE_WORDS})[,:]?\s+")
+NAME_AT = re.compile(_NAME)
+NAME_FROM_NOTE = re.compile(rf"\bfrom\s+{_NAME}:")
+# Capitalised words that follow a cue but are not names.
+NOT_NAMES = frozenset(
+    {
+        "Mr",
+        "Mrs",
+        "Ms",
+        "Miss",
+        "Dr",
+        "On",
+        "Duty",
+        "The",
+        "A",
+        "An",
+        "All",
+        "Room",
+        "Rooms",
+        "Services",
+        "Service",
+        "Relations",
+        "Portal",
+        "Requests",
+        "Request",
+        "Contact",
+        "Contacts",
+        "Leads",
+        "Lead",
+        "Manager",
+        "General",
+        "Night",
+        "Front",
+        "Desk",
+        "Pool",
+        "Spa",
+        "Beach",
+        "Mountain",
+        "Resort",
+        "Lodge",
+        "Inn",
+        "Wi",
+        "Fi",
+        "Platinum",
+        "Gold",
+        "Silver",
+        "Members",
+        "Member",
+    }
+)
+
+NameFinder = Callable[[str], Iterable[tuple[int, int]]]
+
+
+@dataclass(frozen=True)
+class Span:
+    kind: str
+    start: int
+    end: int
+
+
+@dataclass(frozen=True)
+class Redaction:
+    text: str
+    counts: dict[str, int]
+
+
+def luhn_ok(digits: str) -> bool:
+    total = 0
+    for index, char in enumerate(reversed(digits)):
+        value = int(char)
+        if index % 2 == 1:
+            value *= 2
+            if value > 9:
+                value -= 9
+        total += value
+    return total % 10 == 0
+
+
+def _value_span(kind: str, match: re.Match[str]) -> Span:
+    return Span(kind, match.start("value"), match.end("value"))
+
+
+def _clean_name(text: str, start: int, end: int) -> tuple[int, int] | None:
+    """The leading name-like words of a candidate, up to the first known non-name word; None if there are none."""
+    kept: list[re.Match[str]] = []
+    for word in re.finditer(r"\S+", text[start:end]):
+        if word.group(0).strip(".,:;'") in NOT_NAMES:
+            break
+        kept.append(word)
+    if not kept:
+        return None
+    return start + kept[0].start(), start + kept[-1].end()
+
+
+def find_rule_spans(text: str) -> list[Span]:
+    spans: list[Span] = [Span("email", m.start(), m.end()) for m in EMAIL.finditer(text)]
+    spans += [_value_span("date_of_birth", m) for m in DATE_OF_BIRTH.finditer(text)]
+    spans += [_value_span("employee_id", m) for m in EMPLOYEE_ID.finditer(text)]
+    for match in CARD_CANDIDATE.finditer(text):
+        digits = re.sub(r"\D", "", match.group(0))
+        if 13 <= len(digits) <= 19 and luhn_ok(digits):
+            spans.append(Span("card", match.start(), match.end()))
+    spans += [Span("phone", m.start(), m.end()) for m in PHONE.finditer(text)]
+    candidates = [NAME_AT.match(text, cue.end()) for cue in NAME_CUE.finditer(text)]
+    candidates += list(NAME_FROM_NOTE.finditer(text))
+    for match in candidates:
+        if match is None:
+            continue
+        cleaned = _clean_name(text, match.start("value"), match.end("value"))
+        if cleaned:
+            spans.append(Span("name", *cleaned))
+    return spans
+
+
+def _name_parts(text: str, spans: list[Span]) -> list[Span]:
+    """Every later lone use of a found name's parts ("Daniel's", "Raman")."""
+    parts = {
+        word for span in spans if span.kind == "name" for word in text[span.start : span.end].split() if len(word) > 2
+    }
+    found: list[Span] = []
+    for part in sorted(parts):
+        for match in re.finditer(rf"\b{re.escape(part)}\b", text):
+            found.append(Span("name", match.start(), match.end()))
+    return found
+
+
+def _merge(spans: list[Span]) -> list[Span]:
+    """Overlapping spans become one; the earlier-starting (then longer) span's type wins."""
+    merged: list[Span] = []
+    for span in sorted(spans, key=lambda s: (s.start, -(s.end - s.start))):
+        if merged and span.start < merged[-1].end:
+            last = merged[-1]
+            merged[-1] = Span(last.kind, last.start, max(last.end, span.end))
+        else:
+            merged.append(span)
+    return merged
+
+
+def find_spans(text: str, name_finder: NameFinder | None = None) -> list[Span]:
+    spans = find_rule_spans(text)
+    if name_finder is not None:
+        for start, end in name_finder(text):
+            cleaned = _clean_name(text, start, end)
+            if cleaned:
+                spans.append(Span("name", *cleaned))
+    spans += _name_parts(text, spans)
+    return _merge(spans)
+
+
+def redact(text: str, name_finder: NameFinder | None = None) -> Redaction:
+    spans = find_spans(text, name_finder)
+    pieces: list[str] = []
+    cursor = 0
+    for span in spans:
+        pieces.append(text[cursor : span.start])
+        pieces.append(PLACEHOLDER[span.kind])
+        cursor = span.end
+    pieces.append(text[cursor:])
+    return Redaction("".join(pieces), dict(Counter(span.kind for span in spans)))
