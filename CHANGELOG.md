@@ -74,3 +74,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The folder watcher now embeds new chunks and clears the search caches after every poll (`Platform.sync`,
   `Platform.watch`); before, a document dropped in the folder was keyword-searchable only until something else
   embedded it. Two planted bugs guard the fix (40 in all).
+- A search asking for more results than the rerank depth now gets the reranked head and then the rest in fused
+  order; before, it got only the reranked chunks (found in the depth sweep: depth 5 returned 5 of 10).
+- The keyword query is planned for each call (`prepare=False`); psycopg's automatic preparation after five runs can
+  leave Postgres on one generic plan for every principal. A Postgres test and a planted bug guard each fix
+  (42 planted bugs in all). The Search job times the keyword call both ways.
