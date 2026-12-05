@@ -22,6 +22,18 @@
 | 8 | No valid O1 run after A53's one re-run (log 31: two AMD EPYC 7763 runners, 194.7 and 198.9 ms) | **Approved (2026-12-05): up to 4 more O1 attempts, 6 in all**, under the rules in amendment A53.1 below. Merge #13 once every check except O1 is green and the O1 result is recorded under A53.1 rules 2–3 (no admin override, no force-push). The two merge commits without trailers (`0037a67`, `37b659e`) stay as they are. After the freeze (commit hash recorded): the held-out set once in the private repository, hashes and scores only, no tuning afterwards; then the M4 drafts. Spend unchanged |
 | 9 | The A47 rule picked depth 15 in the first valid O1 run, and the A52 gate would fail on d29 (log 32) | **Approved (2026-12-05): depth 15, and d29 as ONE named waiver in the dev gate** (amendment A54 below). Before freezing, measure the dev marks at depth 15 (Q1, H1, H2, S1–S5); if any fails, stop and ask, do not freeze. Then freeze (config and commit hash in this handoff, merged through a pull request), run the held-out set once in the private repository with `--commit`, publish only the set hash, the frozen-config hash and the scores; no tuning afterwards. Stop and ask if private Actions minutes would pass 1,900. Then the M4 drafts (memo, README, VIDEO_SCRIPT) |
 
+### Frozen configuration (2026-12-05, before the held-out run)
+
+| What | Value |
+|---|---|
+| `config/platform.toml` SHA-256 | `d6926fa91d9c6e0b314ca603ed8c6b83bc21d253bc5a1a94abe6a81aec078a49` (in `eval/frozen_config.sha256`) |
+| Code and configuration frozen at | commit `8d605eca43903e997c3d88f20db24ca40da9a91f` (PR #15 merged: depth 15, d29 waiver) |
+| Dev marks at that configuration, measured | log 33: Q1 0.904, H1 +0.231 (CI +0.115 to +0.346), H2 +0.3, S1–S5 all 0; dev gate PASS |
+| Held-out run | once, in the private repository, on the merge commit of the pull request that adds this section and `eval/frozen_config.sha256` (it changes no code and no configuration); `score_heldout.py` refuses any other configuration |
+| Held-out set | `heldout_queries.jsonl`, SHA-256 in `eval/sealed.sha256` (40 queries; labels check: 33 answerable, 7 none, 0 problems) |
+
+Nothing is tuned after the held-out result is seen; anything learned goes to the Roadmap.
+
 ### Amendment A54: rerank depth 15 and one waiver in the dev gate (2026-12-05, owner decision 9)
 
 1. `config/platform.toml`: rerank depth 20 → 15, picked by the pre-declared A47 rule in the O1 verdict run
@@ -154,8 +166,9 @@ check); dev regression gate A52 (PR #12). PR #12 merged (`cd5867c`). O1 attempts
 **Attempt 3 valid (Intel Xeon 6975P-C): the rule picked depth 15, O1 PASS at depth 15 with a worst valid p95 of
 714.5 ms; depth 20 measured 970.3 ms (log 32).** PR #13 merged (`d8fce61`). **Owner decision 9 (A54): depth 15,
 d29 waived in the dev gate.** The private held-out workflow is merged in the store repository (`b63afe9`), not run.
-Next: the dev marks measured at depth 15, the frozen configuration, the one held-out run, then M4 (ARCHITECTURE
-and SECURITY merged in #13). Spend $0.
+PR #15 merged (`8d605ec`): **every dev mark measured at depth 15 PASS (log 33)**. **Configuration frozen:**
+`d6926fa9…` at `8d605ec`. Next: the one held-out run in the private repository, then M4 (ARCHITECTURE and SECURITY
+merged in #13). Spend $0.
 
 ## Where everything is
 
