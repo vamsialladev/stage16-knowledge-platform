@@ -90,6 +90,16 @@ class PgStore:
     def close(self) -> None:
         self.conn.close()
 
+    def vacuum_analyze(self) -> None:
+        """``VACUUM ANALYZE`` the whole database (it cannot run inside a transaction). Used before latency is timed,
+        so a bulk write just before does not leave autovacuum running during the measurement (amendment A53)."""
+        self.conn.commit()
+        self.conn.autocommit = True
+        try:
+            self.conn.execute("VACUUM ANALYZE")
+        finally:
+            self.conn.autocommit = False
+
     @contextmanager
     def transaction(self) -> Iterator[Any]:
         with self.conn.transaction(), self.conn.cursor() as cur:

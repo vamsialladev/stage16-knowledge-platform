@@ -7,17 +7,62 @@
 
 | # | Decision | Recommended answer | Why it is yours |
 |---|---|---|---|
-| 1 | **Where the held-out run happens.** Plan: a manually triggered workflow in the private store repository, which checks out this public repository at the frozen commit; about 15 private Actions minutes, once (ADR 0010) | Yes. It keeps the sealed set out of public CI and off the laptop | Private Actions minutes are account-wide |
+| 9 | **The rule picked depth 15, and the dev gate would fail on it (log 32).** O1 attempt 3 was the first valid run (Intel Xeon 6975P-C, 104.8 ms): **O1 PASS at depth 15, worst valid run p95 714.5 ms**; depth 20 measured 970.3 ms there. Depth 15 costs recall@5 0.923 → 0.904 and one more miss, d29 (a property query). Estimated from the latest dev rows, every pre-registered mark still passes (Q1 0.904 ≥ 0.75; H1 about +0.23 over B0; H2 property recall 0.9 against B0's 0.6; S1–S5 do not depend on the depth). But the A52 gate fails any query its depth-20 baseline found, so applying the rule means moving that baseline: a change to a gate | **Apply the rule: depth 15 in `config/platform.toml`, and list d29 in the A52 gate as one accepted loss, citing decision 9.** The baseline (depth 20), the recall floor (0.846) and every other check stay as they are; any other lost query still fails; a planted bug proves the list accepts nothing else. d29 is named as the cost wherever recall is reported. If that pull request's CI shows any pre-registered mark failing, stop and ask again. Then freeze and run the held-out set. (Moving the baseline to a depth-15 report would also work, but it lowers the recall floor and needs a red CI run first.) Alternative: keep depth 20 and report O1 FAIL (970.3 ms on the valid runner); it keeps d29 but goes against "the depth rule picks the depth" (A53.1 rule 2) | Moving a gate's baseline is a hard stop, and it trades one recall miss for the latency mark |
 | 2 | **Pass marks** in `eval/marks.toml` (merged before any code): recall@5 ≥ 0.75 on dev; at least +10 points over the naive baseline with the paired 95% CI above zero; leaks, stale results, PII in results, unflagged injections, deletion canary hits and text on spans all 0; PII recall ≥ 0.95; query p95 ≤ 800 ms; freshness p95 ≤ 5 min | Accept as registered. A missed mark is reported as FAIL, never moved | They define "pass" |
 | 3 | **Explorer hosting.** Streamlit Community Cloud from a hash-checked index snapshot (about 5–8 MB) that CI builds and commits by pull request | Yes, as in Stages 1–3. You click deploy; I give the steps | A new public app |
 | 4 | **"Answer with Claude" in the Explorer** and **live run L1** (answer-level checks, $2.00 cap) | Leave both off until Phase 2 results are in; then L1 first | Spend and a key you set |
 | 5 | **The site case study and card** | I prepare them as a pull request on my own branch of the site repository (merged with `main` first, never force-pushed); you approve the merge | Publishing |
 | 6 | **"Newest edition wins."** Many health departments adopt Food Code editions years late; the platform serves the newest edition only (ADR 0006) | Accept for this stage and state the limit in the README; a per-tenant edition pin is Roadmap | It changes which answer a kitchen gets |
-| 7 | **How O1 (query p95 ≤ 800 ms) is measured from here** (log 30). GitHub runners differ: Intel Xeon 8573C ran the fixed reranker benchmark in 108 ms, AMD EPYC 9V74 in 169 ms. Depth 20 measured 561 to 1,286 ms p95 depending on the job. The evaluation job is also about 1.6× slower than its own CPU predicts, and P's p95 falls across its three runs (1,186 → 1,056 ms): background work right after the bulk vector write is a likely cause, not yet proven | **Keep the mark and the registered job; fix how the job measures.** (a) `VACUUM ANALYZE` and a benchmark check right before P is timed; (b) run the depth sweep inside the same job, on the same runner, as the verdict; (c) apply the A47 rule there and report O1 PASS or FAIL with the CPU named. On the slow machine that rule would pick depth 10 (p95 587 ms, recall@5 0.904, one more miss: d29). Alternatives: keep depth 20 and report O1 FAIL, with a faster reranker on the Roadmap; or normalise O1 to a reference CPU (not recommended: it changes a registered mark after seeing results) | It sets how a registered mark is judged, and it trades recall against speed |
-
 ## Answered by the owner
 
-None yet.
+| # | Decision | Owner's answer (2026-12-04) |
+|---|---|---|
+| 1 | Where the held-out run happens (ADR 0010) | **Approved, in the private repository only, ONE run**, after the configuration is frozen (A52 and the A53 amendment merged, then frozen here with a commit hash). This repository gets only the set hash, the frozen-config hash and the final scores, never the held-out items. No tuning after seeing held-out results; anything learned goes to the Roadmap |
+| 7 | How O1 (query p95 ≤ 800 ms) is measured from here (log 30) | **Approved: keep the 800 ms mark and fix the job**, recorded as the dated amendment A53 below, before any held-out run. The pre-declared depth rule (A47) decides the depth, not the owner. If it picks depth 10, report the cost plainly (recall@5 0.923 → 0.904, one more miss: d29); if depth 10 would break any other pre-registered mark or gate (recall, S1–S5, privacy), stop and ask: no trading one mark for another. Record the runner's CPU model with every O1 result; a run on a runner more than 25% slower than the reference is marked INVALID-RUNNER and run again once, never silently dropped; the verdict uses the worst valid run. A planted-bug test proves the check fails when the VACUUM/benchmark step is skipped or when the sweep and the verdict run in different jobs |
+| — | Merges | Merge #11 and #12 once every check passes (no force-push, no admin override). Spend unchanged: $2 L1 cap, everything else $0 |
+| 8 | No valid O1 run after A53's one re-run (log 31: two AMD EPYC 7763 runners, 194.7 and 198.9 ms) | **Approved (2026-12-05): up to 4 more O1 attempts, 6 in all**, under the rules in amendment A53.1 below. Merge #13 once every check except O1 is green and the O1 result is recorded under A53.1 rules 2–3 (no admin override, no force-push). The two merge commits without trailers (`0037a67`, `37b659e`) stay as they are. After the freeze (commit hash recorded): the held-out set once in the private repository, hashes and scores only, no tuning afterwards; then the M4 drafts. Spend unchanged |
+
+### Amendment A53.1: further O1 attempts (2026-12-05, owner decision 8; recorded before the next push)
+
+1. Every attempt is kept in `results/o1/` and in the verification log, valid or not. The runner check runs before
+   any query is timed; no attempt may be re-run or dropped for any other reason.
+2. The first VALID run is the verdict run; the pre-declared depth rule (A47) then picks the depth. No more attempts
+   after a valid one.
+3. If all 6 attempts are INVALID-RUNNER: O1 is **"not measured"**, the configuration is frozen at depth 20, and the
+   public wording also says plainly that on the slower runners P's p95 was about 1,186–1,450 ms against the 800 ms
+   mark (information only, not a verdict). No wording may imply O1 passed.
+4. The O1 job runs only by manual trigger (`workflow_dispatch`, `.github/workflows/o1.yml`), never on a push or a
+   pull request, so docs or code pushes do not use up attempts; a test holds the trigger. GitHub dispatches only
+   workflows that exist on the default branch, so `o1.yml` reaches `main` first in a pull request of its own (it
+   adds nothing that runs by itself); the attempts are dispatched on PR #13's branch, and #13 merges after the
+   result.
+5. Actions minutes are estimated before each attempt; if the O1 attempts plus the 45–60 minute held-out run would
+   exceed the remaining private or public allowance, stop and ask.
+6. Attempts 1 and 2 (run 47472542689) count toward the 6.
+
+### Amendment A53 to pre-registration 001: how O1 is measured (2026-12-04, owner decision 7)
+
+Dates in the verification log are UTC (the runs behind this amendment started 2026-12-05 UTC); this amendment
+carries the owner's date.
+
+- **The mark is unchanged:** O1 query latency p95 ≤ 800 ms, worst of three runs of the 62 dev queries
+  (`eval/marks.toml`).
+- **The change is measurement hygiene only:** (a) `VACUUM ANALYZE` and a CPU benchmark check (the fixed reranker
+  benchmark in `scripts/bench_env.py`) right before every timing; (b) the rerank-depth sweep runs in the same job,
+  on the same runner, as the verdict (`scripts/o1_job.py`, CI job "O1 latency (sweep and verdict in one job)").
+  The pre-declared A47 rule picks the depth from that sweep; the verdict times that depth three more times.
+- **The reason is the runner variance shown in PR #11:** the same benchmark took 108 ms on an Intel Xeon Platinum
+  8573C and 169 ms on an AMD EPYC 9V74, and depth 20 measured 561 to 1,176 ms p95 depending on the job (log 30).
+- **All earlier O1 FAIL runs stay in the record unchanged:** 3,000 ms (log 25), 1,274 ms (log 28), 1,280.6 ms
+  (log 29), 1,186.5 ms (log 30).
+- **Runner check:** reference benchmark p50 108.6 ms (Intel Xeon Platinum 8573C, Actions run 47464316825). A runner
+  whose benchmark p50 is above 135.8 ms (25% slower) is INVALID-RUNNER: a verdict run is kept in the report,
+  marked, and run again once; a runner invalid at the start of the job fails the job with exit 3 and the job is
+  re-run once. The verdict uses the worst valid run, with the CPU model named. No valid run left: the owner is asked.
+- **Proof:** planted bugs make the O1 check accept a timing without the VACUUM or benchmark step, or a sweep from a
+  different job than the verdict; each is caught (`tests/test_o1_job.py`, `tests/mutations.toml`).
+- **Effect on the dev evaluation:** its P latency is still measured and reported as information; it no longer gives
+  the O1 verdict.
 
 ## Decided while owner away (routine; recorded so they can be reversed)
 
@@ -74,6 +119,8 @@ None yet.
 | A49 | **Rerank depth 30 → 20** in `config/platform.toml`, by the A47 rule applied to sweep 2 (log 27): worst-run p95 561 ms, recall@5 0.923 and MRR@10 0.848, the same as 30. The registered default (30) stays in code and in the test. The sweep gains a no-rerank row on the same database, and every dev report lists its missed queries per system. *Decided while owner away* (the rule picks; you can overrule it) | Reranking only the top 5 cannot change which 5 come back, so depth 5 (0.846) should equal no-rerank (0.865 in the dev reports). The two came from different databases. The same-database row settles whether that is index-build variation (HNSW levels are random) or something in the code. The O1 verdict comes from the dev-evaluation job with depth 20, not from the sweep |
 | A50 | Two name rules, designed only from the seed-17 misses (CI run 47453910724: 268/289, 92.7%, with NER): a name between a contact verb and that person's own phone number or address ("Call … at (773) 555-0128": 9 misses), and a name that opens a sentence before said / says / told / asked ("Paulina said …": 6 misses). Six names the small model misses in other sentences are left. Seed 16 is scored by this pull request's CI run, **once**, and reported whatever it shows; no detector change follows from it. No new template set was written as a hold-out. A unit test that used seed 16's first 32 records (rules only) showed lone first names 2/2 after the change; the test now uses seed 17, and nothing was changed because of it. *Decided while owner away* | Each rule needs strong evidence (a phone number or address, or a sentence start before a reporting verb) and passes the same ordinary-word filter, so over-redaction of the public documents stays visible in the Ingest job's counts. A template set written now by the same author, after seeing the misses, would not be independent; a real check needs templates or records from someone else (outside testers or a second labeller, as in Stage 3). Both seeds share the templates, so seed 16 measures the same sentence shapes (A31's limit stands) |
 | A51 | **O1 stays FAIL on record (1,274 ms, log 28).** No further depth change and no change to how O1 is measured until the cause of the sweep/evaluation gap is measured. Every timed job now records the runner's CPU model and count and a fixed reranker benchmark (20 synthetic passages, `scripts/bench_env.py`): the dev evaluation at the start and after the platform modes, the sweep at start and end, the Search job at start. *Decided while owner away* | The rule (A47) chose depth 20 from sweep timings, but the registered measurement runs in another job where the same reranker is about twice as slow. Two explanations predict different benchmark numbers: different hardware (the benchmark differs between jobs from the start) or contention inside the evaluation job (it starts equal and drifts). Picking a smaller depth or a P-only measurement now would be choosing the setup after seeing the result |
+| A52 | **Dev regression gate** (`scripts/dev_gate.py`, a CI step after the dev evaluation; PR #12): against the committed baseline `results/dev/dev-47436415264`, the platform fails the gate on any safety count above 0, on any answerable query that the baseline found and the new report does not (one lost query is enough), or on recall@5 below the baseline's 95% CI low (0.846). Rule written before the gate ran on any new report; latency is not gated here (O1 has its own job). *Decided while owner away* | P's per-query results were identical in every run and every database build so far (logs 25 to 28), so a single lost query is a real change, not noise. A threshold on recall alone would let a 2-query regression through (the Stage 3 lesson: an interval alone missed a 2-case regression). The gate is what makes "frozen" mean something before the held-out run |
+| A53 | **O1 measurement amendment** (owner decision 7, 2026-12-04; full text under "Answered by the owner"): the mark is unchanged; `VACUUM ANALYZE` and the CPU benchmark check before every timing; sweep and verdict in one job; CPU named with every result; INVALID-RUNNER above 135.8 ms, run again once, never dropped; worst valid run decides. The dev evaluation's P latency becomes information only | Runner variance (PR #11) made the verdict depend on which machine a job landed on. A depth chosen by the rule on one machine and judged on another measures the machines, not the platform |
 ## Status in one line
 
 Phase 1 merged (pull request #1, `574f49b`); M1 part 1, the ingest pipeline, merged (pull request #2, `47ff39d`);
@@ -86,9 +133,16 @@ latency p95 3,000 ms against 800: FAIL.** M3 part 2 merged (#7, `ee1ea83`): watc
 keyword p95 606.6 → 19.6 ms (per-call planning, A48); rerank depth 20 by the pre-declared rule (A49), sweep p95
 561 ms at recall@5 0.923. PR #8 merged (`164582c`). **Dev evaluation at depth 20 (log 28): p95 1,274 ms, O1 FAIL**;
 the reranker is about twice as slow there as in the sweep. PR #9 merged (`c3b4ba9`, seed-17 PII tuning run). PR
-#10 merged (`76b9a3d`): **PII recall on seed 16, scored once: 279/289 = 96.5%, PASS** (log 29). PR #11: runners
-differ (Intel 108 ms vs AMD 169 ms on the fixed benchmark); depth 20 is 1,176 to 1,286 ms on both, O1 FAIL;
-**owner decision 7** on how O1 is measured. Next: the dev regression gate (A52), then M4. Spend $0.
+#10 merged (`76b9a3d`): **PII recall on seed 16, scored once: 279/289 = 96.5%, PASS** (log 29). PR #11 merged
+(`813a712`): runners differ (Intel 108 ms vs AMD 169 ms on the fixed benchmark); O1 FAIL on record. **Owner
+decisions 1 and 7 answered (2026-12-04):** amendment A53 (O1 sweep and verdict in one job, with VACUUM and a runner
+check); dev regression gate A52 (PR #12). PR #12 merged (`cd5867c`). O1 attempts 1 and 2 INVALID-RUNNER (AMD EPYC 7763, log
+31); owner decision 8 (A53.1): up to 6 attempts, manual trigger only (`o1.yml`, on `main` via PR #14, `9a9886b`).
+**Attempt 3 valid (Intel Xeon 6975P-C): the rule picked depth 15, O1 PASS at depth 15 with a worst valid p95 of
+714.5 ms; depth 20 measured 970.3 ms (log 32).** Configuration still at depth 20: **owner decision 9** (apply
+depth 15 and move the A52 baseline). The private held-out workflow is merged in the store repository (`b63afe9`),
+not run. Next, after decision 9: the frozen configuration, the one held-out run, then M4 (ARCHITECTURE and SECURITY
+drafted). Spend $0.
 
 ## Where everything is
 

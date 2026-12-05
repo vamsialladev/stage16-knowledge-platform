@@ -270,6 +270,8 @@ jobs:
             load-*.txt
             eval-dev.txt
 
+  # The O1 latency job is not here: it runs only by manual trigger (.github/workflows/o1.yml; amendment A53.1).
+
   operations:
     name: Operations (ingest latency, freshness)
     runs-on: ubuntu-latest

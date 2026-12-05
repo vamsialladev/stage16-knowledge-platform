@@ -65,9 +65,29 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Committed results: the dev evaluation at rerank depth 20 (O1 FAIL, 1,274 ms) and a third sweep; the PR #10
   dev evaluation (seed-16 PII run); the PR #11 dev evaluation and fourth sweep with runner CPU and benchmark.
 - `scripts/bench_env.py`: every timed job records the runner's CPU and a fixed reranker benchmark (handoff A51).
+- O1 job (`scripts/o1_job.py`, workflow `.github/workflows/o1.yml`, manual trigger only; amendments A53 and A53.1,
+  owner decisions 7 and 8): `VACUUM ANALYZE` (`PgStore.vacuum_analyze`) and the CPU benchmark check before every timing, the depth sweep
+  and the verdict on one runner, INVALID-RUNNER marking with one re-run, worst valid run decides, CPU named with
+  every result. Seven planted bugs guard the check.
+- Dev regression gate (`scripts/dev_gate.py`, a CI step after the dev evaluation; handoff A52): safety counts 0, no
+  answerable query lost against the committed baseline, recall@5 not below the baseline's CI low. Three planted
+  bugs guard it (55 in all).
+- The O1 job runs only by manual trigger, so pushes do not use up its attempts (at most 6, every one kept in
+  `results/o1/`); `tests/test_o1_workflow.py` and two planted bugs hold the trigger. Attempts 1 and 2
+  (run 47472542689) were INVALID-RUNNER: AMD EPYC 7763, benchmark p50 194.7 and 198.9 ms against 135.8 ms.
+  Attempt 3 (run 47520292589) was valid (Intel Xeon 6975P-C, 104.8 ms): the rule picked depth 15 and O1 passed
+  there (worst valid p95 714.5 ms); depth 20 measured 970.3 ms. The configuration stays at 20 pending owner
+  decision 9.
+- Held-out scorer (`scripts/score_heldout.py`; owner decision 1): refuses a file that is not the sealed set, a
+  configuration that differs from `eval/frozen_config.sha256`, and a second scoring; the public summary holds
+  aggregates only and names the frozen public commit (`--commit`). Four planted bugs guard it (61 in all).
+- `docs/ARCHITECTURE.md` (system and search diagrams, components, scaling path) and `SECURITY.md` (risks with their
+  measured proofs, OWASP LLM Top 10 mapping, secrets).
 
 ### Changed
 
+- The O1 verdict comes from the O1 job; the dev evaluation still times P and reports it as information (A53). The
+  O1 mark (p95 ≤ 800 ms) is unchanged, and every earlier O1 FAIL stays on record.
 - Rerank depth 30 → 20 (`config/platform.toml`), chosen on dev by the pre-declared rule (handoff A49).
 
 - The NER name model runs on tenant documents only; model-found names pass the same ordinary-word filter as the

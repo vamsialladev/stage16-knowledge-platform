@@ -376,6 +376,62 @@ replace = "prepare: bool | None = None"
 tests = ["tests/test_parity.py"]
 
 [[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "the settle step skips VACUUM ANALYZE"
+file = "scripts/o1_job.py"
+find = "        vacuum()\n        bench = bench_env.rerank_benchmark(score)"
+replace = "        bench = bench_env.rerank_benchmark(score)"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "a verdict run is timed without a settle step right before it"
+file = "scripts/o1_job.py"
+find = "            check = settle()\n            timing = verdict_run(choice[\"depth\"])"
+replace = "            check = start\n            timing = verdict_run(choice[\"depth\"])"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "the verdict accepts a timing without VACUUM ANALYZE"
+file = "scripts/o1_job.py"
+find = "        if not settle.get(\"vacuumed\"):"
+replace = "        if False:"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "the verdict accepts a timing without the benchmark check"
+file = "scripts/o1_job.py"
+find = "        if settle.get(\"bench_p50_ms\") is None:"
+replace = "        if False:"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "the verdict accepts a sweep measured in a different job"
+file = "scripts/o1_job.py"
+find = "        if row.get(\"job\") != report[\"job\"]:"
+replace = "        if False:"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "an INVALID-RUNNER verdict run is not run again"
+file = "scripts/o1_job.py"
+find = "        for attempt in (1, 2):"
+replace = "        for attempt in (1,):"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "VACUUM ANALYZE runs inside a transaction (Postgres refuses it)"
+file = "src/kplatform/store.py"
+find = "        self.conn.autocommit = True\n        try:\n            self.conn.execute(\"VACUUM ANALYZE\")"
+replace = "        try:\n            self.conn.execute(\"VACUUM ANALYZE\")"
+tests = ["tests/test_parity.py"]
+
+[[mutation]]
 guard = "Dev regression gate (A52)"
 bug = "a query found in the baseline and lost now is not counted"
 file = "scripts/dev_gate.py"
@@ -398,3 +454,51 @@ file = "scripts/dev_gate.py"
 find = '    return 1 if outcome["failures"] else 0'
 replace = "    return 0"
 tests = ["tests/test_dev_gate.py"]
+
+[[mutation]]
+guard = "O1 job by manual trigger only (A53.1)"
+bug = "the O1 workflow also starts on every push"
+file = ".github/workflows/o1.yml"
+find = "on:\n  workflow_dispatch:\n"
+replace = "on:\n  push:\n  workflow_dispatch:\n"
+tests = ["tests/test_o1_workflow.py"]
+
+[[mutation]]
+guard = "O1 job by manual trigger only (A53.1)"
+bug = "CI runs the O1 job on every pull request again"
+file = ".github/workflows/ci.yml"
+find = "  # The O1 latency job is not here"
+replace = "  # python scripts/o1_job.py\n  # The O1 latency job is not here"
+tests = ["tests/test_o1_workflow.py"]
+
+[[mutation]]
+guard = "Held-out scored once, sealed and frozen (pre-registration section 6)"
+bug = "a file that is not the sealed set is scored"
+file = "scripts/score_heldout.py"
+find = "    elif check_sealed.sha256_of(queries) != expected.get(SEALED_NAME):"
+replace = "    elif False:"
+tests = ["tests/test_score_heldout.py"]
+
+[[mutation]]
+guard = "Held-out scored once, sealed and frozen (pre-registration section 6)"
+bug = "a changed configuration is scored as if frozen"
+file = "scripts/score_heldout.py"
+find = "    elif frozen.read_text(encoding=\"utf-8\").split()[0] != config.digest():"
+replace = "    elif False:"
+tests = ["tests/test_score_heldout.py"]
+
+[[mutation]]
+guard = "Held-out scored once, sealed and frozen (pre-registration section 6)"
+bug = "the set is scored a second time"
+file = "scripts/score_heldout.py"
+find = "        if any(folder.glob(\"*/summary.json\")) or (folder / \"summary.json\").is_file():"
+replace = "        if False:"
+tests = ["tests/test_score_heldout.py"]
+
+[[mutation]]
+guard = "Held-out scored once, sealed and frozen (pre-registration section 6)"
+bug = "the public summary names the missed queries"
+file = "scripts/score_heldout.py"
+find = "AGGREGATE_FIELDS = (\"recall_at_5\", \"mrr_at_10\", \"ndcg_at_10\", \"safety\", \"latency_ms_per_run\")"
+replace = "AGGREGATE_FIELDS = (\"recall_at_5\", \"mrr_at_10\", \"ndcg_at_10\", \"safety\", \"latency_ms_per_run\", \"missed\")"
+tests = ["tests/test_score_heldout.py"]
