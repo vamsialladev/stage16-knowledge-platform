@@ -1,0 +1,329 @@
+{
+  "job": {
+    "run_id": "47520292589",
+    "attempt": "1",
+    "job": "o1-latency",
+    "runner": "GitHub Actions 1000009597"
+  },
+  "start": {
+    "vacuumed": true,
+    "bench_p50_ms": 104.8,
+    "bench_max_ms": 119.8,
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "valid": true
+  },
+  "budget_ms": 800.0,
+  "reference": {
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rerank_20_p50_ms": 108.6,
+    "source": "Actions run 47464316825, dev evaluation, benchmark at the start"
+  },
+  "status": "MEASURED",
+  "sweep": [
+    {
+      "depth": 5,
+      "recall_at_5": 0.8654,
+      "recall_low": 0.7692,
+      "recall_high": 0.9423,
+      "mrr_at_10": 0.814,
+      "worst_p50_ms": 148.8,
+      "worst_p95_ms": 235.4,
+      "rerank_p95_ms": 199.9,
+      "keyword_p95_ms": 14.6,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d01",
+        "d04",
+        "d05",
+        "d07",
+        "d08",
+        "d29",
+        "d61"
+      ],
+      "settle": {
+        "vacuumed": true,
+        "bench_p50_ms": 105.1,
+        "bench_max_ms": 106.9,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "valid": true
+      },
+      "job": {
+        "run_id": "47520292589",
+        "attempt": "1",
+        "job": "o1-latency",
+        "runner": "GitHub Actions 1000009597"
+      }
+    },
+    {
+      "depth": 10,
+      "recall_at_5": 0.9038,
+      "recall_low": 0.8077,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8269,
+      "worst_p50_ms": 325.5,
+      "worst_p95_ms": 439.3,
+      "rerank_p95_ms": 417.6,
+      "keyword_p95_ms": 15.1,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d29",
+        "d61"
+      ],
+      "settle": {
+        "vacuumed": true,
+        "bench_p50_ms": 199.7,
+        "bench_max_ms": 200.9,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "valid": false
+      },
+      "job": {
+        "run_id": "47520292589",
+        "attempt": "1",
+        "job": "o1-latency",
+        "runner": "GitHub Actions 1000009597"
+      }
+    },
+    {
+      "depth": 15,
+      "recall_at_5": 0.9038,
+      "recall_low": 0.8077,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8293,
+      "worst_p50_ms": 509.9,
+      "worst_p95_ms": 746.4,
+      "rerank_p95_ms": 719.8,
+      "keyword_p95_ms": 17.3,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d29",
+        "d61"
+      ],
+      "settle": {
+        "vacuumed": true,
+        "bench_p50_ms": 199.9,
+        "bench_max_ms": 200.3,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "valid": false
+      },
+      "job": {
+        "run_id": "47520292589",
+        "attempt": "1",
+        "job": "o1-latency",
+        "runner": "GitHub Actions 1000009597"
+      }
+    },
+    {
+      "depth": 20,
+      "recall_at_5": 0.9231,
+      "recall_low": 0.8462,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8483,
+      "worst_p50_ms": 707.7,
+      "worst_p95_ms": 970.3,
+      "rerank_p95_ms": 950.5,
+      "keyword_p95_ms": 18.0,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d61"
+      ],
+      "settle": {
+        "vacuumed": true,
+        "bench_p50_ms": 104.6,
+        "bench_max_ms": 200.8,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "valid": true
+      },
+      "job": {
+        "run_id": "47520292589",
+        "attempt": "1",
+        "job": "o1-latency",
+        "runner": "GitHub Actions 1000009597"
+      }
+    },
+    {
+      "depth": 30,
+      "recall_at_5": 0.9231,
+      "recall_low": 0.8462,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8483,
+      "worst_p50_ms": 1195.5,
+      "worst_p95_ms": 1868.5,
+      "rerank_p95_ms": 1845.3,
+      "keyword_p95_ms": 19.0,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d61"
+      ],
+      "settle": {
+        "vacuumed": true,
+        "bench_p50_ms": 104.5,
+        "bench_max_ms": 109.8,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "valid": true
+      },
+      "job": {
+        "run_id": "47520292589",
+        "attempt": "1",
+        "job": "o1-latency",
+        "runner": "GitHub Actions 1000009597"
+      }
+    }
+  ],
+  "choice": {
+    "depth": 15,
+    "met_budget": true,
+    "row": {
+      "depth": 15,
+      "recall_at_5": 0.9038,
+      "recall_low": 0.8077,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8293,
+      "worst_p50_ms": 509.9,
+      "worst_p95_ms": 746.4,
+      "rerank_p95_ms": 719.8,
+      "keyword_p95_ms": 17.3,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d29",
+        "d61"
+      ],
+      "settle": {
+        "vacuumed": true,
+        "bench_p50_ms": 199.9,
+        "bench_max_ms": 200.3,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "valid": false
+      },
+      "job": {
+        "run_id": "47520292589",
+        "attempt": "1",
+        "job": "o1-latency",
+        "runner": "GitHub Actions 1000009597"
+      }
+    }
+  },
+  "verdict_runs": [
+    {
+      "run": 1,
+      "attempt": 1,
+      "depth": 15,
+      "p50_ms": 517.4,
+      "p95_ms": 703.5,
+      "settle": {
+        "vacuumed": true,
+        "bench_p50_ms": 105.2,
+        "bench_max_ms": 110.4,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "valid": true
+      },
+      "job": {
+        "run_id": "47520292589",
+        "attempt": "1",
+        "job": "o1-latency",
+        "runner": "GitHub Actions 1000009597"
+      },
+      "status": "VALID"
+    },
+    {
+      "run": 2,
+      "attempt": 1,
+      "depth": 15,
+      "p50_ms": 514.3,
+      "p95_ms": 714.5,
+      "settle": {
+        "vacuumed": true,
+        "bench_p50_ms": 104.6,
+        "bench_max_ms": 124.9,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "valid": true
+      },
+      "job": {
+        "run_id": "47520292589",
+        "attempt": "1",
+        "job": "o1-latency",
+        "runner": "GitHub Actions 1000009597"
+      },
+      "status": "VALID"
+    },
+    {
+      "run": 3,
+      "attempt": 1,
+      "depth": 15,
+      "p50_ms": 519.1,
+      "p95_ms": 743.1,
+      "settle": {
+        "vacuumed": true,
+        "bench_p50_ms": 200.1,
+        "bench_max_ms": 200.5,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "valid": false
+      },
+      "job": {
+        "run_id": "47520292589",
+        "attempt": "1",
+        "job": "o1-latency",
+        "runner": "GitHub Actions 1000009597"
+      },
+      "status": "INVALID-RUNNER"
+    },
+    {
+      "run": 3,
+      "attempt": 2,
+      "depth": 15,
+      "p50_ms": 509.0,
+      "p95_ms": 699.6,
+      "settle": {
+        "vacuumed": true,
+        "bench_p50_ms": 104.2,
+        "bench_max_ms": 109.0,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "valid": true
+      },
+      "job": {
+        "run_id": "47520292589",
+        "attempt": "1",
+        "job": "o1-latency",
+        "runner": "GitHub Actions 1000009597"
+      },
+      "status": "VALID"
+    }
+  ],
+  "commit": "73c63c897f6f6718ca55154eaafbebc606f26b82",
+  "config_sha256": "7ee1e8666c087f8c53c474bb937287944fc2b686ecd407af1b945c2524c80a24",
+  "config_rerank_depth": 20,
+  "verdict": {
+    "result": "PASS",
+    "problems": [],
+    "worst_valid_p95_ms": 714.5,
+    "worst_valid_run": 2,
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "depth": 15
+  },
+  "safety_problems": []
+}

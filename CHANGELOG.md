@@ -75,6 +75,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The O1 job runs only by manual trigger, so pushes do not use up its attempts (at most 6, every one kept in
   `results/o1/`); `tests/test_o1_workflow.py` and two planted bugs hold the trigger. Attempts 1 and 2
   (run 47472542689) were INVALID-RUNNER: AMD EPYC 7763, benchmark p50 194.7 and 198.9 ms against 135.8 ms.
+  Attempt 3 (run 47520292589) was valid (Intel Xeon 6975P-C, 104.8 ms): the rule picked depth 15 and O1 passed
+  there (worst valid p95 714.5 ms); depth 20 measured 970.3 ms. The configuration stays at 20 pending owner
+  decision 9.
 - Held-out scorer (`scripts/score_heldout.py`; owner decision 1): refuses a file that is not the sealed set, a
   configuration that differs from `eval/frozen_config.sha256`, and a second scoring; the public summary holds
   aggregates only and names the frozen public commit (`--commit`). Four planted bugs guard it (61 in all).

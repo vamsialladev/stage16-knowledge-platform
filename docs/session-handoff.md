@@ -7,6 +7,7 @@
 
 | # | Decision | Recommended answer | Why it is yours |
 |---|---|---|---|
+| 9 | **The rule picked depth 15, and the dev gate would fail on it (log 32).** O1 attempt 3 was the first valid run (Intel Xeon 6975P-C, 104.8 ms): **O1 PASS at depth 15, worst valid run p95 714.5 ms**; depth 20 measured 970.3 ms there. Depth 15 costs recall@5 0.923 → 0.904 and one more miss, d29 (a property query). Estimated from the latest dev rows, every pre-registered mark still passes (Q1 0.904 ≥ 0.75; H1 about +0.23 over B0; H2 property recall 0.9 against B0's 0.6; S1–S5 do not depend on the depth). But the A52 gate fails any query its depth-20 baseline found, so applying the rule means moving that baseline: a change to a gate | **Apply the rule: depth 15 in `config/platform.toml`, and move the A52 baseline to the first dev report at depth 15 from CI** (same rule: safety 0, no lost query, recall at or above the baseline's CI low), with d29 named as the cost wherever recall is reported. If that CI run shows any pre-registered mark failing, stop and ask again. Then freeze and run the held-out set. Alternative: keep depth 20 and report O1 FAIL (970.3 ms on the valid runner); it keeps d29 but goes against "the depth rule picks the depth" (A53.1 rule 2) | Moving a gate's baseline is a hard stop, and it trades one recall miss for the latency mark |
 | 2 | **Pass marks** in `eval/marks.toml` (merged before any code): recall@5 ≥ 0.75 on dev; at least +10 points over the naive baseline with the paired 95% CI above zero; leaks, stale results, PII in results, unflagged injections, deletion canary hits and text on spans all 0; PII recall ≥ 0.95; query p95 ≤ 800 ms; freshness p95 ≤ 5 min | Accept as registered. A missed mark is reported as FAIL, never moved | They define "pass" |
 | 3 | **Explorer hosting.** Streamlit Community Cloud from a hash-checked index snapshot (about 5–8 MB) that CI builds and commits by pull request | Yes, as in Stages 1–3. You click deploy; I give the steps | A new public app |
 | 4 | **"Answer with Claude" in the Explorer** and **live run L1** (answer-level checks, $2.00 cap) | Leave both off until Phase 2 results are in; then L1 first | Spend and a key you set |
@@ -135,10 +136,13 @@ the reranker is about twice as slow there as in the sweep. PR #9 merged (`c3b4ba
 #10 merged (`76b9a3d`): **PII recall on seed 16, scored once: 279/289 = 96.5%, PASS** (log 29). PR #11 merged
 (`813a712`): runners differ (Intel 108 ms vs AMD 169 ms on the fixed benchmark); O1 FAIL on record. **Owner
 decisions 1 and 7 answered (2026-12-04):** amendment A53 (O1 sweep and verdict in one job, with VACUUM and a runner
-check); dev regression gate A52 (PR #12). PR #12 merged (`cd5867c`). PR #13 (O1 job): both attempts INVALID-RUNNER (AMD EPYC 7763,
-log 31), every other check green; **owner decision 8**. The private held-out workflow is merged in the store
-repository (`b63afe9`), not run. Next, after decision 8: the O1 verdict, the frozen configuration, the one held-out
-run, then M4 (ARCHITECTURE and SECURITY drafted). Spend $0.
+check); dev regression gate A52 (PR #12). PR #12 merged (`cd5867c`). O1 attempts 1 and 2 INVALID-RUNNER (AMD EPYC 7763, log
+31); owner decision 8 (A53.1): up to 6 attempts, manual trigger only (`o1.yml`, on `main` via PR #14, `9a9886b`).
+**Attempt 3 valid (Intel Xeon 6975P-C): the rule picked depth 15, O1 PASS at depth 15 with a worst valid p95 of
+714.5 ms; depth 20 measured 970.3 ms (log 32).** Configuration still at depth 20: **owner decision 9** (apply
+depth 15 and move the A52 baseline). The private held-out workflow is merged in the store repository (`b63afe9`),
+not run. Next, after decision 9: the frozen configuration, the one held-out run, then M4 (ARCHITECTURE and SECURITY
+drafted). Spend $0.
 
 ## Where everything is
 
