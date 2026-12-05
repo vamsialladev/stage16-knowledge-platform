@@ -13,7 +13,10 @@ Scores B0 and the platform (P) with the dev-evaluation code, three runs, then wr
 
 * the full report (with per-query rows) under ``--out``, which stays in the private repository's artefacts;
 * ``summary.json`` with aggregate numbers only: no query text, no spans, no query ids (owner decision 1,
-  2026-12-05). Only the summary, the set hash and the frozen-config hash come back to this repository.
+  2026-12-04). Only the summary, the set hash and the frozen-config hash come back to this repository.
+
+``--commit`` names the public commit that was checked out: in the private repository's workflow ``GITHUB_SHA`` is
+that repository's own commit, and Actions does not let a workflow override it.
 
 Nothing is tuned after the result is seen; anything learned goes to the roadmap.
 """
@@ -63,6 +66,7 @@ def aggregate(report: dict[str, Any]) -> dict[str, Any]:
     return {
         "registration": report["registration"],
         "commit": report["commit"],
+        "sealed_store_commit": report.get("sealed_store_commit"),
         "actions_run": report["actions_run"],
         "config_sha256": report["config_sha256"],
         "sealed_sha256": report["sealed_sha256"],
@@ -78,6 +82,7 @@ def aggregate(report: dict[str, Any]) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:  # pragma: no cover - runs once, in the private repository's CI
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--queries", type=Path, required=True)
+    parser.add_argument("--commit", required=True, help="the public commit checked out (the frozen commit)")
     parser.add_argument("--published", type=Path, action="append", default=[])
     parser.add_argument("--label", default="heldout")
     parser.add_argument("--out", type=Path, default=ROOT / "heldout-private")
@@ -106,6 +111,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - runs once,
     )
     report = json.loads((args.out / args.label / "report.json").read_text(encoding="utf-8"))
     report["sealed_sha256"] = check_sealed.sha256_of(args.queries)
+    report["sealed_store_commit"] = report["commit"]  # GITHUB_SHA in the private repository's workflow
+    report["commit"] = args.commit
     summary = aggregate(report)
     target = args.out / args.label / "summary.json"
     target.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")

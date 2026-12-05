@@ -48,7 +48,9 @@ def test_a_second_scoring_is_refused(tmp_path: Path) -> None:
 def test_the_summary_holds_aggregates_only() -> None:
     report = json.loads(DEV_REPORT.read_text(encoding="utf-8"))
     report["sealed_sha256"] = "f" * 64
+    report["sealed_store_commit"], report["commit"] = report["commit"], "a" * 40
     summary = score_heldout.aggregate(report)
+    assert summary["commit"] == "a" * 40 and summary["sealed_store_commit"]
     text = json.dumps(summary)
     assert not re.search(r'"[dh]\d\d"', text)  # no query id anywhere
     assert "missed" not in text and "recall_by_category" not in text and "results_changed" not in text
