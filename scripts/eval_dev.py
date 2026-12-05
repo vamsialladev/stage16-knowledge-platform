@@ -414,6 +414,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs both
     parser.add_argument("--vector-cache", type=Path, default=ROOT / "models" / "vectors.sqlite")
     parser.add_argument("--usd-per-runner-second", type=float, default=None)
     parser.add_argument("--systems", default=",".join(SYSTEMS))
+    parser.add_argument("--queries", type=Path, default=ROOT / "eval" / "queries_dev.jsonl")
     args = parser.parse_args(argv)
 
     from eval import baseline
@@ -435,7 +436,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs both
 
     cfg = config.load()
     marks = tomllib.loads((ROOT / "eval" / "marks.toml").read_text("utf-8"))
-    queries = metrics.load_queries(ROOT / "eval" / "queries_dev.jsonl")
+    queries = metrics.load_queries(args.queries)
     catalog = oracle.load()
     pii = metrics.load_planted_pii()
     injections = metrics.load_planted_injections()

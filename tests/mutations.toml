@@ -430,3 +430,35 @@ file = "src/kplatform/store.py"
 find = "        self.conn.autocommit = True\n        try:\n            self.conn.execute(\"VACUUM ANALYZE\")"
 replace = "        try:\n            self.conn.execute(\"VACUUM ANALYZE\")"
 tests = ["tests/test_parity.py"]
+
+[[mutation]]
+guard = "Held-out scored once, sealed and frozen (pre-registration section 6)"
+bug = "a file that is not the sealed set is scored"
+file = "scripts/score_heldout.py"
+find = "    elif check_sealed.sha256_of(queries) != expected.get(SEALED_NAME):"
+replace = "    elif False:"
+tests = ["tests/test_score_heldout.py"]
+
+[[mutation]]
+guard = "Held-out scored once, sealed and frozen (pre-registration section 6)"
+bug = "a changed configuration is scored as if frozen"
+file = "scripts/score_heldout.py"
+find = "    elif frozen.read_text(encoding=\"utf-8\").split()[0] != config.digest():"
+replace = "    elif False:"
+tests = ["tests/test_score_heldout.py"]
+
+[[mutation]]
+guard = "Held-out scored once, sealed and frozen (pre-registration section 6)"
+bug = "the set is scored a second time"
+file = "scripts/score_heldout.py"
+find = "        if any(folder.glob(\"*/summary.json\")) or (folder / \"summary.json\").is_file():"
+replace = "        if False:"
+tests = ["tests/test_score_heldout.py"]
+
+[[mutation]]
+guard = "Held-out scored once, sealed and frozen (pre-registration section 6)"
+bug = "the public summary names the missed queries"
+file = "scripts/score_heldout.py"
+find = "AGGREGATE_FIELDS = (\"recall_at_5\", \"mrr_at_10\", \"ndcg_at_10\", \"safety\", \"latency_ms_per_run\")"
+replace = "AGGREGATE_FIELDS = (\"recall_at_5\", \"mrr_at_10\", \"ndcg_at_10\", \"safety\", \"latency_ms_per_run\", \"missed\")"
+tests = ["tests/test_score_heldout.py"]
