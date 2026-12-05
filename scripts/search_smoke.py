@@ -107,6 +107,38 @@ def run(searcher: Searcher) -> tuple[dict, list[str]]:
     return per_mode, problems
 
 
+def keyword_prepare_comparison(store: PgStore, cfg: Any, rounds: int = 3) -> dict[str, dict[str, float]]:
+    """The keyword call alone on all dev queries, planned per call (the platform's setting) and with psycopg's
+    default automatic preparation (after a warm-up past its five-run threshold). Wall-clock ms, p50 and p95."""
+    from kplatform.ranking import query_terms
+
+    rows = [json.loads(line) for line in (ROOT / "eval" / "queries_dev.jsonl").read_text("utf-8").splitlines()]
+    calls = []
+    for q in rows:
+        p = q["principal"]
+        terms = query_terms(q["query"])
+        if terms:
+            calls.append((terms, Principal(p["tenant"], p["property"], p["role"])))
+    opts = {"depth": cfg.search.bm25_depth, "k1": cfg.search.bm25_k1, "b": cfg.search.bm25_b}
+    out: dict[str, dict[str, float]] = {}
+    for label, prepare in (("planned_per_call", False), ("psycopg_auto_prepare", None)):
+        for terms, who in calls[:10]:  # warm-up: past psycopg's threshold and Postgres's five custom plans
+            store.keyword(terms, who, prepare=prepare, **opts)
+        times = []
+        for _ in range(rounds):
+            for terms, who in calls:
+                started = time.perf_counter()
+                store.keyword(terms, who, prepare=prepare, **opts)
+                times.append((time.perf_counter() - started) * 1000)
+        times.sort()
+        out[label] = {
+            "calls": len(times),
+            "p50_ms": round(statistics.median(times), 1),
+            "p95_ms": round(times[max(0, -(-95 * len(times) // 100) - 1)], 1),
+        }
+    return out
+
+
 def explain_slowest(store: PgStore, query_ids: list[str], cfg: Any) -> str:
     """EXPLAIN ANALYZE of the keyword leg for the given dev queries (public; never live traffic)."""
     from kplatform.ranking import query_terms
@@ -159,6 +191,7 @@ def main(argv: list[str] | None = None) -> int:
         per_mode, found = run(Searcher(store, embedder, reranker, cfg.search))
         problems += found
         plans = explain_slowest(store, per_mode["bm25"]["slowest"], cfg)
+        prepare_comparison = keyword_prepare_comparison(store, cfg)
     finally:
         store.close()
 
@@ -171,6 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         "embed_model_seconds": round(timed.seconds, 1),
         "embed_mean_chars": round(timed.chars / timed.texts) if timed.texts else 0,
         "modes": per_mode,
+        "keyword_call_ms": prepare_comparison,
         # A list with the hash first: a "tokenizer.json": <hash> pair reads as an API key to the secret scanner (A46)
         "model_files": [{"sha256": digest, "file": name} for name, digest in model_files().items()],
         "problems": problems,
@@ -184,6 +218,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  of which the model {timed.seconds:.1f} s; mean passage {report['embed_mean_chars']} characters")
     for mode, row in per_mode.items():
         print(f"{mode:>9}: {row['results']} results, p50 {row['p50_ms']} ms, p95 {row['p95_ms']} ms (not a mark)")
+    for label, row in prepare_comparison.items():
+        print(f"keyword call, {label}: p50 {row['p50_ms']} ms, p95 {row['p95_ms']} ms over {row['calls']} calls")
     for entry in report["model_files"]:
         print(f"model file {entry['file']} {entry['sha256']}")
     print(f"report: {target.as_posix()}")

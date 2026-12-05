@@ -54,14 +54,15 @@ def markdown(report: dict[str, Any]) -> str:
         "",
         f"- Commit `{report['commit']}`, Actions run `{report['actions_run']}`, {report['runs']} runs per depth.",
         "",
-        "| Rerank depth | Recall@5 (95% CI) | MRR@10 | p50 / p95 ms (worst run) | rerank p95 ms | keyword p95 ms |",
-        "|---|---|---|---|---|---|",
+        "| Rerank depth | Recall@5 (95% CI) | MRR@10 | p50 / p95 ms (worst run) | rerank p95 ms | keyword p95 ms |"
+        " Missed |",
+        "|---|---|---|---|---|---|---|",
     ]
     for r in report["rows"]:
         lines.append(
             f"| {r['depth']} | {r['recall_at_5']:.3f} ({r['recall_low']:.3f} to {r['recall_high']:.3f}) |"
             f" {r['mrr_at_10']:.3f} | {r['worst_p50_ms']} / {r['worst_p95_ms']} | {r['rerank_p95_ms']} |"
-            f" {r['keyword_p95_ms']} |"
+            f" {r['keyword_p95_ms']} | {', '.join(r.get('missed', []))} |"
         )
     c = report["choice"]
     verdict = "within" if c["met_budget"] else "no depth within"
@@ -84,6 +85,7 @@ def row_for(depth: int, summary: dict[str, Any]) -> dict[str, Any]:
         "rerank_p95_ms": stages.get("rerank", {}).get("p95"),
         "keyword_p95_ms": stages.get("keyword", {}).get("p95"),
         "results_changed_between_runs": p["results_changed_between_runs"],
+        "missed": sorted(r["id"] for r in summary["counted_rows"]["P"] if r["answerable"] and not r["recall"]),
     }
 
 

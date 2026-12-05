@@ -24,6 +24,30 @@ def test_no_depth_within_budget_keeps_the_registered_default() -> None:
     assert choice == {"depth": 30, "met_budget": False, "row": rows[1]}
 
 
+def test_a_sweep_row_lists_the_missed_queries() -> None:
+    import tomllib
+    from pathlib import Path
+
+    from eval import metrics, oracle
+    from scripts import eval_dev
+
+    root = Path(__file__).resolve().parent.parent
+    queries = metrics.load_queries(root / "eval" / "queries_dev.jsonl")
+    catalog = oracle.load()
+    marks = tomllib.loads((root / "eval" / "marks.toml").read_text("utf-8"))
+
+    def hits(q: metrics.Query) -> tuple:
+        if not q.answerable or q.id == "d01":
+            return [], 0, {"rerank": 5.0, "keyword": 2.0}
+        g = q.gold[0]
+        return [metrics.Hit(g.doc, g.span, catalog[g.doc]["tenant"])], 0, {"rerank": 5.0, "keyword": 2.0}
+
+    runs = eval_dev.collect(hits, queries, 1, lambda: None)
+    summary = eval_dev.summarise({"P": runs}, queries, catalog, [], [], marks)
+    r = tune_dev.row_for(10, summary)
+    assert r["missed"] == ["d01"] and r["rerank_p95_ms"] == 5.0 and r["keyword_p95_ms"] == 2.0
+
+
 def test_the_sweep_table_renders() -> None:
     rows = [
         {
