@@ -105,6 +105,19 @@ def test_the_reranker_decides_the_final_order(index: MemoryIndex) -> None:
     assert reranked.hits[0].chunk.chunk_id == plain.hits[-1].chunk.chunk_id
 
 
+def test_more_results_than_the_rerank_depth_keep_the_fused_tail(index: MemoryIndex) -> None:
+    """Found in the rerank-depth sweep: with depth 5 and k = 10 only the 5 reranked chunks came back."""
+    who = Principal("tenant-a", "beach-resort", "staff")
+    shallow = SearchConfig(rerank_depth=5)
+    plain = Searcher(index, HashEmbedder(), None, shallow).search("pool towels", who, mode="no_rerank", k=10)
+    reranked = Searcher(index, HashEmbedder(), OverlapReranker(), shallow).search("pool towels", who, k=10)
+    assert len(plain.hits) == 10 and len(reranked.hits) == 10
+    ids = [h.chunk.chunk_id for h in reranked.hits]
+    assert sorted(ids[:5]) == sorted(h.chunk.chunk_id for h in plain.hits[:5])  # the head is the same set
+    assert ids[5:] == [h.chunk.chunk_id for h in plain.hits[5:]]  # the tail keeps the fused order
+    assert all(h.rerank_score is None for h in reranked.hits[5:])
+
+
 def test_stopword_only_keyword_query_returns_nothing(index: MemoryIndex) -> None:
     result = searcher(index).search("what is the", Principal("tenant-a", "beach-resort", "staff"), mode="bm25")
     assert result.hits == []

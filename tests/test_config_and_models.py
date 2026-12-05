@@ -11,10 +11,12 @@ from kplatform import config, models
 from kplatform.config import SearchConfig
 
 
-def test_the_shipped_configuration_starts_at_the_registered_values() -> None:
+def test_the_shipped_configuration_is_the_registered_one_with_only_the_dev_tuned_depth() -> None:
     cfg = config.load()
     assert cfg.strategy == "structure" and cfg.cap == 1200
-    assert cfg.search == SearchConfig(k=5, bm25_depth=50, vector_depth=50, rrf_k=60, rerank_depth=30)
+    assert SearchConfig().rerank_depth == 30  # the registered starting value
+    # rerank depth 30 -> 20 by the rule fixed before the sweep (handoff A47, A49; results/tuning/)
+    assert cfg.search == SearchConfig(k=5, bm25_depth=50, vector_depth=50, rrf_k=60, rerank_depth=20)
     assert cfg.embedding == "BAAI/bge-small-en-v1.5" and cfg.embedding_dim == 384
     assert cfg.reranker == "Xenova/ms-marco-MiniLM-L-6-v2"
     assert cfg.query_instruction.startswith("Represent this sentence")

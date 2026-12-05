@@ -156,6 +156,7 @@ def test_the_worst_run_counts_and_changed_results_are_listed() -> None:
     summary = eval_dev.summarise({"P": fake_runs(flaky)}, QUERIES, CATALOG, PII, INJECTIONS, MARKS)
     p = summary["systems"]["P"]
     assert p["results_changed_between_runs"] == ["d01"]
+    assert p["missed"] == ["d01"]  # the worst run is the one counted
     assert p["recall_at_5"]["estimate"] == pytest.approx(51 / 52, abs=1e-4)  # reports round to 4 places
     assert p["recall_at_5_per_run"] == [1.0, round(51 / 52, 4), round(51 / 52, 4)]
 
@@ -217,3 +218,4 @@ def test_the_markdown_report_renders_every_system_and_mark() -> None:
     report["marks"] = eval_dev.judge(report, MARKS)
     text = eval_dev.markdown(report)
     assert "| B0 |" in text and "| P |" in text and "H1 recall@5 gain over B0" in text and "**PASS**" in text
+    assert "- P: none" in text

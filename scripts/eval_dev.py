@@ -201,6 +201,7 @@ def summarise(
             "latency_ms_per_run": [{"p50": s["p50_ms"], "p95": s["p95_ms"], "mean": s["mean_ms"]} for s in scored],
             "recall_at_5_per_run": [round(s["recall_at_5"], 4) for s in scored],
             "results_changed_between_runs": changed,
+            "missed": sorted(r["id"] for r in answerable if not r["recall"]),  # the counted run's recall@5 misses
             "stage_ms_slowest_run": stage_summary(runs[max(range(len(scored)), key=lambda i: scored[i]["p95_ms"])]),
         }
 
@@ -362,6 +363,8 @@ def markdown(report: dict[str, Any]) -> str:
             c = s["recall_by_category"].get(cat)
             cells.append(f"{c['found']}/{c['queries']}" if c else "-")
         lines.append(f"| {cat} | " + " | ".join(cells) + " |")
+    lines += ["", "## Answerable queries with no relevant chunk in the top 5 (counted run)", ""]
+    lines += [f"- {name}: {', '.join(s.get('missed', [])) or 'none'}" for name, s in report["systems"].items()]
     if report.get("cost"):
         c = report["cost"]
         lines += [
