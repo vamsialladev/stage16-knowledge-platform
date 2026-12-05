@@ -1,0 +1,103 @@
+{
+  "label": "tune-47449691998",
+  "commit": "57bf8381afcd9f4ff49fb187c3f5002abb9815c5",
+  "actions_run": "47449691998",
+  "config_sha256": "eb3733bc86146e32424a506aa68bd818e18557f948bfaa7147b7a5c7c1ffbf9e",
+  "runs": 3,
+  "budget_ms": 800.0,
+  "rows": [
+    {
+      "depth": 5,
+      "recall_at_5": 0.8462,
+      "recall_low": 0.75,
+      "recall_high": 0.9423,
+      "mrr_at_10": 0.7901,
+      "worst_p50_ms": 329.3,
+      "worst_p95_ms": 788.6,
+      "rerank_p95_ms": 281.7,
+      "keyword_p95_ms": 513.4,
+      "results_changed_between_runs": [
+        "d04",
+        "d08",
+        "d36",
+        "d38",
+        "d39",
+        "d49",
+        "d60"
+      ]
+    },
+    {
+      "depth": 10,
+      "recall_at_5": 0.9038,
+      "recall_low": 0.8077,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8269,
+      "worst_p50_ms": 551.0,
+      "worst_p95_ms": 992.0,
+      "rerank_p95_ms": 571.1,
+      "keyword_p95_ms": 495.0,
+      "results_changed_between_runs": []
+    },
+    {
+      "depth": 15,
+      "recall_at_5": 0.9038,
+      "recall_low": 0.8077,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8293,
+      "worst_p50_ms": 790.1,
+      "worst_p95_ms": 1298.4,
+      "rerank_p95_ms": 833.3,
+      "keyword_p95_ms": 496.3,
+      "results_changed_between_runs": []
+    },
+    {
+      "depth": 20,
+      "recall_at_5": 0.9231,
+      "recall_low": 0.8462,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8483,
+      "worst_p50_ms": 1002.6,
+      "worst_p95_ms": 1646.1,
+      "rerank_p95_ms": 1126.6,
+      "keyword_p95_ms": 514.1,
+      "results_changed_between_runs": []
+    },
+    {
+      "depth": 30,
+      "recall_at_5": 0.9231,
+      "recall_low": 0.8462,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8483,
+      "worst_p50_ms": 1671.2,
+      "worst_p95_ms": 2442.2,
+      "rerank_p95_ms": 2185.0,
+      "keyword_p95_ms": 509.0,
+      "results_changed_between_runs": []
+    }
+  ],
+  "choice": {
+    "depth": 5,
+    "met_budget": true,
+    "row": {
+      "depth": 5,
+      "recall_at_5": 0.8462,
+      "recall_low": 0.75,
+      "recall_high": 0.9423,
+      "mrr_at_10": 0.7901,
+      "worst_p50_ms": 329.3,
+      "worst_p95_ms": 788.6,
+      "rerank_p95_ms": 281.7,
+      "keyword_p95_ms": 513.4,
+      "results_changed_between_runs": [
+        "d04",
+        "d08",
+        "d36",
+        "d38",
+        "d39",
+        "d49",
+        "d60"
+      ]
+    }
+  },
+  "problems": []
+}

@@ -70,6 +70,7 @@ None yet.
 | A46 | Reports list model-file hashes as `{"sha256", "file"}` entries, hash first; the committed first dev report was re-shaped the same way before it was pushed (values unchanged, noted in the file) | The pre-push gitleaks hook blocked `"…/tokenizer.json": "<hash>"` as a generic API key (6 findings, all public model-file hashes). **No allowlist was added**: that would weaken a gate, which is yours to approve. The run's own artifact keeps the original shape |
 | A47 | Latency tuning is a dev-only sweep of the rerank depth (5, 10, 15, 20, 30; `scripts/tune_dev.py`, its own non-required workflow). **Rule fixed before any sweep result:** among depths whose worst-run p95 is within 800 ms, the highest recall@5, then MRR@10, then the lowest p95; if none is within, keep 30 and report O1 as FAIL. The keyword leg is diagnosed with `EXPLAIN ANALYZE` of the slowest dev queries in the Search job | Registration 001 allows tuning the rerank depth on dev. A rule written after the table could be fitted to it. The keyword leg's p95 (825 ms) breaks the mark on its own, so both must change; plans show the cause instead of a guess |
 | A48 | Two fixes found by the first sweep (run 47449691998), each with a test and a planted bug: (1) results past the rerank depth keep the fused order instead of being dropped; (2) the keyword query is planned per call (`prepare=False`). The first sweep's table is kept on record; the rule (A47) is applied to a sweep re-run after both fixes. The sweep now lists the queries each depth misses | (1) Depth 5 returned 5 of the 10 results recall and MRR@10 are scored on, so its row was wrong, not just slower. (2) `EXPLAIN ANALYZE` put the keyword SQL at 12 to 14 ms while the same call measured p95 261 to 825 ms; a generic plan after psycopg's five-run threshold is the likely cause, so the Search job now measures both settings instead of assuming. Missed-query lists show whether a recall difference between depths is the reranker or the index build |
+| A49 | **Rerank depth 30 → 20** in `config/platform.toml`, by the A47 rule applied to sweep 2 (log 27): worst-run p95 561 ms, recall@5 0.923 and MRR@10 0.848, the same as 30. The registered default (30) stays in code and in the test. The sweep gains a no-rerank row on the same database, and every dev report lists its missed queries per system. *Decided while owner away* (the rule picks; you can overrule it) | Reranking only the top 5 cannot change which 5 come back, so depth 5 (0.846) should equal no-rerank (0.865 in the dev reports). The two came from different databases. The same-database row settles whether that is index-build variation (HNSW levels are random) or something in the code. The O1 verdict comes from the dev-evaluation job with depth 20, not from the sweep |
 ## Status in one line
 
 Phase 1 merged (pull request #1, `574f49b`); M1 part 1, the ingest pipeline, merged (pull request #2, `47ff39d`);
@@ -78,9 +79,10 @@ nine CI checks required on `main`. M1 part 2 (Postgres store, versions, NER, fol
 proof (#5, `5cd29a4`; forget 3/3 with 0 canary hits). M3 part 1, the dev harness, merged (#6, `79d2889`). **First
 dev run, untuned (verification log 25): recall@5 0.923, +0.250 over B0 (CI +0.135 to +0.365), every safety mark 0;
 latency p95 3,000 ms against 800: FAIL.** M3 part 2 merged (#7, `ee1ea83`): watcher fix (A43); **O2 ingest p95
-0.49 s and O3 freshness p95 55.9 s, both PASS** (log 26); thirteen checks required. Now: latency tuning on dev
-(A47): rerank p95 1,864 ms and keyword p95 825 ms are the two costs. PII recall with NER 92.0% (mark 0.95, A31) is
-still open. Spend $0.
+0.49 s and O3 freshness p95 55.9 s, both PASS** (log 26); thirteen checks required. Latency tuning (PR #8, log 27):
+keyword p95 606.6 → 19.6 ms (per-call planning, A48); rerank depth 20 by the pre-declared rule (A49), sweep p95
+561 ms at recall@5 0.923; O1 is judged by the dev evaluation at depth 20. PII recall with NER 92.0% (mark 0.95,
+A31) is still open; PR #9 adds the seed-17 tuning run. Spend $0.
 
 ## Where everything is
 

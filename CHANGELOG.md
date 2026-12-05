@@ -60,8 +60,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   selection rule fixed before any result. The Search job writes `EXPLAIN ANALYZE` plans of the three slowest
   keyword queries (`PgStore.explain_keyword`, dev queries only).
 - Committed results: `results/ops/` (O2, O3) and a second dev report with stage times.
+- Committed results: both rerank-depth sweeps (`results/tuning/`). Dev reports and sweeps list the missed queries;
+  the sweep adds a no-rerank reference row on the same database.
 
 ### Changed
+
+- Rerank depth 30 → 20 (`config/platform.toml`), chosen on dev by the pre-declared rule (handoff A49).
 
 - The NER name model runs on tenant documents only; model-found names pass the same ordinary-word filter as the
   rules (30,522 false names in the Food Code before the fix).
