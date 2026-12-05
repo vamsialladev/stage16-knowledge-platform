@@ -131,6 +131,21 @@ def test_the_keyword_plan_is_explained_without_document_text(loaded: tuple[Any, 
     assert not any(c.row.text[:40] in plan for c in memory.chunks if len(c.row.text) >= 40)
 
 
+def test_vacuum_analyze_runs_outside_a_transaction_and_leaves_the_store_usable(
+    loaded: tuple[Any, MemoryIndex, HashEmbedder],
+) -> None:
+    store, _, _ = loaded
+    store.vacuum_analyze()
+    with store.conn.cursor() as cur:
+        cur.execute(
+            "SELECT last_vacuum IS NOT NULL, last_analyze IS NOT NULL FROM pg_stat_user_tables WHERE relname = 'chunks'"
+        )
+        assert cur.fetchone() == (True, True)
+    store.conn.commit()
+    assert store.conn.autocommit is False
+    assert store.keyword(["pool"], Principal("tenant-a", "beach-resort", "staff"), depth=5, k1=1.2, b=0.75)
+
+
 def test_the_keyword_query_is_planned_per_call_never_server_prepared(
     loaded: tuple[Any, MemoryIndex, HashEmbedder],
 ) -> None:

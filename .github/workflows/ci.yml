@@ -268,6 +268,54 @@ jobs:
             load-*.txt
             eval-dev.txt
 
+  o1-latency:
+    name: O1 latency (sweep and verdict in one job)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17
+        env:
+          POSTGRES_DB: kp
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      KP_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kp
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-platform.txt -r requirements-dev.txt
+      - name: The committed public documents match their pins
+        run: python scripts/fetch_corpus.py
+      - name: Load the platform into Postgres
+        run: python scripts/load_corpus.py --ner 2>&1 | tee load-structure.txt
+      - name: Cache the two open models (FastEmbed downloads them once)
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: fastembed-${{ hashFiles('config/platform.toml', 'requirements.txt') }}
+      - name: Passage vectors from earlier runs (restore only; entries are keyed by model and text)
+        uses: actions/cache/restore@v6
+        with:
+          path: vector-cache
+          key: vectors-${{ hashFiles('config/platform.toml', 'requirements.txt') }}-none
+          restore-keys: vectors-
+      - name: Sweep and verdict on this runner; VACUUM ANALYZE and the benchmark check before every timing (A53)
+        run: python scripts/o1_job.py --vector-cache vector-cache/vectors.sqlite 2>&1 | tee o1.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: o1-report
+          path: |
+            results/o1/
+            o1.txt
+
   operations:
     name: Operations (ingest latency, freshness)
     runs-on: ubuntu-latest

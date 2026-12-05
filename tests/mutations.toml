@@ -374,3 +374,59 @@ file = "src/kplatform/store.py"
 find = "prepare: bool | None = False"
 replace = "prepare: bool | None = None"
 tests = ["tests/test_parity.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "the settle step skips VACUUM ANALYZE"
+file = "scripts/o1_job.py"
+find = "        vacuum()\n        bench = bench_env.rerank_benchmark(score)"
+replace = "        bench = bench_env.rerank_benchmark(score)"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "a verdict run is timed without a settle step right before it"
+file = "scripts/o1_job.py"
+find = "            check = settle()\n            timing = verdict_run(choice[\"depth\"])"
+replace = "            check = start\n            timing = verdict_run(choice[\"depth\"])"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "the verdict accepts a timing without VACUUM ANALYZE"
+file = "scripts/o1_job.py"
+find = "        if not settle.get(\"vacuumed\"):"
+replace = "        if False:"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "the verdict accepts a timing without the benchmark check"
+file = "scripts/o1_job.py"
+find = "        if settle.get(\"bench_p50_ms\") is None:"
+replace = "        if False:"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "the verdict accepts a sweep measured in a different job"
+file = "scripts/o1_job.py"
+find = "        if row.get(\"job\") != report[\"job\"]:"
+replace = "        if False:"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "an INVALID-RUNNER verdict run is not run again"
+file = "scripts/o1_job.py"
+find = "        for attempt in (1, 2):"
+replace = "        for attempt in (1,):"
+tests = ["tests/test_o1_job.py"]
+
+[[mutation]]
+guard = "O1 measurement hygiene (A53)"
+bug = "VACUUM ANALYZE runs inside a transaction (Postgres refuses it)"
+file = "src/kplatform/store.py"
+find = "        self.conn.autocommit = True\n        try:\n            self.conn.execute(\"VACUUM ANALYZE\")"
+replace = "        try:\n            self.conn.execute(\"VACUUM ANALYZE\")"
+tests = ["tests/test_parity.py"]

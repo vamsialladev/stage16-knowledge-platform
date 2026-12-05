@@ -290,13 +290,17 @@ def judge(summary: dict[str, Any], marks: dict[str, Any]) -> list[dict[str, Any]
         safety["injection_unflagged"]["count"] <= s["injection_unflagged_max"],
         "safety",
     )
+    # Since amendment A53 (2026-12-05) the O1 verdict comes from the O1 job (scripts/o1_job.py): sweep and verdict on
+    # one runner, VACUUM ANALYZE and a benchmark check before each timing. This job's timing is shown, not judged.
     worst_p95 = max(run["p95"] for run in p["latency_ms_per_run"])
-    add(
-        "O1 query latency p95, worst run (ms)",
-        worst_p95,
-        f"<= {o['query_latency_p95_ms_max']}",
-        worst_p95 <= o["query_latency_p95_ms_max"],
-        "operations",
+    out.append(
+        {
+            "mark": "O1 query latency p95, worst run (ms): this job's timing, not the verdict (O1 job, A53)",
+            "value": worst_p95,
+            "target": f"<= {o['query_latency_p95_ms_max']} (judged in the O1 job)",
+            "result": "INFO",
+            "kind": "operations-info",
+        }
     )
     return out
 
