@@ -58,9 +58,11 @@ def markdown(report: dict[str, Any]) -> str:
         " Missed |",
         "|---|---|---|---|---|---|---|",
     ]
-    for r in report["rows"]:
+    reference = [report["no_rerank"]] if report.get("no_rerank") else []
+    for r in report["rows"] + reference:
+        label = r["depth"] if r["depth"] else "none (fusion only, same database; reference, not a choice)"
         lines.append(
-            f"| {r['depth']} | {r['recall_at_5']:.3f} ({r['recall_low']:.3f} to {r['recall_high']:.3f}) |"
+            f"| {label} | {r['recall_at_5']:.3f} ({r['recall_low']:.3f} to {r['recall_high']:.3f}) |"
             f" {r['mrr_at_10']:.3f} | {r['worst_p50_ms']} / {r['worst_p95_ms']} | {r['rerank_p95_ms']} |"
             f" {r['keyword_p95_ms']} | {', '.join(r.get('missed', []))} |"
         )
@@ -85,7 +87,7 @@ def row_for(depth: int, summary: dict[str, Any]) -> dict[str, Any]:
         "rerank_p95_ms": stages.get("rerank", {}).get("p95"),
         "keyword_p95_ms": stages.get("keyword", {}).get("p95"),
         "results_changed_between_runs": p["results_changed_between_runs"],
-        "missed": sorted(r["id"] for r in summary["counted_rows"]["P"] if r["answerable"] and not r["recall"]),
+        "missed": p["missed"],
     }
 
 
@@ -121,22 +123,27 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs Post
     reranker.score("warm up", ["warm up"])
     store = PgStore(dsn)
     rows = []
+    reference: dict[str, Any] | None = None
     problems: list[str] = []
     try:
         store.embed_pending(embedder)
-        for depth in [int(d) for d in args.rerank_depths.split(",")]:
-            searcher = Searcher(store, embedder, reranker, dataclasses.replace(cfg.search, rerank_depth=depth))
+        # The rerank depths, then fusion without the reranker on the same database as a reference row (not a choice)
+        for depth, mode in [(int(d), "hybrid") for d in args.rerank_depths.split(",")] + [(0, "no_rerank")]:
+            searcher = Searcher(store, embedder, reranker, dataclasses.replace(cfg.search, rerank_depth=depth or 30))
 
-            def search(q: metrics.Query, s: Searcher = searcher) -> tuple[Any, ...]:
-                result = s.search(q.text, Principal(q.tenant, q.property, q.role), mode="hybrid", k=eval_dev.DEPTH)
+            def search(q: metrics.Query, s: Searcher = searcher, m: str = mode) -> tuple[Any, ...]:
+                result = s.search(q.text, Principal(q.tenant, q.property, q.role), mode=m, k=eval_dev.DEPTH)
                 return eval_dev.platform_hits(result, catalog), result.removed_by_post_check, result.timings_ms
 
             runs = eval_dev.collect(search, queries, args.runs, searcher.clear_caches)
             summary = eval_dev.summarise({"P": runs}, queries, catalog, pii, injections, marks)
             safety = summary["systems"]["P"]["safety"]
             if any(v["count"] for v in safety.values()):
-                problems.append(f"depth {depth}: safety events {safety}")
-            rows.append(row_for(depth, summary))
+                problems.append(f"{mode} depth {depth}: safety events {safety}")
+            if mode == "hybrid":
+                rows.append(row_for(depth, summary))
+            else:
+                reference = row_for(depth, summary)
     finally:
         store.close()
         embedder.close()
@@ -149,6 +156,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs Post
         "runs": args.runs,
         "budget_ms": budget,
         "rows": rows,
+        "no_rerank": reference,
         "choice": choose(rows, budget),
         "problems": problems,
     }

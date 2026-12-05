@@ -71,3 +71,6 @@ def test_the_sweep_table_renders() -> None:
     }
     text = tune_dev.markdown(report)
     assert "| 10 | 0.900 (0.800 to 0.970) |" in text and "Rule's choice: depth 10" in text
+    report["no_rerank"] = {**rows[0], "depth": 0, "missed": ["d04"]}
+    text = tune_dev.markdown(report)
+    assert "| none (fusion only, same database; reference, not a choice) | 0.900" in text and "| d04 |" in text
