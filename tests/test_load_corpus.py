@@ -29,6 +29,15 @@ def test_pii_eval_writes_its_report(tmp_path: Path) -> None:
     assert pii_eval.main(["--count", "16", "--out", str(tmp_path)]) == 0
     report = json.loads((tmp_path / "pii-eval-rules.json").read_text(encoding="utf-8"))
     assert report["records"] == 16 and report["total"] > 16
+    assert report["seed"] == 16 and all(set(miss) == {"record", "type"} for miss in report["missed"])
+
+
+def test_only_a_tuning_seed_shows_what_was_missed(tmp_path: Path) -> None:
+    """Seed 16 is the scored set (handoff A31): its misses are listed by number only."""
+    assert pii_eval.main(["--count", "16", "--seed", "17", "--out", str(tmp_path)]) == 0
+    report = json.loads((tmp_path / "pii-eval-rules-seed17.json").read_text(encoding="utf-8"))
+    assert report["seed"] == 17 and report["missed"]
+    assert all(miss["value"] in miss["text"] for miss in report["missed"])
 
 
 def test_the_whole_catalogue_loads_into_postgres_and_matches_the_oracle(
