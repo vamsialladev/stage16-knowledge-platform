@@ -83,3 +83,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The keyword query is planned for each call (`prepare=False`); psycopg's automatic preparation after five runs can
   leave Postgres on one generic plan for every principal. A Postgres test and a planted bug guard each fix
   (42 planted bugs in all). The Search job times the keyword call both ways.
+- PII: names between a contact verb and their own phone number or address, and names that open a sentence before
+  "said", are now redacted (tuned on generated seed 17 only; handoff A50). Three planted bugs guard the rules
+  (45 in all).

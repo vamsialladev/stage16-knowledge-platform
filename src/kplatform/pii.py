@@ -1,7 +1,8 @@
 """Find personal data and replace it with typed placeholders before anything is chunked, embedded or logged (ADR 0007).
 
 Detectors are rules (emails, phone numbers, Luhn-checked card numbers, dates of birth after a cue, employee numbers
-after a cue, names after a title, role word or "from <Name>:") plus an optional name finder (a small NER model,
+after a cue, names after a title, role word or "from <Name>:", names between a contact verb and their own number
+or address, names that open a sentence before "said") plus an optional name finder (a small NER model,
 added with the database pipeline). Once a full name is found, its first and last names are also redacted where
 they appear alone ("Daniel's date of birth").
 
@@ -49,6 +50,14 @@ _ROLE_WORDS = (
 NAME_CUE = re.compile(rf"(?:{_ROLE_WORDS})[,:]?\s+")
 NAME_AT = re.compile(_NAME)
 NAME_FROM_NOTE = re.compile(rf"\bfrom\s+{_NAME}:")
+# Tuned on generated seed 17 only (handoff A31, A50), never on the scored seed 16:
+# a name between a contact verb and that person's own number or address ("Call Wen Okonkwo at (605) 555-0112"),
+NAME_TO_CONTACT = re.compile(
+    rf"\b(?:[Cc]all|[Pp]hone|[Rr]ing|[Tt]ext|[Ee]mail|[Cc]ontact)[ \t]+{_NAME}[ \t]+(?:at|on)[ \t]+"
+    rf"(?=(?:{PHONE.pattern})|{EMAIL.pattern})"
+)
+# and a name that opens a sentence and is followed by a reporting verb ("Paulina said the ice machine ...").
+NAME_SAID = re.compile(rf"(?:^|(?<=[.!?][ \t])|(?<=[.!?]\n)){_NAME}[ \t]+(?:said|says|told|asked)\b", re.M)
 # Capitalised words that follow a cue but are not names.
 NOT_NAMES = frozenset(
     {
@@ -173,6 +182,8 @@ def find_rule_spans(text: str, ordinary: frozenset[str] | None = None) -> list[S
     spans += [Span("phone", m.start(), m.end()) for m in PHONE.finditer(text)]
     candidates = [NAME_AT.match(text, cue.end()) for cue in NAME_CUE.finditer(text)]
     candidates += list(NAME_FROM_NOTE.finditer(text))
+    candidates += list(NAME_TO_CONTACT.finditer(text))
+    candidates += list(NAME_SAID.finditer(text))
     ordinary = lowercase_words(text) if ordinary is None else ordinary
     for match in candidates:
         if match is None:

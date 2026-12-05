@@ -36,10 +36,13 @@ def test_generated_records_are_reproducible_and_synthetic() -> None:
 
 
 def test_rules_only_evaluation_reports_per_type() -> None:
-    report = pii_eval.evaluate(32, use_ner=False)
+    report = pii_eval.evaluate(32, use_ner=False, seed=17)  # the tuning set; seed 16 is scored only by CI's run
     assert report["mode"] == "rules" and report["records"] == 32
     assert report["per_type"]["email"]["caught"] == report["per_type"]["email"]["total"]
-    assert report["per_type"]["first_name"]["caught"] == 0  # no cue word: the rules cannot see these
+    first = report["per_type"]["first_name"]
+    assert first["caught"] == first["total"]  # "<First> said ..." (handoff A50)
+    names = report["per_type"]["name"]
+    assert names["caught"] < names["total"]  # names with no cue at all still need the model
     assert 0 < report["recall"] < 1
 
 
