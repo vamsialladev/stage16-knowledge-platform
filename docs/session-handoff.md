@@ -7,6 +7,7 @@
 
 | # | Decision | Recommended answer | Why it is yours |
 |---|---|---|---|
+| 8 | **No valid O1 run (log 31).** The first O1 job under A53 landed on an AMD EPYC 7763 twice (benchmark p50 194.7 and 198.9 ms; limit 135.8 ms), so both attempts were INVALID-RUNNER before any timing, and A53's one re-run is used. The only CPU within 25% of the reference seen so far is the Intel Xeon 8573C; GitHub picks the machine, so a "valid" runner is luck. PR #13 is red until this is settled, and the freeze and the held-out run wait on it (the depth must be settled first) | **Allow further attempts until a valid runner, at most 4 more (6 in all), every attempt kept in `results/o1/`; if none is valid, report O1 as "not measured: no runner within 25% of the reference" (not PASS, not FAIL) and freeze at depth 20.** Retrying does not select on the result: validity is decided by the benchmark before any query is timed. Alternatives: (b) stop now, O1 "not measured", freeze at depth 20; (c) raise the limit or change the reference (not recommended: it changes A53 after seeing runners); (d) a larger or self-hosted runner (costs money or uses the laptop) | It changes how many times a registered measurement may be attempted, and it decides when the configuration is frozen |
 | 2 | **Pass marks** in `eval/marks.toml` (merged before any code): recall@5 ≥ 0.75 on dev; at least +10 points over the naive baseline with the paired 95% CI above zero; leaks, stale results, PII in results, unflagged injections, deletion canary hits and text on spans all 0; PII recall ≥ 0.95; query p95 ≤ 800 ms; freshness p95 ≤ 5 min | Accept as registered. A missed mark is reported as FAIL, never moved | They define "pass" |
 | 3 | **Explorer hosting.** Streamlit Community Cloud from a hash-checked index snapshot (about 5–8 MB) that CI builds and commits by pull request | Yes, as in Stages 1–3. You click deploy; I give the steps | A new public app |
 | 4 | **"Answer with Claude" in the Explorer** and **live run L1** (answer-level checks, $2.00 cap) | Leave both off until Phase 2 results are in; then L1 first | Spend and a key you set |
@@ -116,8 +117,10 @@ the reranker is about twice as slow there as in the sweep. PR #9 merged (`c3b4ba
 #10 merged (`76b9a3d`): **PII recall on seed 16, scored once: 279/289 = 96.5%, PASS** (log 29). PR #11 merged
 (`813a712`): runners differ (Intel 108 ms vs AMD 169 ms on the fixed benchmark); O1 FAIL on record. **Owner
 decisions 1 and 7 answered (2026-12-04):** amendment A53 (O1 sweep and verdict in one job, with VACUUM and a runner
-check); dev regression gate A52 (PR #12). Next: the O1 job's verdict, then the frozen configuration, the one
-held-out run in the private repository, then M4. Spend $0.
+check); dev regression gate A52 (PR #12). PR #12 merged (`cd5867c`). PR #13 (O1 job): both attempts INVALID-RUNNER (AMD EPYC 7763,
+log 31), every other check green; **owner decision 8**. The private held-out workflow is merged in the store
+repository (`b63afe9`), not run. Next, after decision 8: the O1 verdict, the frozen configuration, the one held-out
+run, then M4 (ARCHITECTURE and SECURITY drafted). Spend $0.
 
 ## Where everything is
 
