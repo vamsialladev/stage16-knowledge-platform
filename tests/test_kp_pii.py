@@ -25,6 +25,10 @@ def kinds(text: str) -> list[tuple[str, str]]:
         ("A guest, Mr. Tomasz Kowalczyk, reported", ("name", "Tomasz Kowalczyk")),
         ("HR lead: Grace Abernathy, by phone", ("name", "Grace Abernathy")),
         ("3/2 from Dana: early check in", ("name", "Dana")),
+        ("Call Thandiwe Zielinski at (773) 555-0128 if late.", ("name", "Thandiwe Zielinski")),
+        ("Text Wen on wen.o@staff-mail.example today", ("name", "Wen")),
+        ("Paulina said the ice machine was leaking.", ("name", "Paulina")),
+        ("The dryer broke. Joaquin told the night audit.", ("name", "Joaquin")),
     ],
 )
 def test_each_detector_finds_its_value(text: str, expected: tuple[str, str]) -> None:
@@ -54,10 +58,18 @@ def test_a_found_name_is_also_redacted_where_it_appears_alone() -> None:
         "Section 3-501.14 Cooling. Cooked food at 57oC",
         "Spaced not more than 1 millimeter; 7.5 centimeters (3 inches)",
         "the pool attendant on duty",
+        "Call Maintenance at extension 4",  # no number or address after "at": not a contact
+        "The manager said no.",  # "said" after an article, not a name
+        "Food Safety said so, and food safety matters.",  # the document writes the words in lowercase too
+        "the guest asked Housekeeping said nothing",  # mid-sentence: not a sentence opener
     ],
 )
 def test_ordinary_hotel_and_code_text_is_left_alone(text: str) -> None:
     assert kinds(text) == []
+
+
+def test_a_department_before_a_number_is_not_a_name() -> None:
+    assert kinds("Call Front Desk at (305) 555-0100.") == [("phone", "(305) 555-0100")]
 
 
 def test_table_columns_split_over_lines_are_not_phone_numbers() -> None:
