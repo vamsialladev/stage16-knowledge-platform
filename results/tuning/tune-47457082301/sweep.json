@@ -1,0 +1,149 @@
+{
+  "label": "tune-47457082301",
+  "commit": "934f374f0eaa91def7a94417ca3b5d1406b4a8cf",
+  "actions_run": "47457082301",
+  "config_sha256": "7ee1e8666c087f8c53c474bb937287944fc2b686ecd407af1b945c2524c80a24",
+  "runs": 3,
+  "budget_ms": 800.0,
+  "rows": [
+    {
+      "depth": 5,
+      "recall_at_5": 0.8654,
+      "recall_low": 0.7692,
+      "recall_high": 0.9423,
+      "mrr_at_10": 0.814,
+      "worst_p50_ms": 97.5,
+      "worst_p95_ms": 144.8,
+      "rerank_p95_ms": 120.5,
+      "keyword_p95_ms": 15.2,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d01",
+        "d04",
+        "d05",
+        "d07",
+        "d08",
+        "d29",
+        "d61"
+      ]
+    },
+    {
+      "depth": 10,
+      "recall_at_5": 0.9038,
+      "recall_low": 0.8077,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8269,
+      "worst_p50_ms": 199.5,
+      "worst_p95_ms": 303.3,
+      "rerank_p95_ms": 268.6,
+      "keyword_p95_ms": 14.0,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d29",
+        "d61"
+      ]
+    },
+    {
+      "depth": 15,
+      "recall_at_5": 0.9038,
+      "recall_low": 0.8077,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8293,
+      "worst_p50_ms": 309.3,
+      "worst_p95_ms": 443.5,
+      "rerank_p95_ms": 420.2,
+      "keyword_p95_ms": 16.9,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d29",
+        "d61"
+      ]
+    },
+    {
+      "depth": 20,
+      "recall_at_5": 0.9231,
+      "recall_low": 0.8462,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8483,
+      "worst_p50_ms": 463.3,
+      "worst_p95_ms": 619.1,
+      "rerank_p95_ms": 601.4,
+      "keyword_p95_ms": 15.0,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d61"
+      ]
+    },
+    {
+      "depth": 30,
+      "recall_at_5": 0.9231,
+      "recall_low": 0.8462,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8483,
+      "worst_p50_ms": 813.0,
+      "worst_p95_ms": 1190.6,
+      "rerank_p95_ms": 1165.8,
+      "keyword_p95_ms": 17.5,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d61"
+      ]
+    }
+  ],
+  "no_rerank": {
+    "depth": 0,
+    "recall_at_5": 0.8654,
+    "recall_low": 0.7692,
+    "recall_high": 0.9423,
+    "mrr_at_10": 0.7374,
+    "worst_p50_ms": 13.1,
+    "worst_p95_ms": 26.9,
+    "rerank_p95_ms": null,
+    "keyword_p95_ms": 15.6,
+    "results_changed_between_runs": [],
+    "missed": [
+      "d01",
+      "d04",
+      "d05",
+      "d07",
+      "d08",
+      "d29",
+      "d61"
+    ]
+  },
+  "choice": {
+    "depth": 20,
+    "met_budget": true,
+    "row": {
+      "depth": 20,
+      "recall_at_5": 0.9231,
+      "recall_low": 0.8462,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8483,
+      "worst_p50_ms": 463.3,
+      "worst_p95_ms": 619.1,
+      "rerank_p95_ms": 601.4,
+      "keyword_p95_ms": 15.0,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d61"
+      ]
+    }
+  },
+  "problems": []
+}

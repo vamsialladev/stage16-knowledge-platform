@@ -1,0 +1,176 @@
+{
+  "label": "tune-47464316800",
+  "commit": "0caa302ffe2606e39a2092733c954af87a20a90d",
+  "actions_run": "47464316800",
+  "config_sha256": "7ee1e8666c087f8c53c474bb937287944fc2b686ecd407af1b945c2524c80a24",
+  "runs": 3,
+  "budget_ms": 800.0,
+  "environment": {
+    "start": {
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "cpus": 4,
+      "python": "3.12.16",
+      "system": "Linux",
+      "rerank_20_passages": {
+        "calls": 20,
+        "passages": 20,
+        "p50_ms": 168.9,
+        "max_ms": 214.7
+      }
+    },
+    "end": {
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "cpus": 4,
+      "python": "3.12.16",
+      "system": "Linux",
+      "rerank_20_passages": {
+        "calls": 20,
+        "passages": 20,
+        "p50_ms": 169.7,
+        "max_ms": 252.8
+      }
+    }
+  },
+  "rows": [
+    {
+      "depth": 5,
+      "recall_at_5": 0.8654,
+      "recall_low": 0.7692,
+      "recall_high": 0.9423,
+      "mrr_at_10": 0.814,
+      "worst_p50_ms": 241.6,
+      "worst_p95_ms": 344.8,
+      "rerank_p95_ms": 276.4,
+      "keyword_p95_ms": 23.5,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d01",
+        "d04",
+        "d05",
+        "d07",
+        "d08",
+        "d29",
+        "d61"
+      ]
+    },
+    {
+      "depth": 10,
+      "recall_at_5": 0.9038,
+      "recall_low": 0.8077,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8269,
+      "worst_p50_ms": 443.7,
+      "worst_p95_ms": 587.1,
+      "rerank_p95_ms": 558.8,
+      "keyword_p95_ms": 23.7,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d29",
+        "d61"
+      ]
+    },
+    {
+      "depth": 15,
+      "recall_at_5": 0.9038,
+      "recall_low": 0.8077,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8293,
+      "worst_p50_ms": 665.7,
+      "worst_p95_ms": 870.1,
+      "rerank_p95_ms": 827.6,
+      "keyword_p95_ms": 28.9,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d29",
+        "d61"
+      ]
+    },
+    {
+      "depth": 20,
+      "recall_at_5": 0.9231,
+      "recall_low": 0.8462,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8483,
+      "worst_p50_ms": 903.2,
+      "worst_p95_ms": 1176.4,
+      "rerank_p95_ms": 1146.2,
+      "keyword_p95_ms": 25.0,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d61"
+      ]
+    },
+    {
+      "depth": 30,
+      "recall_at_5": 0.9231,
+      "recall_low": 0.8462,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8483,
+      "worst_p50_ms": 1543.3,
+      "worst_p95_ms": 2247.0,
+      "rerank_p95_ms": 2218.2,
+      "keyword_p95_ms": 24.1,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d61"
+      ]
+    }
+  ],
+  "no_rerank": {
+    "depth": 0,
+    "recall_at_5": 0.8654,
+    "recall_low": 0.7692,
+    "recall_high": 0.9423,
+    "mrr_at_10": 0.7374,
+    "worst_p50_ms": 20.8,
+    "worst_p95_ms": 48.1,
+    "rerank_p95_ms": null,
+    "keyword_p95_ms": 23.2,
+    "results_changed_between_runs": [],
+    "missed": [
+      "d01",
+      "d04",
+      "d05",
+      "d07",
+      "d08",
+      "d29",
+      "d61"
+    ]
+  },
+  "choice": {
+    "depth": 10,
+    "met_budget": true,
+    "row": {
+      "depth": 10,
+      "recall_at_5": 0.9038,
+      "recall_low": 0.8077,
+      "recall_high": 0.9808,
+      "mrr_at_10": 0.8269,
+      "worst_p50_ms": 443.7,
+      "worst_p95_ms": 587.1,
+      "rerank_p95_ms": 558.8,
+      "keyword_p95_ms": 23.7,
+      "results_changed_between_runs": [],
+      "missed": [
+        "d04",
+        "d05",
+        "d07",
+        "d29",
+        "d61"
+      ]
+    }
+  },
+  "problems": []
+}

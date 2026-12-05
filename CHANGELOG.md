@@ -62,6 +62,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Committed results: `results/ops/` (O2, O3) and a second dev report with stage times.
 - Committed results: both rerank-depth sweeps (`results/tuning/`). Dev reports and sweeps list the missed queries;
   the sweep adds a no-rerank reference row on the same database.
+- Committed results: the dev evaluation at rerank depth 20 (O1 FAIL, 1,274 ms) and a third sweep; the PR #10
+  dev evaluation (seed-16 PII run); the PR #11 dev evaluation and fourth sweep with runner CPU and benchmark.
+- `scripts/bench_env.py`: every timed job records the runner's CPU and a fixed reranker benchmark (handoff A51).
 
 ### Changed
 

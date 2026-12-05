@@ -212,6 +212,9 @@ def test_the_markdown_report_renders_every_system_and_mark() -> None:
         "reranker_model": "r",
         "vector_cache": {"hits": 1, "misses": 2},
         "total_seconds": 3.0,
+        "environment": {
+            "start": {"cpu_model": "Test CPU", "cpus": 4, "rerank_20_passages": {"p50_ms": 9.5, "max_ms": 12.0}}
+        },
         **summary,
         "cost": {"runner_seconds_per_1000": 1.0, "usd_per_1000": None},
     }
@@ -219,3 +222,4 @@ def test_the_markdown_report_renders_every_system_and_mark() -> None:
     text = eval_dev.markdown(report)
     assert "| B0 |" in text and "| P |" in text and "H1 recall@5 gain over B0" in text and "**PASS**" in text
     assert "- P: none" in text
+    assert "- Runner (start): Test CPU, 4 CPUs; fixed rerank of 20 passages p50 9.5 ms" in text
