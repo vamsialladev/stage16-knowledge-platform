@@ -34,6 +34,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from eval import metrics, oracle, stats  # noqa: E402
 from eval.metrics import Hit, Query  # noqa: E402
 from kplatform.access import Principal  # noqa: E402
+from scripts import bench_env  # noqa: E402
 
 DEPTH = 10  # MRR@10 and nDCG@10 need ten results; recall and every safety metric use the top 5 of them
 PLATFORM_MODES = {"P": "hybrid", "P-no-rerank": "no_rerank", "P-bm25": "bm25", "P-vector": "vector"}
@@ -313,6 +314,14 @@ def markdown(report: dict[str, Any]) -> str:
         f"- Models: {report['embedding_model']} (FastEmbed ONNX) and {report['reranker_model']}.",
         f"- Passage vectors: {report['vector_cache']['hits']} from the cache, {report['vector_cache']['misses']} "
         f"embedded in this run; the whole evaluation took {report['total_seconds']} s.",
+    ]
+    for moment, env in report.get("environment", {}).items():
+        bench = env["rerank_20_passages"]
+        lines.append(
+            f"- Runner ({moment.replace('_', ' ')}): {env['cpu_model']}, {env['cpus']} CPUs; fixed rerank of 20 "
+            f"passages p50 {bench['p50_ms']} ms, max {bench['max_ms']} ms (`scripts/bench_env.py`)."
+        )
+    lines += [
         "",
         "## Marks (platform P)",
         "",
@@ -430,6 +439,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs both
         models.FastEmbedder(cfg.embedding, cfg.embedding_dim, cfg.query_instruction), args.vector_cache, cfg.embedding
     )
     reranker = models.FastReranker(cfg.reranker)
+    environment = {"start": bench_env.snapshot(reranker.score)}  # A51: the machine, before any timed work
     runs: dict[str, list[Run]] = {}
     stores: list[PgStore] = []
     started = time.perf_counter()
@@ -460,6 +470,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs both
                     return platform_hits(result, catalog), result.removed_by_post_check, result.timings_ms
 
                 runs[name] = collect(search, queries, args.runs, searcher.clear_caches)
+        environment["after_platform_modes"] = bench_env.snapshot(reranker.score)
         if "P-fixed" in wanted:
             fixed_store = PgStore(fixed_dsn)
             stores.append(fixed_store)
@@ -492,6 +503,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs both
         "answerable": sum(q.answerable for q in queries),
         "vector_cache": {"hits": embedder.hits, "misses": embedder.misses},
         "total_seconds": round(total_seconds, 1),
+        "environment": environment,
         "systems": summary["systems"],
         "comparisons": summary["comparisons"],
     }

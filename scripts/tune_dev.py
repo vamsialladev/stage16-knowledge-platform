@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 from eval import metrics, oracle  # noqa: E402
-from scripts import eval_dev  # noqa: E402
+from scripts import bench_env, eval_dev  # noqa: E402
 
 DEFAULT_DEPTH = 30
 
@@ -53,6 +53,11 @@ def markdown(report: dict[str, Any]) -> str:
         "> Stage 16, simulated engagement. Dev queries only; selection rule in `scripts/tune_dev.py` (handoff A47).",
         "",
         f"- Commit `{report['commit']}`, Actions run `{report['actions_run']}`, {report['runs']} runs per depth.",
+        *[
+            f"- Runner ({moment}): {env['cpu_model']}, {env['cpus']} CPUs; fixed rerank of 20 passages p50 "
+            f"{env['rerank_20_passages']['p50_ms']} ms, max {env['rerank_20_passages']['max_ms']} ms."
+            for moment, env in report.get("environment", {}).items()
+        ],
         "",
         "| Rerank depth | Recall@5 (95% CI) | MRR@10 | p50 / p95 ms (worst run) | rerank p95 ms | keyword p95 ms |"
         " Missed |",
@@ -121,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs Post
     )
     reranker = models.FastReranker(cfg.reranker)
     reranker.score("warm up", ["warm up"])
+    environment = {"start": bench_env.snapshot(reranker.score)}  # A51
     store = PgStore(dsn)
     rows = []
     reference: dict[str, Any] | None = None
@@ -144,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs Post
                 rows.append(row_for(depth, summary))
             else:
                 reference = row_for(depth, summary)
+        environment["end"] = bench_env.snapshot(reranker.score)
     finally:
         store.close()
         embedder.close()
@@ -155,6 +162,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs Post
         "config_sha256": config.digest(),
         "runs": args.runs,
         "budget_ms": budget,
+        "environment": environment,
         "rows": rows,
         "no_rerank": reference,
         "choice": choose(rows, budget),

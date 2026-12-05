@@ -66,11 +66,15 @@ def test_the_sweep_table_renders() -> None:
         "actions_run": "r",
         "runs": 3,
         "budget_ms": 800.0,
+        "environment": {
+            "end": {"cpu_model": "Test CPU", "cpus": 4, "rerank_20_passages": {"p50_ms": 9.5, "max_ms": 12}}
+        },
         "rows": rows,
         "choice": tune_dev.choose(rows, 800),
     }
     text = tune_dev.markdown(report)
     assert "| 10 | 0.900 (0.800 to 0.970) |" in text and "Rule's choice: depth 10" in text
+    assert "- Runner (end): Test CPU, 4 CPUs; fixed rerank of 20 passages p50 9.5 ms, max 12 ms." in text
     report["no_rerank"] = {**rows[0], "depth": 0, "missed": ["d04"]}
     text = tune_dev.markdown(report)
     assert "| none (fusion only, same database; reference, not a choice) | 0.900" in text and "| d04 |" in text

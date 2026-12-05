@@ -32,6 +32,7 @@ from kplatform import config, models  # noqa: E402
 from kplatform.access import Principal  # noqa: E402
 from kplatform.search import MODES, Searcher  # noqa: E402
 from kplatform.store import PgStore, is_local_dsn  # noqa: E402
+from scripts import bench_env  # noqa: E402
 
 
 def model_files() -> dict[str, str]:
@@ -173,6 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     cfg = config.load()
     embedder = models.FastEmbedder(cfg.embedding, cfg.embedding_dim, cfg.query_instruction)
     reranker = models.FastReranker(cfg.reranker)
+    environment = {"start": bench_env.snapshot(reranker.score)}  # A51
     store = PgStore(dsn)
     problems: list[str] = []
     try:
@@ -205,6 +207,7 @@ def main(argv: list[str] | None = None) -> int:
         "embed_mean_chars": round(timed.chars / timed.texts) if timed.texts else 0,
         "modes": per_mode,
         "keyword_call_ms": prepare_comparison,
+        "environment": environment,
         # A list with the hash first: a "tokenizer.json": <hash> pair reads as an API key to the secret scanner (A46)
         "model_files": [{"sha256": digest, "file": name} for name, digest in model_files().items()],
         "problems": problems,
@@ -214,6 +217,8 @@ def main(argv: list[str] | None = None) -> int:
     target.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     (args.out / "explain-bm25-slowest.txt").write_text(plans, encoding="utf-8", newline="\n")
     print(plans)
+    start = environment["start"]
+    print(f"runner: {start['cpu_model']}, {start['cpus']} CPUs; fixed rerank {start['rerank_20_passages']}")
     print(f"embedded {embedded} chunks in {embed_seconds:.1f} s with {cfg.embedding}")
     print(f"  of which the model {timed.seconds:.1f} s; mean passage {report['embed_mean_chars']} characters")
     for mode, row in per_mode.items():
