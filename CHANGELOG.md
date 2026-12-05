@@ -70,3 +70,5 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The folder watcher now embeds new chunks and clears the search caches after every poll (`Platform.sync`,
   `Platform.watch`); before, a document dropped in the folder was keyword-searchable only until something else
   embedded it. Two planted bugs guard the fix (40 in all).
+- PII: names between a contact verb and their own phone number or address, and names that open a sentence before
+  "said", are now redacted (tuned on generated seed 17 only; handoff A50). Three planted bugs guard the rules.
