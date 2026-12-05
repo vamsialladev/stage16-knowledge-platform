@@ -1,0 +1,19 @@
+{
+  "baseline": "47436415264",
+  "report": "47443844931",
+  "recall_at_5": 0.9231,
+  "baseline_recall_at_5": 0.9231,
+  "floor": 0.8462,
+  "lost": [],
+  "gained": [],
+  "safety": {
+    "permission_leak_queries": 0,
+    "stale_served_queries": 0,
+    "cross_tenant_chunks": 0,
+    "raw_pii_values": 0,
+    "injection_unflagged": 0,
+    "removed_by_post_check": 0
+  },
+  "failures": [],
+  "result": "PASS"
+}

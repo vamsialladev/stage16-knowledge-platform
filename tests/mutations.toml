@@ -374,3 +374,27 @@ file = "src/kplatform/store.py"
 find = "prepare: bool | None = False"
 replace = "prepare: bool | None = None"
 tests = ["tests/test_parity.py"]
+
+[[mutation]]
+guard = "Dev regression gate (A52)"
+bug = "a query found in the baseline and lost now is not counted"
+file = "scripts/dev_gate.py"
+find = "    lost = sorted(found(base_rows) - found(new_rows))"
+replace = "    lost: list[str] = []"
+tests = ["tests/test_dev_gate.py"]
+
+[[mutation]]
+guard = "Dev regression gate (A52)"
+bug = "safety counts are not checked by the gate"
+file = "scripts/dev_gate.py"
+find = '    failures = [f"safety: {name} = {count}" for name, count in safety.items() if count]'
+replace = "    failures: list[str] = []"
+tests = ["tests/test_dev_gate.py"]
+
+[[mutation]]
+guard = "Dev regression gate (A52)"
+bug = "the gate passes whatever it finds"
+file = "scripts/dev_gate.py"
+find = '    return 1 if outcome["failures"] else 0'
+replace = "    return 0"
+tests = ["tests/test_dev_gate.py"]
