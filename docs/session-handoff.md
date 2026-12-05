@@ -7,7 +7,6 @@
 
 | # | Decision | Recommended answer | Why it is yours |
 |---|---|---|---|
-| 9 | **The rule picked depth 15, and the dev gate would fail on it (log 32).** O1 attempt 3 was the first valid run (Intel Xeon 6975P-C, 104.8 ms): **O1 PASS at depth 15, worst valid run p95 714.5 ms**; depth 20 measured 970.3 ms there. Depth 15 costs recall@5 0.923 → 0.904 and one more miss, d29 (a property query). Estimated from the latest dev rows, every pre-registered mark still passes (Q1 0.904 ≥ 0.75; H1 about +0.23 over B0; H2 property recall 0.9 against B0's 0.6; S1–S5 do not depend on the depth). But the A52 gate fails any query its depth-20 baseline found, so applying the rule means moving that baseline: a change to a gate | **Apply the rule: depth 15 in `config/platform.toml`, and list d29 in the A52 gate as one accepted loss, citing decision 9.** The baseline (depth 20), the recall floor (0.846) and every other check stay as they are; any other lost query still fails; a planted bug proves the list accepts nothing else. d29 is named as the cost wherever recall is reported. If that pull request's CI shows any pre-registered mark failing, stop and ask again. Then freeze and run the held-out set. (Moving the baseline to a depth-15 report would also work, but it lowers the recall floor and needs a red CI run first.) Alternative: keep depth 20 and report O1 FAIL (970.3 ms on the valid runner); it keeps d29 but goes against "the depth rule picks the depth" (A53.1 rule 2) | Moving a gate's baseline is a hard stop, and it trades one recall miss for the latency mark |
 | 2 | **Pass marks** in `eval/marks.toml` (merged before any code): recall@5 ≥ 0.75 on dev; at least +10 points over the naive baseline with the paired 95% CI above zero; leaks, stale results, PII in results, unflagged injections, deletion canary hits and text on spans all 0; PII recall ≥ 0.95; query p95 ≤ 800 ms; freshness p95 ≤ 5 min | Accept as registered. A missed mark is reported as FAIL, never moved | They define "pass" |
 | 3 | **Explorer hosting.** Streamlit Community Cloud from a hash-checked index snapshot (about 5–8 MB) that CI builds and commits by pull request | Yes, as in Stages 1–3. You click deploy; I give the steps | A new public app |
 | 4 | **"Answer with Claude" in the Explorer** and **live run L1** (answer-level checks, $2.00 cap) | Leave both off until Phase 2 results are in; then L1 first | Spend and a key you set |
@@ -21,6 +20,20 @@
 | 7 | How O1 (query p95 ≤ 800 ms) is measured from here (log 30) | **Approved: keep the 800 ms mark and fix the job**, recorded as the dated amendment A53 below, before any held-out run. The pre-declared depth rule (A47) decides the depth, not the owner. If it picks depth 10, report the cost plainly (recall@5 0.923 → 0.904, one more miss: d29); if depth 10 would break any other pre-registered mark or gate (recall, S1–S5, privacy), stop and ask: no trading one mark for another. Record the runner's CPU model with every O1 result; a run on a runner more than 25% slower than the reference is marked INVALID-RUNNER and run again once, never silently dropped; the verdict uses the worst valid run. A planted-bug test proves the check fails when the VACUUM/benchmark step is skipped or when the sweep and the verdict run in different jobs |
 | — | Merges | Merge #11 and #12 once every check passes (no force-push, no admin override). Spend unchanged: $2 L1 cap, everything else $0 |
 | 8 | No valid O1 run after A53's one re-run (log 31: two AMD EPYC 7763 runners, 194.7 and 198.9 ms) | **Approved (2026-12-05): up to 4 more O1 attempts, 6 in all**, under the rules in amendment A53.1 below. Merge #13 once every check except O1 is green and the O1 result is recorded under A53.1 rules 2–3 (no admin override, no force-push). The two merge commits without trailers (`0037a67`, `37b659e`) stay as they are. After the freeze (commit hash recorded): the held-out set once in the private repository, hashes and scores only, no tuning afterwards; then the M4 drafts. Spend unchanged |
+| 9 | The A47 rule picked depth 15 in the first valid O1 run, and the A52 gate would fail on d29 (log 32) | **Approved (2026-12-05): depth 15, and d29 as ONE named waiver in the dev gate** (amendment A54 below). Before freezing, measure the dev marks at depth 15 (Q1, H1, H2, S1–S5); if any fails, stop and ask, do not freeze. Then freeze (config and commit hash in this handoff, merged through a pull request), run the held-out set once in the private repository with `--commit`, publish only the set hash, the frozen-config hash and the scores; no tuning afterwards. Stop and ask if private Actions minutes would pass 1,900. Then the M4 drafts (memo, README, VIDEO_SCRIPT) |
+
+### Amendment A54: rerank depth 15 and one waiver in the dev gate (2026-12-05, owner decision 9)
+
+1. `config/platform.toml`: rerank depth 20 → 15, picked by the pre-declared A47 rule in the O1 verdict run
+   (attempt 3, Actions run 47520292589, Intel Xeon 6975P-C, benchmark 104.8 ms).
+2. The dev gate (`scripts/dev_gate.py`) waives exactly one query, **d29**, citing owner decision 9 and that verdict
+   run (worst valid p95 714.5 ms), and records the cost: **recall@5 0.923 → 0.904**. The baseline (run
+   47436415264, depth 20), the 0.846 recall floor and every other check are unchanged.
+3. Planted bugs prove: losing any query other than d29 still fails; a waiver without an owner-decision reference
+   fails; a waiver matches only the exact id d29, never a pattern.
+4. Public wording states both sides: **"O1 PASS at depth 15 (worst p95 714.5 ms on a valid runner); this costs one
+   retrieval miss (d29, a property query); depth 20 measured 970.3 ms."** Roadmap: recover d29 with a faster
+   reranker at depth 20.
 
 ### Amendment A53.1: further O1 attempts (2026-12-05, owner decision 8; recorded before the next push)
 
@@ -139,10 +152,10 @@ decisions 1 and 7 answered (2026-12-04):** amendment A53 (O1 sweep and verdict i
 check); dev regression gate A52 (PR #12). PR #12 merged (`cd5867c`). O1 attempts 1 and 2 INVALID-RUNNER (AMD EPYC 7763, log
 31); owner decision 8 (A53.1): up to 6 attempts, manual trigger only (`o1.yml`, on `main` via PR #14, `9a9886b`).
 **Attempt 3 valid (Intel Xeon 6975P-C): the rule picked depth 15, O1 PASS at depth 15 with a worst valid p95 of
-714.5 ms; depth 20 measured 970.3 ms (log 32).** Configuration still at depth 20: **owner decision 9** (apply
-depth 15 and move the A52 baseline). The private held-out workflow is merged in the store repository (`b63afe9`),
-not run. Next, after decision 9: the frozen configuration, the one held-out run, then M4 (ARCHITECTURE and SECURITY
-drafted). Spend $0.
+714.5 ms; depth 20 measured 970.3 ms (log 32).** PR #13 merged (`d8fce61`). **Owner decision 9 (A54): depth 15,
+d29 waived in the dev gate.** The private held-out workflow is merged in the store repository (`b63afe9`), not run.
+Next: the dev marks measured at depth 15, the frozen configuration, the one held-out run, then M4 (ARCHITECTURE
+and SECURITY merged in #13). Spend $0.
 
 ## Where everything is
 

@@ -86,3 +86,55 @@ def test_recall_below_the_baseline_floor_fails(tmp_path: Path) -> None:
     edit_report(new, drop)
     failures = dev_gate.check(dev_gate.load(dev_gate.BASELINE), dev_gate.load(new))["failures"]
     assert any("below the baseline's CI lower bound" in f for f in failures)
+
+
+# ----- the one waiver (owner decision 9) -----
+
+
+def lose(rows: dict[str, dict], *qids: str) -> dict[str, dict]:
+    return {qid: ({**row, "recall": 0.0} if qid in qids else row) for qid, row in rows.items()}
+
+
+def test_the_committed_waiver_is_d29_only_with_its_decision_evidence_and_cost() -> None:
+    assert set(dev_gate.WAIVERS) == {"d29"}
+    waiver = dev_gate.WAIVERS["d29"]
+    assert "owner decision 9" in waiver["decision"]
+    assert "attempt 3" in waiver["evidence"] and "6975P-C" in waiver["evidence"] and "714.5 ms" in waiver["evidence"]
+    assert "0.923 -> 0.904" in waiver["cost"]
+    assert dev_gate.waiver_problems(dev_gate.WAIVERS) == []
+
+
+def test_losing_d29_is_reported_as_waived_not_failed() -> None:
+    base_report, base_rows = dev_gate.load(dev_gate.BASELINE)
+    outcome = dev_gate.check((base_report, base_rows), (base_report, lose(base_rows, "d29")))
+    assert outcome["result"] == "PASS" and outcome["lost"] == []
+    assert list(outcome["waived"]) == ["d29"]
+
+
+def test_losing_any_query_other_than_d29_still_fails() -> None:
+    base_report, base_rows = dev_gate.load(dev_gate.BASELINE)
+    others = sorted(dev_gate.found(base_rows) - {"d29"})
+    assert len(others) > 40
+    for qid in others:
+        outcome = dev_gate.check((base_report, base_rows), (base_report, lose(base_rows, qid, "d29")))
+        assert outcome["result"] == "FAIL" and outcome["lost"] == [qid], qid
+
+
+def test_a_waiver_without_a_decision_reference_fails() -> None:
+    base_report, base_rows = dev_gate.load(dev_gate.BASELINE)
+    for waiver in ({"cost": "recall@5 0.923 -> 0.904"}, {"decision": "agreed in chat"}, {"decision": ""}):
+        outcome = dev_gate.check((base_report, base_rows), (base_report, lose(base_rows, "d29")), {"d29": waiver})
+        assert outcome["result"] == "FAIL"
+        assert "waiver 'd29': names no owner decision" in outcome["failures"]
+
+
+def test_a_waiver_matches_only_the_exact_id_never_a_pattern() -> None:
+    base_report, base_rows = dev_gate.load(dev_gate.BASELINE)
+    decision = {"decision": "owner decision 9"}
+    for key in ("d2.", "d2*", "d.*", "d29|d02", "D29", "d029", " d29"):
+        outcome = dev_gate.check(
+            (base_report, base_rows), (base_report, lose(base_rows, "d29", "d02")), {key: decision}
+        )
+        assert outcome["result"] == "FAIL", key
+        assert outcome["lost"] == ["d02", "d29"], key
+        assert f"waiver {key!r}: not one exact dev query id" in outcome["failures"], key

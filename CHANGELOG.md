@@ -88,6 +88,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The O1 verdict comes from the O1 job; the dev evaluation still times P and reports it as information (A53). The
   O1 mark (p95 ≤ 800 ms) is unchanged, and every earlier O1 FAIL stays on record.
+- Rerank depth 20 → 15 (`config/platform.toml`), picked by the A47 rule in the O1 verdict run (owner decision 9,
+  handoff A54). O1 PASS at depth 15 (worst p95 714.5 ms on a valid runner); this costs one retrieval miss (d29, a
+  property query); depth 20 measured 970.3 ms. The dev gate waives exactly d29, citing decision 9; its baseline
+  and 0.846 recall floor are unchanged. Four planted bugs guard the waiver (65 in all).
 - Rerank depth 30 → 20 (`config/platform.toml`), chosen on dev by the pre-declared rule (handoff A49).
 
 - The NER name model runs on tenant documents only; model-found names pass the same ordinary-word filter as the
