@@ -454,3 +454,19 @@ file = "scripts/dev_gate.py"
 find = '    return 1 if outcome["failures"] else 0'
 replace = "    return 0"
 tests = ["tests/test_dev_gate.py"]
+
+[[mutation]]
+guard = "O1 job by manual trigger only (A53.1)"
+bug = "the O1 workflow also starts on every push"
+file = ".github/workflows/o1.yml"
+find = "on:\n  workflow_dispatch:\n"
+replace = "on:\n  push:\n  workflow_dispatch:\n"
+tests = ["tests/test_o1_workflow.py"]
+
+[[mutation]]
+guard = "O1 job by manual trigger only (A53.1)"
+bug = "CI runs the O1 job on every pull request again"
+file = ".github/workflows/ci.yml"
+find = "  # The O1 latency job is not here"
+replace = "  # python scripts/o1_job.py\n  # The O1 latency job is not here"
+tests = ["tests/test_o1_workflow.py"]

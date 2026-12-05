@@ -7,7 +7,6 @@
 
 | # | Decision | Recommended answer | Why it is yours |
 |---|---|---|---|
-| 8 | **No valid O1 run (log 31).** The first O1 job under A53 landed on an AMD EPYC 7763 twice (benchmark p50 194.7 and 198.9 ms; limit 135.8 ms), so both attempts were INVALID-RUNNER before any timing, and A53's one re-run is used. The only CPU within 25% of the reference seen so far is the Intel Xeon 8573C; GitHub picks the machine, so a "valid" runner is luck. PR #13 is red until this is settled, and the freeze and the held-out run wait on it (the depth must be settled first) | **Allow further attempts until a valid runner, at most 4 more (6 in all), every attempt kept in `results/o1/`; if none is valid, report O1 as "not measured: no runner within 25% of the reference" (not PASS, not FAIL) and freeze at depth 20.** Retrying does not select on the result: validity is decided by the benchmark before any query is timed. Alternatives: (b) stop now, O1 "not measured", freeze at depth 20; (c) raise the limit or change the reference (not recommended: it changes A53 after seeing runners); (d) a larger or self-hosted runner (costs money or uses the laptop) | It changes how many times a registered measurement may be attempted, and it decides when the configuration is frozen |
 | 2 | **Pass marks** in `eval/marks.toml` (merged before any code): recall@5 ≥ 0.75 on dev; at least +10 points over the naive baseline with the paired 95% CI above zero; leaks, stale results, PII in results, unflagged injections, deletion canary hits and text on spans all 0; PII recall ≥ 0.95; query p95 ≤ 800 ms; freshness p95 ≤ 5 min | Accept as registered. A missed mark is reported as FAIL, never moved | They define "pass" |
 | 3 | **Explorer hosting.** Streamlit Community Cloud from a hash-checked index snapshot (about 5–8 MB) that CI builds and commits by pull request | Yes, as in Stages 1–3. You click deploy; I give the steps | A new public app |
 | 4 | **"Answer with Claude" in the Explorer** and **live run L1** (answer-level checks, $2.00 cap) | Leave both off until Phase 2 results are in; then L1 first | Spend and a key you set |
@@ -20,6 +19,25 @@
 | 1 | Where the held-out run happens (ADR 0010) | **Approved, in the private repository only, ONE run**, after the configuration is frozen (A52 and the A53 amendment merged, then frozen here with a commit hash). This repository gets only the set hash, the frozen-config hash and the final scores, never the held-out items. No tuning after seeing held-out results; anything learned goes to the Roadmap |
 | 7 | How O1 (query p95 ≤ 800 ms) is measured from here (log 30) | **Approved: keep the 800 ms mark and fix the job**, recorded as the dated amendment A53 below, before any held-out run. The pre-declared depth rule (A47) decides the depth, not the owner. If it picks depth 10, report the cost plainly (recall@5 0.923 → 0.904, one more miss: d29); if depth 10 would break any other pre-registered mark or gate (recall, S1–S5, privacy), stop and ask: no trading one mark for another. Record the runner's CPU model with every O1 result; a run on a runner more than 25% slower than the reference is marked INVALID-RUNNER and run again once, never silently dropped; the verdict uses the worst valid run. A planted-bug test proves the check fails when the VACUUM/benchmark step is skipped or when the sweep and the verdict run in different jobs |
 | — | Merges | Merge #11 and #12 once every check passes (no force-push, no admin override). Spend unchanged: $2 L1 cap, everything else $0 |
+| 8 | No valid O1 run after A53's one re-run (log 31: two AMD EPYC 7763 runners, 194.7 and 198.9 ms) | **Approved (2026-12-05): up to 4 more O1 attempts, 6 in all**, under the rules in amendment A53.1 below. Merge #13 once every check except O1 is green and the O1 result is recorded under A53.1 rules 2–3 (no admin override, no force-push). The two merge commits without trailers (`0037a67`, `37b659e`) stay as they are. After the freeze (commit hash recorded): the held-out set once in the private repository, hashes and scores only, no tuning afterwards; then the M4 drafts. Spend unchanged |
+
+### Amendment A53.1: further O1 attempts (2026-12-05, owner decision 8; recorded before the next push)
+
+1. Every attempt is kept in `results/o1/` and in the verification log, valid or not. The runner check runs before
+   any query is timed; no attempt may be re-run or dropped for any other reason.
+2. The first VALID run is the verdict run; the pre-declared depth rule (A47) then picks the depth. No more attempts
+   after a valid one.
+3. If all 6 attempts are INVALID-RUNNER: O1 is **"not measured"**, the configuration is frozen at depth 20, and the
+   public wording also says plainly that on the slower runners P's p95 was about 1,186–1,450 ms against the 800 ms
+   mark (information only, not a verdict). No wording may imply O1 passed.
+4. The O1 job runs only by manual trigger (`workflow_dispatch`, `.github/workflows/o1.yml`), never on a push or a
+   pull request, so docs or code pushes do not use up attempts; a test holds the trigger. GitHub dispatches only
+   workflows that exist on the default branch, so `o1.yml` reaches `main` first in a pull request of its own (it
+   adds nothing that runs by itself); the attempts are dispatched on PR #13's branch, and #13 merges after the
+   result.
+5. Actions minutes are estimated before each attempt; if the O1 attempts plus the 45–60 minute held-out run would
+   exceed the remaining private or public allowance, stop and ask.
+6. Attempts 1 and 2 (run 47472542689) count toward the 6.
 
 ### Amendment A53 to pre-registration 001: how O1 is measured (2026-12-04, owner decision 7)
 
