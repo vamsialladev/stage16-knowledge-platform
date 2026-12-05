@@ -10,7 +10,7 @@ k = 5                    # results returned
 bm25_depth = 50          # keyword candidates (pre-filtered)
 vector_depth = 50        # vector candidates (pre-filtered)
 rrf_k = 60               # reciprocal rank fusion constant
-rerank_depth = 30        # fused candidates scored by the cross-encoder
+rerank_depth = 20        # fused candidates scored by the cross-encoder; registered 30, tuned on dev (A49)
 bm25_k1 = 1.2
 bm25_b = 0.75
 

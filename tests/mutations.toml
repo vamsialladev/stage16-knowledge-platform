@@ -334,3 +334,19 @@ find = '''            self.store.embed_pending(self.embedder)
 replace = '''            self.store.embed_pending(self.embedder)
         return results'''
 tests = ["tests/test_platform_sync.py"]
+
+[[mutation]]
+guard = "Rerank keeps the fused tail"
+bug = "a caller asking for more results than the rerank depth gets only the reranked head"
+file = "src/kplatform/search.py"
+find = "order = sorted(candidates, key=lambda cid: (-scores[cid], fused_pos[cid])) + fused[len(candidates) :]"
+replace = "order = sorted(candidates, key=lambda cid: (-scores[cid], fused_pos[cid]))"
+tests = ["tests/test_search.py"]
+
+[[mutation]]
+guard = "Keyword query planned per call (O1)"
+bug = "the keyword query goes back to psycopg's automatic server-side preparation"
+file = "src/kplatform/store.py"
+find = "prepare: bool | None = False"
+replace = "prepare: bool | None = None"
+tests = ["tests/test_parity.py"]

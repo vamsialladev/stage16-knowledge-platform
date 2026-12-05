@@ -56,8 +56,16 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   models)" CI job. `load_corpus.py --chunker fixed` loads the chunking ablation.
 - `scripts/ops_metrics.py`: ingest latency (O2) and a wall-clock freshness simulation (O3, 20 changes, 60-second
   poll); an "Operations" CI job. The dev report adds a per-stage time breakdown.
+- `scripts/tune_dev.py` and a "Dev tuning sweep" workflow: the platform at several rerank depths on dev, with a
+  selection rule fixed before any result. The Search job writes `EXPLAIN ANALYZE` plans of the three slowest
+  keyword queries (`PgStore.explain_keyword`, dev queries only).
+- Committed results: `results/ops/` (O2, O3) and a second dev report with stage times.
+- Committed results: both rerank-depth sweeps (`results/tuning/`). Dev reports and sweeps list the missed queries;
+  the sweep adds a no-rerank reference row on the same database.
 
 ### Changed
+
+- Rerank depth 30 → 20 (`config/platform.toml`), chosen on dev by the pre-declared rule (handoff A49).
 
 - The NER name model runs on tenant documents only; model-found names pass the same ordinary-word filter as the
   rules (30,522 false names in the Food Code before the fix).
@@ -70,3 +78,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The folder watcher now embeds new chunks and clears the search caches after every poll (`Platform.sync`,
   `Platform.watch`); before, a document dropped in the folder was keyword-searchable only until something else
   embedded it. Two planted bugs guard the fix (40 in all).
+- A search asking for more results than the rerank depth now gets the reranked head and then the rest in fused
+  order; before, it got only the reranked chunks (found in the depth sweep: depth 5 returned 5 of 10).
+- The keyword query is planned for each call (`prepare=False`); psycopg's automatic preparation after five runs can
+  leave Postgres on one generic plan for every principal. A Postgres test and a planted bug guard each fix
+  (42 planted bugs in all). The Search job times the keyword call both ways.

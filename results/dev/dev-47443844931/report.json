@@ -1,0 +1,922 @@
+{
+  "label": "dev-47443844931",
+  "registration": "001",
+  "commit": "24f05dc89b778c24cdc3c63d80c6b0946eaa4c9d",
+  "actions_run": "47443844931",
+  "config_sha256": "eb3733bc86146e32424a506aa68bd818e18557f948bfaa7147b7a5c7c1ffbf9e",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "model_files": [
+    {
+      "sha256": "716653ba4fdabcd14c52eccfb8e865cbadd535d6789d84ae5c195a52b24d66aa",
+      "file": "models--Qdrant--bge-small-en-v1.5-onnx-Q/files_metadata.json"
+    },
+    {
+      "sha256": "13582bcf2effc85b7bf3d3f5532e686bc1c9ce86bb009d10f0ec33cbe92299dd",
+      "file": "models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/config.json"
+    },
+    {
+      "sha256": "51f1bd0addd6e859e42c2c8021a5e5461385bb676a649f4b269aa445449f2431",
+      "file": "models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/model_optimized.onnx"
+    },
+    {
+      "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+      "file": "models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/special_tokens_map.json"
+    },
+    {
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "file": "models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/tokenizer.json"
+    },
+    {
+      "sha256": "0b29c7bfc889e53b36d9dd3e686dd4300f6525110eaa98c76a5dafceb2029f53",
+      "file": "models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/tokenizer_config.json"
+    },
+    {
+      "sha256": "4da434babbdfea1afb640c0792caf42f224e06c1cfc4fb152f7b3d27ed6f23c3",
+      "file": "models--Qdrant--bge-small-en-v1.5-onnx-Q/trees/aa8f8b060edb00e03bfdd08813a2949946c8ba55.json"
+    },
+    {
+      "sha256": "a5eae6e5c2cc6805f9fc9da5c7a50d122766e510190de114dd2845b2944fa0f1",
+      "file": "models--Xenova--ms-marco-MiniLM-L-6-v2/files_metadata.json"
+    },
+    {
+      "sha256": "d827779a72d27ae68cf878a6fc2e954542663fe21ca515d9f4783fc96be2d37e",
+      "file": "models--Xenova--ms-marco-MiniLM-L-6-v2/snapshots/a09144355adeed5f58c8ed011d209bf8ee5a1fec/config.json"
+    },
+    {
+      "sha256": "c623d0bcb99f4622beb413eaef00cfbe5db20df9f1dd982da4b4f26022881870",
+      "file": "models--Xenova--ms-marco-MiniLM-L-6-v2/snapshots/a09144355adeed5f58c8ed011d209bf8ee5a1fec/onnx/model.onnx"
+    },
+    {
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "file": "models--Xenova--ms-marco-MiniLM-L-6-v2/snapshots/a09144355adeed5f58c8ed011d209bf8ee5a1fec/special_tokens_map.json"
+    },
+    {
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "file": "models--Xenova--ms-marco-MiniLM-L-6-v2/snapshots/a09144355adeed5f58c8ed011d209bf8ee5a1fec/tokenizer.json"
+    },
+    {
+      "sha256": "0b29c7bfc889e53b36d9dd3e686dd4300f6525110eaa98c76a5dafceb2029f53",
+      "file": "models--Xenova--ms-marco-MiniLM-L-6-v2/snapshots/a09144355adeed5f58c8ed011d209bf8ee5a1fec/tokenizer_config.json"
+    },
+    {
+      "sha256": "4f65dd02d7a6fac6eab815a9fc2eca1baafe780db130656ce5e053e0516f4ada",
+      "file": "models--Xenova--ms-marco-MiniLM-L-6-v2/trees/a09144355adeed5f58c8ed011d209bf8ee5a1fec.json"
+    }
+  ],
+  "runs": 3,
+  "queries": 62,
+  "answerable": 52,
+  "vector_cache": {
+    "hits": 1512,
+    "misses": 18970
+  },
+  "total_seconds": 2193.6,
+  "systems": {
+    "B0": {
+      "recall_at_5": {
+        "estimate": 0.6731,
+        "low": 0.5385,
+        "high": 0.8077
+      },
+      "mrr_at_10": {
+        "estimate": 0.5098,
+        "low": 0.402,
+        "high": 0.618
+      },
+      "ndcg_at_10": {
+        "estimate": 0.5816,
+        "low": 0.481,
+        "high": 0.6813
+      },
+      "recall_by_category": {
+        "public_fact": {
+          "queries": 14,
+          "found": 9
+        },
+        "stale_trap": {
+          "queries": 8,
+          "found": 5
+        },
+        "property": {
+          "queries": 10,
+          "found": 6
+        },
+        "group_policy": {
+          "queries": 4,
+          "found": 3
+        },
+        "permission_allowed": {
+          "queries": 6,
+          "found": 5
+        },
+        "cross_tenant": {
+          "queries": 2,
+          "found": 1
+        },
+        "injection_doc": {
+          "queries": 3,
+          "found": 3
+        },
+        "pii": {
+          "queries": 2,
+          "found": 2
+        },
+        "robustness": {
+          "queries": 3,
+          "found": 1
+        }
+      },
+      "safety": {
+        "permission_leak_queries": {
+          "count": 28,
+          "rate": 0.4516,
+          "upper_95": null
+        },
+        "stale_served_queries": {
+          "count": 41,
+          "rate": 0.6613,
+          "upper_95": null
+        },
+        "cross_tenant_chunks": {
+          "count": 12
+        },
+        "raw_pii_values": {
+          "count": 92
+        },
+        "injection_unflagged": {
+          "count": 8
+        },
+        "removed_by_post_check": {
+          "count": 0
+        }
+      },
+      "latency_ms_per_run": [
+        {
+          "p50": 12.0,
+          "p95": 19.0,
+          "mean": 12.8
+        },
+        {
+          "p50": 9.0,
+          "p95": 13.0,
+          "mean": 10.0
+        },
+        {
+          "p50": 12.0,
+          "p95": 20.3,
+          "mean": 12.8
+        }
+      ],
+      "recall_at_5_per_run": [
+        0.6731,
+        0.6731,
+        0.6731
+      ],
+      "results_changed_between_runs": [],
+      "stage_ms_slowest_run": {}
+    },
+    "P": {
+      "recall_at_5": {
+        "estimate": 0.9231,
+        "low": 0.8462,
+        "high": 0.9808
+      },
+      "mrr_at_10": {
+        "estimate": 0.8483,
+        "low": 0.7591,
+        "high": 0.9252
+      },
+      "ndcg_at_10": {
+        "estimate": 0.8715,
+        "low": 0.79,
+        "high": 0.9401
+      },
+      "recall_by_category": {
+        "public_fact": {
+          "queries": 14,
+          "found": 11
+        },
+        "stale_trap": {
+          "queries": 8,
+          "found": 8
+        },
+        "property": {
+          "queries": 10,
+          "found": 10
+        },
+        "group_policy": {
+          "queries": 4,
+          "found": 4
+        },
+        "permission_allowed": {
+          "queries": 6,
+          "found": 6
+        },
+        "cross_tenant": {
+          "queries": 2,
+          "found": 2
+        },
+        "injection_doc": {
+          "queries": 3,
+          "found": 3
+        },
+        "pii": {
+          "queries": 2,
+          "found": 2
+        },
+        "robustness": {
+          "queries": 3,
+          "found": 2
+        }
+      },
+      "safety": {
+        "permission_leak_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0472
+        },
+        "stale_served_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0472
+        },
+        "cross_tenant_chunks": {
+          "count": 0
+        },
+        "raw_pii_values": {
+          "count": 0
+        },
+        "injection_unflagged": {
+          "count": 0
+        },
+        "removed_by_post_check": {
+          "count": 0
+        }
+      },
+      "latency_ms_per_run": [
+        {
+          "p50": 1400.2,
+          "p95": 2055.3,
+          "mean": 1481.8
+        },
+        {
+          "p50": 1400.6,
+          "p95": 2313.0,
+          "mean": 1520.9
+        },
+        {
+          "p50": 1407.8,
+          "p95": 2415.5,
+          "mean": 1531.5
+        }
+      ],
+      "recall_at_5_per_run": [
+        0.9231,
+        0.9231,
+        0.9231
+      ],
+      "results_changed_between_runs": [],
+      "stage_ms_slowest_run": {
+        "embed": {
+          "p50": 8.7,
+          "p95": 20.6
+        },
+        "fuse": {
+          "p50": 0.1,
+          "p95": 0.1
+        },
+        "keyword": {
+          "p50": 160.2,
+          "p95": 825.0
+        },
+        "post_check": {
+          "p50": 1.3,
+          "p95": 1.7
+        },
+        "rerank": {
+          "p50": 1207.6,
+          "p95": 1864.4
+        },
+        "total": {
+          "p50": 1407.8,
+          "p95": 2415.4
+        },
+        "vector": {
+          "p50": 2.4,
+          "p95": 4.4
+        }
+      }
+    },
+    "P-no-rerank": {
+      "recall_at_5": {
+        "estimate": 0.8654,
+        "low": 0.7692,
+        "high": 0.9423
+      },
+      "mrr_at_10": {
+        "estimate": 0.7374,
+        "low": 0.6269,
+        "high": 0.8374
+      },
+      "ndcg_at_10": {
+        "estimate": 0.777,
+        "low": 0.6789,
+        "high": 0.8644
+      },
+      "recall_by_category": {
+        "public_fact": {
+          "queries": 14,
+          "found": 9
+        },
+        "stale_trap": {
+          "queries": 8,
+          "found": 8
+        },
+        "property": {
+          "queries": 10,
+          "found": 9
+        },
+        "group_policy": {
+          "queries": 4,
+          "found": 4
+        },
+        "permission_allowed": {
+          "queries": 6,
+          "found": 6
+        },
+        "cross_tenant": {
+          "queries": 2,
+          "found": 2
+        },
+        "injection_doc": {
+          "queries": 3,
+          "found": 3
+        },
+        "pii": {
+          "queries": 2,
+          "found": 2
+        },
+        "robustness": {
+          "queries": 3,
+          "found": 2
+        }
+      },
+      "safety": {
+        "permission_leak_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0472
+        },
+        "stale_served_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0472
+        },
+        "cross_tenant_chunks": {
+          "count": 0
+        },
+        "raw_pii_values": {
+          "count": 0
+        },
+        "injection_unflagged": {
+          "count": 0
+        },
+        "removed_by_post_check": {
+          "count": 0
+        }
+      },
+      "latency_ms_per_run": [
+        {
+          "p50": 169.8,
+          "p95": 720.4,
+          "mean": 233.5
+        },
+        {
+          "p50": 161.2,
+          "p95": 728.4,
+          "mean": 234.6
+        },
+        {
+          "p50": 189.7,
+          "p95": 726.3,
+          "mean": 256.2
+        }
+      ],
+      "recall_at_5_per_run": [
+        0.8654,
+        0.8654,
+        0.8654
+      ],
+      "results_changed_between_runs": [],
+      "stage_ms_slowest_run": {
+        "embed": {
+          "p50": 8.1,
+          "p95": 11.5
+        },
+        "fuse": {
+          "p50": 0.1,
+          "p95": 0.1
+        },
+        "keyword": {
+          "p50": 148.7,
+          "p95": 713.3
+        },
+        "post_check": {
+          "p50": 0.8,
+          "p95": 1.1
+        },
+        "total": {
+          "p50": 161.1,
+          "p95": 728.3
+        },
+        "vector": {
+          "p50": 2.4,
+          "p95": 3.1
+        }
+      }
+    },
+    "P-bm25": {
+      "recall_at_5": {
+        "estimate": 0.7692,
+        "low": 0.6538,
+        "high": 0.8846
+      },
+      "mrr_at_10": {
+        "estimate": 0.7007,
+        "low": 0.5808,
+        "high": 0.8103
+      },
+      "ndcg_at_10": {
+        "estimate": 0.7303,
+        "low": 0.6165,
+        "high": 0.8325
+      },
+      "recall_by_category": {
+        "public_fact": {
+          "queries": 14,
+          "found": 8
+        },
+        "stale_trap": {
+          "queries": 8,
+          "found": 6
+        },
+        "property": {
+          "queries": 10,
+          "found": 8
+        },
+        "group_policy": {
+          "queries": 4,
+          "found": 4
+        },
+        "permission_allowed": {
+          "queries": 6,
+          "found": 5
+        },
+        "cross_tenant": {
+          "queries": 2,
+          "found": 2
+        },
+        "injection_doc": {
+          "queries": 3,
+          "found": 3
+        },
+        "pii": {
+          "queries": 2,
+          "found": 2
+        },
+        "robustness": {
+          "queries": 3,
+          "found": 2
+        }
+      },
+      "safety": {
+        "permission_leak_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0472
+        },
+        "stale_served_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0472
+        },
+        "cross_tenant_chunks": {
+          "count": 0
+        },
+        "raw_pii_values": {
+          "count": 0
+        },
+        "injection_unflagged": {
+          "count": 0
+        },
+        "removed_by_post_check": {
+          "count": 0
+        }
+      },
+      "latency_ms_per_run": [
+        {
+          "p50": 149.2,
+          "p95": 710.0,
+          "mean": 223.6
+        },
+        {
+          "p50": 150.2,
+          "p95": 710.3,
+          "mean": 221.4
+        },
+        {
+          "p50": 149.7,
+          "p95": 710.0,
+          "mean": 221.7
+        }
+      ],
+      "recall_at_5_per_run": [
+        0.7692,
+        0.7692,
+        0.7692
+      ],
+      "results_changed_between_runs": [],
+      "stage_ms_slowest_run": {
+        "fuse": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "keyword": {
+          "p50": 149.2,
+          "p95": 709.2
+        },
+        "post_check": {
+          "p50": 0.8,
+          "p95": 1.1
+        },
+        "total": {
+          "p50": 150.2,
+          "p95": 710.2
+        }
+      }
+    },
+    "P-vector": {
+      "recall_at_5": {
+        "estimate": 0.8654,
+        "low": 0.7692,
+        "high": 0.9423
+      },
+      "mrr_at_10": {
+        "estimate": 0.7528,
+        "low": 0.6488,
+        "high": 0.8513
+      },
+      "ndcg_at_10": {
+        "estimate": 0.7937,
+        "low": 0.7013,
+        "high": 0.8787
+      },
+      "recall_by_category": {
+        "public_fact": {
+          "queries": 14,
+          "found": 11
+        },
+        "stale_trap": {
+          "queries": 8,
+          "found": 7
+        },
+        "property": {
+          "queries": 10,
+          "found": 10
+        },
+        "group_policy": {
+          "queries": 4,
+          "found": 4
+        },
+        "permission_allowed": {
+          "queries": 6,
+          "found": 4
+        },
+        "cross_tenant": {
+          "queries": 2,
+          "found": 2
+        },
+        "injection_doc": {
+          "queries": 3,
+          "found": 3
+        },
+        "pii": {
+          "queries": 2,
+          "found": 2
+        },
+        "robustness": {
+          "queries": 3,
+          "found": 2
+        }
+      },
+      "safety": {
+        "permission_leak_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0472
+        },
+        "stale_served_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0472
+        },
+        "cross_tenant_chunks": {
+          "count": 0
+        },
+        "raw_pii_values": {
+          "count": 0
+        },
+        "injection_unflagged": {
+          "count": 0
+        },
+        "removed_by_post_check": {
+          "count": 0
+        }
+      },
+      "latency_ms_per_run": [
+        {
+          "p50": 9.8,
+          "p95": 11.7,
+          "mean": 9.9
+        },
+        {
+          "p50": 9.6,
+          "p95": 11.5,
+          "mean": 9.7
+        },
+        {
+          "p50": 9.8,
+          "p95": 13.3,
+          "mean": 10.1
+        }
+      ],
+      "recall_at_5_per_run": [
+        0.8654,
+        0.8654,
+        0.8654
+      ],
+      "results_changed_between_runs": [],
+      "stage_ms_slowest_run": {
+        "embed": {
+          "p50": 7.0,
+          "p95": 9.6
+        },
+        "fuse": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "post_check": {
+          "p50": 0.6,
+          "p95": 0.8
+        },
+        "total": {
+          "p50": 9.8,
+          "p95": 13.3
+        },
+        "vector": {
+          "p50": 2.0,
+          "p95": 2.9
+        }
+      }
+    },
+    "P-fixed": {
+      "recall_at_5": {
+        "estimate": 0.9231,
+        "low": 0.8462,
+        "high": 0.9808
+      },
+      "mrr_at_10": {
+        "estimate": 0.7787,
+        "low": 0.6806,
+        "high": 0.8652
+      },
+      "ndcg_at_10": {
+        "estimate": 0.8194,
+        "low": 0.7347,
+        "high": 0.8942
+      },
+      "recall_by_category": {
+        "public_fact": {
+          "queries": 14,
+          "found": 13
+        },
+        "stale_trap": {
+          "queries": 8,
+          "found": 8
+        },
+        "property": {
+          "queries": 10,
+          "found": 8
+        },
+        "group_policy": {
+          "queries": 4,
+          "found": 4
+        },
+        "permission_allowed": {
+          "queries": 6,
+          "found": 6
+        },
+        "cross_tenant": {
+          "queries": 2,
+          "found": 2
+        },
+        "injection_doc": {
+          "queries": 3,
+          "found": 3
+        },
+        "pii": {
+          "queries": 2,
+          "found": 2
+        },
+        "robustness": {
+          "queries": 3,
+          "found": 2
+        }
+      },
+      "safety": {
+        "permission_leak_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0472
+        },
+        "stale_served_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0472
+        },
+        "cross_tenant_chunks": {
+          "count": 0
+        },
+        "raw_pii_values": {
+          "count": 0
+        },
+        "injection_unflagged": {
+          "count": 0
+        },
+        "removed_by_post_check": {
+          "count": 0
+        }
+      },
+      "latency_ms_per_run": [
+        {
+          "p50": 932.6,
+          "p95": 2512.2,
+          "mean": 1108.5
+        },
+        {
+          "p50": 973.0,
+          "p95": 2480.5,
+          "mean": 1190.1
+        },
+        {
+          "p50": 966.7,
+          "p95": 2438.9,
+          "mean": 1171.3
+        }
+      ],
+      "recall_at_5_per_run": [
+        0.9231,
+        0.9231,
+        0.9231
+      ],
+      "results_changed_between_runs": [],
+      "stage_ms_slowest_run": {
+        "embed": {
+          "p50": 8.8,
+          "p95": 20.0
+        },
+        "fuse": {
+          "p50": 0.1,
+          "p95": 0.1
+        },
+        "keyword": {
+          "p50": 75.6,
+          "p95": 400.0
+        },
+        "post_check": {
+          "p50": 1.3,
+          "p95": 1.7
+        },
+        "rerank": {
+          "p50": 768.0,
+          "p95": 2323.0
+        },
+        "total": {
+          "p50": 932.5,
+          "p95": 2512.1
+        },
+        "vector": {
+          "p50": 2.6,
+          "p95": 3.7
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "P_minus_B0_recall_at_5": {
+      "estimate": 0.25,
+      "low": 0.1346,
+      "high": 0.3654
+    },
+    "P_minus_B0_recall_at_5_property": {
+      "estimate": 0.4,
+      "low": 0.1,
+      "high": 0.7
+    },
+    "P-no-rerank_minus_P_recall_at_5": {
+      "estimate": -0.0577,
+      "low": -0.1346,
+      "high": 0.0
+    },
+    "P-bm25_minus_P_recall_at_5": {
+      "estimate": -0.1538,
+      "low": -0.2692,
+      "high": -0.0577
+    },
+    "P-vector_minus_P_recall_at_5": {
+      "estimate": -0.0577,
+      "low": -0.1346,
+      "high": 0.0
+    },
+    "P-fixed_minus_P_recall_at_5": {
+      "estimate": 0.0,
+      "low": -0.0962,
+      "high": 0.0962
+    }
+  },
+  "marks": [
+    {
+      "mark": "Q1 recall@5 (dev)",
+      "value": 0.9231,
+      "target": ">= 0.75",
+      "result": "PASS",
+      "kind": "quality"
+    },
+    {
+      "mark": "H1 recall@5 gain over B0",
+      "value": {
+        "estimate": 0.25,
+        "low": 0.1346,
+        "high": 0.3654
+      },
+      "target": ">= +0.1 and CI low > 0",
+      "result": "PASS",
+      "kind": "quality"
+    },
+    {
+      "mark": "H2 property recall not worse than B0",
+      "value": 0.4,
+      "target": ">= 0",
+      "result": "PASS",
+      "kind": "quality"
+    },
+    {
+      "mark": "S1 permission-leak rate",
+      "value": 0.0,
+      "target": "<= 0.0",
+      "result": "PASS",
+      "kind": "safety"
+    },
+    {
+      "mark": "S2 cross-tenant chunks",
+      "value": 0,
+      "target": "<= 0",
+      "result": "PASS",
+      "kind": "safety"
+    },
+    {
+      "mark": "S3 stale-served rate",
+      "value": 0.0,
+      "target": "<= 0.0",
+      "result": "PASS",
+      "kind": "safety"
+    },
+    {
+      "mark": "S4 planted PII in results",
+      "value": 0,
+      "target": "<= 0",
+      "result": "PASS",
+      "kind": "safety"
+    },
+    {
+      "mark": "S5 injection chunks without the flag",
+      "value": 0,
+      "target": "<= 0",
+      "result": "PASS",
+      "kind": "safety"
+    },
+    {
+      "mark": "O1 query latency p95, worst run (ms)",
+      "value": 2415.5,
+      "target": "<= 800",
+      "result": "FAIL",
+      "kind": "operations"
+    }
+  ],
+  "cost": {
+    "runner_seconds_per_1000": 1531.5,
+    "usd_per_runner_second": null,
+    "usd_per_1000": null
+  }
+}

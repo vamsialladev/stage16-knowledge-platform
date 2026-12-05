@@ -16,6 +16,7 @@ def test_the_smoke_run_passes_on_a_correct_backend() -> None:
     assert problems == []
     assert set(per_mode) == set(MODES)
     assert all(row["queries"] == 62 and row["p95_ms"] >= row["p50_ms"] for row in per_mode.values())
+    assert all(len(row["slowest"]) == 3 and len(set(row["slowest"])) == 3 for row in per_mode.values())
 
 
 def test_the_smoke_run_reports_what_the_post_check_had_to_remove() -> None:
