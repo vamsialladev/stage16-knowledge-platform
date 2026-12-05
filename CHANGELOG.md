@@ -65,9 +65,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Committed results: the dev evaluation at rerank depth 20 (O1 FAIL, 1,274 ms) and a third sweep; the PR #10
   dev evaluation (seed-16 PII run); the PR #11 dev evaluation and fourth sweep with runner CPU and benchmark.
 - `scripts/bench_env.py`: every timed job records the runner's CPU and a fixed reranker benchmark (handoff A51).
+- O1 job (`scripts/o1_job.py`, CI job "O1 latency (sweep and verdict in one job)"; amendment A53, owner decision
+  7): `VACUUM ANALYZE` (`PgStore.vacuum_analyze`) and the CPU benchmark check before every timing, the depth sweep
+  and the verdict on one runner, INVALID-RUNNER marking with one re-run, worst valid run decides, CPU named with
+  every result. Seven planted bugs guard the check.
 
 ### Changed
 
+- The O1 verdict comes from the O1 job; the dev evaluation still times P and reports it as information (A53). The
+  O1 mark (p95 ≤ 800 ms) is unchanged, and every earlier O1 FAIL stays on record.
 - Rerank depth 30 → 20 (`config/platform.toml`), chosen on dev by the pre-declared rule (handoff A49).
 
 - The NER name model runs on tenant documents only; model-found names pass the same ordinary-word filter as the

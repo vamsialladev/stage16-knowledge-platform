@@ -1,4 +1,4 @@
-"""O1 query latency: the rerank-depth sweep and the verdict in ONE job, on one runner (amendment A53, 2026-12-05).
+"""O1 query latency: the rerank-depth sweep and the verdict in ONE job, on one runner (amendment A53, 2026-12-04).
 
     KP_DATABASE_URL=postgresql://...@localhost:5432/kp python scripts/o1_job.py
 
