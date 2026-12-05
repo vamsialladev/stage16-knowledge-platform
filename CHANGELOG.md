@@ -62,7 +62,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Committed results: `results/ops/` (O2, O3) and a second dev report with stage times.
 - Committed results: both rerank-depth sweeps (`results/tuning/`). Dev reports and sweeps list the missed queries;
   the sweep adds a no-rerank reference row on the same database.
-- Committed results: the dev evaluation at rerank depth 20 (O1 FAIL, 1,274 ms) and a third sweep.
+- Committed results: the dev evaluation at rerank depth 20 (O1 FAIL, 1,274 ms) and a third sweep; the PR #10
+  dev evaluation (seed-16 PII run); the PR #11 dev evaluation and fourth sweep with runner CPU and benchmark.
 - `scripts/bench_env.py`: every timed job records the runner's CPU and a fixed reranker benchmark (handoff A51).
 
 ### Changed
@@ -85,3 +86,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The keyword query is planned for each call (`prepare=False`); psycopg's automatic preparation after five runs can
   leave Postgres on one generic plan for every principal. A Postgres test and a planted bug guard each fix
   (42 planted bugs in all). The Search job times the keyword call both ways.
+- PII: names between a contact verb and their own phone number or address, and names that open a sentence before
+  "said", are now redacted (tuned on generated seed 17 only; handoff A50). Three planted bugs guard the rules
+  (45 in all).

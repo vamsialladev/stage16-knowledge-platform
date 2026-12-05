@@ -118,6 +118,30 @@ tests = ["tests/test_kp_pii.py", "tests/test_kp_pipeline.py"]
 
 [[mutation]]
 guard = "PII redaction"
+bug = "names between a contact verb and their own number or address are skipped"
+file = "src/kplatform/pii.py"
+find = "    candidates += list(NAME_TO_CONTACT.finditer(text))\n"
+replace = ""
+tests = ["tests/test_kp_pii.py"]
+
+[[mutation]]
+guard = "PII redaction"
+bug = "a name opening a sentence before 'said' is skipped"
+file = "src/kplatform/pii.py"
+find = "    candidates += list(NAME_SAID.finditer(text))\n"
+replace = ""
+tests = ["tests/test_kp_pii.py"]
+
+[[mutation]]
+guard = "PII redaction"
+bug = "a contact-verb name is taken without a number or address after it"
+file = "src/kplatform/pii.py"
+find = '''    rf"(?=(?:{PHONE.pattern})|{EMAIL.pattern})"'''
+replace = '''    rf"(?=\S)"'''
+tests = ["tests/test_kp_pii.py"]
+
+[[mutation]]
+guard = "PII redaction"
 bug = "a found name's lone first name left in place"
 file = "src/kplatform/pii.py"
 find = "spans += _name_parts(text, spread)"
