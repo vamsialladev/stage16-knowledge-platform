@@ -129,3 +129,18 @@ def test_the_keyword_plan_is_explained_without_document_text(loaded: tuple[Any, 
     plan = store.explain_keyword(["pool", "hour"], who, depth=50, k1=1.2, b=0.75)
     assert "chunk_terms" in plan and "Execution Time" in plan
     assert not any(c.row.text[:40] in plan for c in memory.chunks if len(c.row.text) >= 40)
+
+
+def test_the_keyword_query_is_planned_per_call_never_server_prepared(
+    loaded: tuple[Any, MemoryIndex, HashEmbedder],
+) -> None:
+    """psycopg prepares a statement after five runs; Postgres may then use a generic plan for every principal."""
+    store, _, _ = loaded
+    who = Principal("tenant-a", "beach-resort", "staff")
+    for _ in range(8):
+        store.keyword(["pool", "hour"], who, depth=50, k1=1.2, b=0.75)
+    with store.conn.cursor() as cur:
+        cur.execute("SELECT count(*) FROM pg_prepared_statements WHERE statement LIKE '%permitted%'")
+        prepared = cur.fetchone()[0]
+    store.conn.commit()
+    assert prepared == 0

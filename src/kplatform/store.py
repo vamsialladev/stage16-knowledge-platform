@@ -249,13 +249,23 @@ class PgStore:
     # ----- search.Backend -----
 
     def keyword(
-        self, terms: list[str] | tuple[str, ...], who: Principal, *, depth: int, k1: float, b: float
+        self,
+        terms: list[str] | tuple[str, ...],
+        who: Principal,
+        *,
+        depth: int,
+        k1: float,
+        b: float,
+        prepare: bool | None = False,
     ) -> list[tuple[int, float]]:
+        """BM25 over the permitted chunks. Planned on every call (``prepare=False``): psycopg's default prepares a
+        statement after five runs, and Postgres may then reuse one generic plan made without the query's terms or
+        principal (``prepare=None`` restores that, for the comparison in ``scripts/search_smoke.py``)."""
         if not terms:
             return []
         params = {**access.sql_params(who), "terms": list(terms), "k1": float(k1), "b": float(b), "depth": depth}
         with self.conn.cursor() as cur:
-            cur.execute(KEYWORD_SQL, params)
+            cur.execute(KEYWORD_SQL, params, prepare=prepare)
             rows = cur.fetchall()
         self.conn.commit()
         return [(int(cid), float(score)) for cid, score in rows]

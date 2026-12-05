@@ -183,7 +183,9 @@ class Searcher:
                 texts = [rows[cid].embed_text() for cid in candidates]
                 scores = dict(zip(candidates, self.reranker.score(query, texts), strict=True))
             fused_pos = {cid: pos for pos, cid in enumerate(fused)}
-            order = sorted(candidates, key=lambda cid: (-scores[cid], fused_pos[cid]))
+            # The reranked head, then the rest in fused order: a caller asking for more than rerank_depth results
+            # still gets them (before, the tail was dropped; found in the rerank-depth sweep).
+            order = sorted(candidates, key=lambda cid: (-scores[cid], fused_pos[cid])) + fused[len(candidates) :]
         else:
             order = list(fused)
 
