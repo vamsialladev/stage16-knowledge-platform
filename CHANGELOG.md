@@ -69,6 +69,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   7): `VACUUM ANALYZE` (`PgStore.vacuum_analyze`) and the CPU benchmark check before every timing, the depth sweep
   and the verdict on one runner, INVALID-RUNNER marking with one re-run, worst valid run decides, CPU named with
   every result. Seven planted bugs guard the check.
+- Dev regression gate (`scripts/dev_gate.py`, a CI step after the dev evaluation; handoff A52): safety counts 0, no
+  answerable query lost against the committed baseline, recall@5 not below the baseline's CI low. Three planted
+  bugs guard it (55 in all).
 
 ### Changed
 
