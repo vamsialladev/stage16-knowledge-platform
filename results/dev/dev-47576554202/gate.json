@@ -1,0 +1,26 @@
+{
+  "baseline": "47436415264",
+  "report": "47576554202",
+  "recall_at_5": 0.9038,
+  "baseline_recall_at_5": 0.9231,
+  "floor": 0.8462,
+  "lost": [],
+  "waived": {
+    "d29": {
+      "decision": "owner decision 9 (2026-12-05)",
+      "evidence": "O1 verdict run: attempt 3, Actions run 47520292589, Intel Xeon 6975P-C, worst valid p95 714.5 ms at rerank depth 15, picked by the A47 rule (verification log 32)",
+      "cost": "recall@5 0.923 -> 0.904 (d29, a property query)"
+    }
+  },
+  "gained": [],
+  "safety": {
+    "permission_leak_queries": 0,
+    "stale_served_queries": 0,
+    "cross_tenant_chunks": 0,
+    "raw_pii_values": 0,
+    "injection_unflagged": 0,
+    "removed_by_post_check": 0
+  },
+  "failures": [],
+  "result": "PASS"
+}
