@@ -150,6 +150,8 @@ jobs:
         run: |
           python scripts/pii_eval.py 2>&1 | tee pii-rules.txt
           python scripts/pii_eval.py --ner 2>&1 | tee pii-ner.txt
+      - name: The tuning set (seed 17, never the scored seed 16; handoff A31), misses shown
+        run: python scripts/pii_eval.py --ner --seed 17 2>&1 | tee pii-ner-seed17.txt
       - name: Load everything into Postgres + pgvector; one current version per family, as the oracle says
         run: python scripts/load_corpus.py --ner 2>&1 | tee load-corpus.txt
       - uses: actions/upload-artifact@v7
