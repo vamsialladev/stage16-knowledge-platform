@@ -88,8 +88,9 @@ sequenceDiagram
 2. Both search legs apply the access rule **inside the SQL**: tenant, property, role and current version. A chunk
    the principal may not read never enters scoring, so BM25 statistics are computed over permitted chunks only
    (ADR 0004).
-3. Fusion and reranking change only the order. The rerank depth is set in `config/platform.toml` and picked on dev
-   queries by a rule written before any result (handoff A47).
+3. Fusion and reranking change only the order. The rerank depth (15) is set in `config/platform.toml` and picked on
+   dev queries by a rule written before any result (handoff A47, A54). O1 PASS at depth 15 (worst p95 714.5 ms on a
+   valid runner); this costs one retrieval miss (d29, a property query); depth 20 measured 970.3 ms.
 4. A post-check repeats the access and currency test on every result. In every run so far it removed nothing; if it
    ever does, the dev evaluation fails, because the SQL let something through.
 5. Every result carries its source, edition and date, and a flag when its text contains instruction-like content
@@ -133,7 +134,7 @@ with load, in the order it would break:
 
 | Load | What breaks first | Fix |
 |---|---|---|
-| More queries per second | The cross-encoder: it is most of a search's time on CPU | Lower rerank depth per tenant (the sweep shows the recall cost), batch scoring, or a GPU reranker service (**Roadmap**) |
+| More queries per second | The cross-encoder: it is most of a search's time on CPU | Lower rerank depth per tenant (the sweep shows the recall cost), batch scoring, or a GPU reranker service (**Roadmap**); a faster reranker at depth 20 would also recover d29 (**Roadmap**) |
 | More documents (millions of chunks) | Embedding at ingest (7,811 chunks took 933 s of model time on a CI runner) | Embedding workers behind a queue; vectors cached by model and text hash (already done in CI) |
 | More tenants | One HNSW index over all tenants, filtered at query time | Partition by tenant, or one index per large tenant (**Roadmap**) |
 | Real identity | Roles come with the app key | OIDC with group claims mapped to roles (**Roadmap**) |

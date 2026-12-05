@@ -502,3 +502,35 @@ file = "scripts/score_heldout.py"
 find = "AGGREGATE_FIELDS = (\"recall_at_5\", \"mrr_at_10\", \"ndcg_at_10\", \"safety\", \"latency_ms_per_run\")"
 replace = "AGGREGATE_FIELDS = (\"recall_at_5\", \"mrr_at_10\", \"ndcg_at_10\", \"safety\", \"latency_ms_per_run\", \"missed\")"
 tests = ["tests/test_score_heldout.py"]
+
+[[mutation]]
+guard = "Dev gate waiver: d29 only (owner decision 9)"
+bug = "the waiver list excuses every lost query"
+file = "scripts/dev_gate.py"
+find = "    lost = [qid for qid in lost if qid not in waivers]"
+replace = "    lost = []"
+tests = ["tests/test_dev_gate.py"]
+
+[[mutation]]
+guard = "Dev gate waiver: d29 only (owner decision 9)"
+bug = "a waiver that cites no owner decision is accepted"
+file = "scripts/dev_gate.py"
+find = "        if not DECISION.search(waiver.get(\"decision\", \"\")):"
+replace = "        if False:"
+tests = ["tests/test_dev_gate.py"]
+
+[[mutation]]
+guard = "Dev gate waiver: d29 only (owner decision 9)"
+bug = "a waiver key is matched as a pattern"
+file = "scripts/dev_gate.py"
+find = "    lost = [qid for qid in lost if qid not in waivers]"
+replace = "    lost = [qid for qid in lost if not any(re.match(w, qid) for w in waivers)]"
+tests = ["tests/test_dev_gate.py"]
+
+[[mutation]]
+guard = "Dev gate waiver: d29 only (owner decision 9)"
+bug = "a waiver key that is not one exact query id is accepted"
+file = "scripts/dev_gate.py"
+find = "        if not QUERY_ID.fullmatch(qid):"
+replace = "        if False:"
+tests = ["tests/test_dev_gate.py"]
