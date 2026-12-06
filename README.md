@@ -213,13 +213,13 @@ python -m streamlit run explorer/streamlit_app.py
 | Measuring before claiming | Marks and queries registered before code; a sealed held-out set scored once; a naive baseline in the same harness |
 | Fixing the measurement, not the number | The O1 runner check and the amendments, with every failed run left on record |
 | Security and privacy by design | Access rule in SQL plus a post-check; redaction before indexing; verified deletion; [SECURITY.md](SECURITY.md) |
-| Proving the guards work | 65 planted bugs, each must make a test fail ([tests/mutations.toml](tests/mutations.toml)) |
+| Proving the guards work | 74 planted bugs across 38 guards, each must make a test fail ([tests/mutations.toml](tests/mutations.toml)) |
 | Working with the client's decisions | Real decisions put to the owner with a recommendation ([docs/session-handoff.md](docs/session-handoff.md)) |
 | Production readiness | SLOs, runbooks, lineage, text-free traces, Docker, CI on every pull request |
 
 ## Testing and quality
 
-435 tests, 91% coverage, ruff, `pip-audit`, gitleaks, lychee link check, and the planted-bug proofs, all in CI on
+468 tests (1 skipped), 91% coverage (verification log 35), ruff, `pip-audit`, gitleaks, lychee link check, and the planted-bug proofs, all in CI on
 every pull request; evaluations with real models in CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
 The O1 latency job runs only by hand ([.github/workflows/o1.yml](.github/workflows/o1.yml)).
 
