@@ -113,6 +113,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The Explorer cached the verification log for the life of the server process, so after a redeploy that added a
+  log row (Streamlit Cloud updates a running app in place) a new figure failed with "verification log has no row".
+  Found on the local server after the row-35 change. Files are now cached only while their change time and size are
+  unchanged; a test and a planted bug guard it (75 in all).
 - Runbooks named features that are not built: the leak runbook's per-tenant serving switch and the deletion
   runbook's per-document check are now marked Roadmap, with what to do until then; the Explorer is Phase 3.
 - The folder watcher now embeds new chunks and clears the search caches after every poll (`Platform.sync`,

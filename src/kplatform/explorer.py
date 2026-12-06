@@ -81,9 +81,20 @@ def tokens(text: str) -> set[str]:
     return {token.rstrip("%").replace(",", "") for token in NUMBER.findall(text)}
 
 
+def current_text(path: Path) -> str:
+    """A file's text, cached only while the file is unchanged: a server that stays up across a redeploy (Streamlit
+    Cloud updates in place) must not check new figures against an old log."""
+    stat = path.stat()
+    return _read(str(path), stat.st_mtime_ns, stat.st_size)
+
+
 @cache
+def _read(path: str, mtime_ns: int, size: int) -> str:
+    return Path(path).read_text(encoding="utf-8")
+
+
 def _text(source: str) -> str:
-    return (ROOT / source).read_text(encoding="utf-8")
+    return current_text(ROOT / source)
 
 
 def plain(text: str) -> str:
