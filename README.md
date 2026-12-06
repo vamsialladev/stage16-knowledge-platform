@@ -185,6 +185,13 @@ python scripts/load_corpus.py
 macOS or Linux: the same commands with `source .venv/bin/activate` and `cp .env.example .env`. The full corpus
 and every evaluation run in GitHub Actions (about 15 minutes of model time to embed 7,811 chunks on CPU).
 
+The Explorer (stored results from real runs; no database, model or key):
+
+```powershell
+pip install -r explorer/requirements.txt
+python -m streamlit run explorer/streamlit_app.py
+```
+
 ## Limitations and roadmap
 
 - **Recall cost of depth 15:** one more miss, d29. Roadmap: recover it with a faster reranker at depth 20.
@@ -195,7 +202,9 @@ and every evaluation run in GitHub Actions (about 15 minutes of model time to em
   written by someone else is next.
 - **"Newest edition wins"** (ADR 0006): some health departments adopt Food Code editions late; a per-tenant edition
   pin is Roadmap.
-- **No Explorer app or answer mode yet** (Phase 3; the answer mode stays off until its $2 run is approved).
+- **The Explorer shows stored results, not live search** ([ADR 0017](docs/adr/0017-explorer-from-stored-results.md)).
+  A live-search Explorer from a hash-checked index snapshot is Roadmap; the answer mode stays off until its $2 run
+  is approved.
 
 ## Skills demonstrated
 
@@ -222,7 +231,8 @@ The O1 latency job runs only by hand ([.github/workflows/o1.yml](.github/workflo
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Diagrams, components, scaling path |
 | [SECURITY.md](SECURITY.md), [docs/threat-model.md](docs/threat-model.md) | Risks, guards and proofs; OWASP LLM Top 10 |
 | [docs/DECISION_MEMO.md](docs/DECISION_MEMO.md) | Should the group adopt it, and on what terms |
-| [docs/adr/](docs/adr/) | 16 architecture decisions |
+| [docs/adr/](docs/adr/) | 17 architecture decisions |
+| [explorer/figures.toml](explorer/figures.toml) | Every figure the Explorer shows, with its log row, run and stored file |
 | [docs/session-handoff.md](docs/session-handoff.md) | Owner decisions and every routine choice |
 | [docs/verification-log.md](docs/verification-log.md) | Every run behind every number |
 | [docs/datasets.md](docs/datasets.md), [docs/governance.md](docs/governance.md) | Data cards and licences; NIST AI RMF, ISO/IEC 42001, GDPR |

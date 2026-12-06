@@ -8,9 +8,7 @@
 | # | Decision | Recommended answer | Why it is yours |
 |---|---|---|---|
 | 2 | **Pass marks** in `eval/marks.toml` (merged before any code): recall@5 ≥ 0.75 on dev; at least +10 points over the naive baseline with the paired 95% CI above zero; leaks, stale results, PII in results, unflagged injections, deletion canary hits and text on spans all 0; PII recall ≥ 0.95; query p95 ≤ 800 ms; freshness p95 ≤ 5 min | Accept as registered. A missed mark is reported as FAIL, never moved | They define "pass" |
-| 3 | **Explorer hosting.** Streamlit Community Cloud from a hash-checked index snapshot (about 5–8 MB) that CI builds and commits by pull request | Yes, as in Stages 1–3. You click deploy; I give the steps | A new public app |
 | 4 | **"Answer with Claude" in the Explorer** and **live run L1** (answer-level checks, $2.00 cap) | Leave both off until Phase 2 results are in; then L1 first | Spend and a key you set |
-| 5 | **The site case study and card** | I prepare them as a pull request on my own branch of the site repository (merged with `main` first, never force-pushed); you approve the merge | Publishing |
 | 6 | **"Newest edition wins."** Many health departments adopt Food Code editions years late; the platform serves the newest edition only (ADR 0006) | Accept for this stage and state the limit in the README; a per-tenant edition pin is Roadmap | It changes which answer a kitchen gets |
 ## Answered by the owner
 
@@ -21,6 +19,20 @@
 | — | Merges | Merge #11 and #12 once every check passes (no force-push, no admin override). Spend unchanged: $2 L1 cap, everything else $0 |
 | 8 | No valid O1 run after A53's one re-run (log 31: two AMD EPYC 7763 runners, 194.7 and 198.9 ms) | **Approved (2026-12-05): up to 4 more O1 attempts, 6 in all**, under the rules in amendment A53.1 below. Merge #13 once every check except O1 is green and the O1 result is recorded under A53.1 rules 2–3 (no admin override, no force-push). The two merge commits without trailers (`0037a67`, `37b659e`) stay as they are. After the freeze (commit hash recorded): the held-out set once in the private repository, hashes and scores only, no tuning afterwards; then the M4 drafts. Spend unchanged |
 | 9 | The A47 rule picked depth 15 in the first valid O1 run, and the A52 gate would fail on d29 (log 32) | **Approved (2026-12-05): depth 15, and d29 as ONE named waiver in the dev gate** (amendment A54 below). Before freezing, measure the dev marks at depth 15 (Q1, H1, H2, S1–S5); if any fails, stop and ask, do not freeze. Then freeze (config and commit hash in this handoff, merged through a pull request), run the held-out set once in the private repository with `--commit`, publish only the set hash, the frozen-config hash and the scores; no tuning afterwards. Stop and ask if private Actions minutes would pass 1,900. Then the M4 drafts (memo, README, VIDEO_SCRIPT) |
+
+| 3, 5 | Phase 3: Explorer hosting, the site case study and card (owner's Phase 3 brief) | **Approved (2026-12-06): publishing once every check passes.** The Explorer on Streamlit Community Cloud ($0) is built only from stored results of the real runs (dev, O1 attempts 1–3, held-out scores and hashes), every figure with a Source button quoting its file and log row, labelled "stored results from real runs" with run ids and dates; no sealed held-out items, no secrets, no live model calls; tests and planted bugs (a figure without a source fails; a sealed item in the app data fails). Public snapshot exported from the private store through a pull request, gitleaks clean, only hashes for sealed data; CI-heavy work in the public repository; stop and ask if private Actions minutes would pass 1,900. Video re-scripted over the Explorer with video-kit at `2691182` or later (−16 LUFS ±1, ≤ −1.0 dBTP, captions, labelled AI-narrated), stating both sides of O1. Case study in the Stage 9–13 format with Live links, Lighthouse in CI, merged once every check passes. Three résumé bullets in `docs/RESUME-BULLETS.md`. Every claim checked against the repository before merge. Local branches `m3-depth15` and `m4-docs` stay; nothing deleted. Spend unchanged |
+
+### Decided while owner away (Phase 3)
+
+- **What "public snapshot" means here.** This repository has been public from the start; the only private data is
+  the sealed held-out set in the store repository. So the snapshot is what leaves the store: the held-out summary
+  (aggregates and hashes, merged by pull request #17) and the Explorer's data built on it. Guards on both sides: the
+  Explorer's `snapshot_problems()` in public CI (no held-out ids, sealed sources or per-query files), and
+  `scripts/check_public.py` in the store (store pull request #2, `a41df42`), which searches every public commit for
+  each sealed question's text; run 2026-12-06: 0 places in 75 commits.
+- **The Explorer replaces ADR 0015's live search** with stored results (ADR 0017), as the brief asks; live search
+  from a snapshot is Roadmap.
+- **Every figure needs a log row**, even where a stored file holds the number, so each figure carries a run and a date.
 
 ### Frozen configuration (2026-12-05, before the held-out run)
 

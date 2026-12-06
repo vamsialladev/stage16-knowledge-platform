@@ -19,5 +19,6 @@ then it says what will show whether the decision was right. Records are never re
 | [0012](0012-planted-bug-proofs.md) | Every guard has a planted bug that a test must catch | Accepted |
 | [0013](0013-open-models-on-cpu.md) | bge-small embeddings and a MiniLM cross-encoder through FastEmbed (ONNX, CPU) | Accepted |
 | [0014](0014-hybrid-retrieval-and-chunking.md) | Structure-aware chunks; BM25 + vector with reciprocal rank fusion; rerank the top 30 | Accepted |
-| [0015](0015-explorer-and-answer-mode.md) | Explorer on a free host from a hash-checked snapshot; answer mode off by default, $0.25/day cap | Accepted |
+| [0015](0015-explorer-and-answer-mode.md) | Explorer on a free host from a hash-checked snapshot; answer mode off by default, $0.25/day cap | Live search superseded by 0017; answer mode still off |
 | [0016](0016-lineage-events.md) | OpenLineage-style run events for ingest, re-index and deletion | Accepted |
+| [0017](0017-explorer-from-stored-results.md) | The Explorer shows stored results from real runs, each with its log row, run and file; no live search | Accepted |
