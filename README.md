@@ -10,6 +10,11 @@ version, with personal data removed before anything is indexed.**
 > customers or savings.
 
 <!-- DEMO-VIDEO -->
+<!-- AI-NARRATED-DEMO:START -->
+<a href="docs/video/demo-ai-voice.mp4"><img src="docs/video/demo-ai-voice.jpg" alt="Demo video, AI-narrated: the Stage 16 Knowledge Platform Explorer showing the sealed held-out results against the naive index, a Source popover quoting the verification-log row, the dev set, the latency runner check and the rerank-depth trade-off, and the operations and privacy figures" width="720"></a>
+
+**Demo video (1:29, AI-narrated):** [watch the MP4](docs/video/demo-ai-voice.mp4) · captions burned in ([text](docs/video/demo-ai-voice.srt)). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
+<!-- AI-NARRATED-DEMO:END -->
 
 ## At a glance
 
@@ -213,14 +218,14 @@ python -m streamlit run explorer/streamlit_app.py
 | Measuring before claiming | Marks and queries registered before code; a sealed held-out set scored once; a naive baseline in the same harness |
 | Fixing the measurement, not the number | The O1 runner check and the amendments, with every failed run left on record |
 | Security and privacy by design | Access rule in SQL plus a post-check; redaction before indexing; verified deletion; [SECURITY.md](SECURITY.md) |
-| Proving the guards work | 74 planted bugs across 38 guards, each must make a test fail ([tests/mutations.toml](tests/mutations.toml)) |
+| Proving the guards work | 75 planted bugs across 39 guards, each must make a test fail ([tests/mutations.toml](tests/mutations.toml)) |
 | Working with the client's decisions | Real decisions put to the owner with a recommendation ([docs/session-handoff.md](docs/session-handoff.md)) |
 | Production readiness | SLOs, runbooks, lineage, text-free traces, Docker, CI on every pull request |
 
 ## Testing and quality
 
-468 tests (1 skipped), 91% coverage (verification log 35), ruff, `pip-audit`, gitleaks, lychee link check, and the planted-bug proofs, all in CI on
-every pull request; evaluations with real models in CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+469 tests (1 skipped), 91% coverage (verification log 37), ruff, `pip-audit`, gitleaks, lychee link check, and
+the planted-bug proofs, all in CI on every pull request; evaluations with real models in CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
 The O1 latency job runs only by hand ([.github/workflows/o1.yml](.github/workflows/o1.yml)).
 
 ## Documentation
