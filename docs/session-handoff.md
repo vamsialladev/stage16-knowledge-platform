@@ -187,8 +187,10 @@ SECURITY from #13). **Phase 3 approved (2026-12-06).** Store PR #2 merged (`a41d
 public history, 0 places in 75 commits (log 36). PR #18 merged (`b38c7d4`): the Explorer from stored results,
 468 tests, 91% coverage, planted bugs 74 of 74 (log 35). Phase 3 results PR #19: log rows 35–37, résumé bullets,
 the video script over the Explorer, and a fix found on the local server (the Explorer cached the log for the life
-of the process; now re-read when it changes: 469 tests, planted bugs 75 of 75, log 37). Next: the owner deploys the Explorer on Streamlit Community Cloud; then the video,
-the site case study, and the live links here. Spend $0.
+of the process; now re-read when it changes: 469 tests, planted bugs 75 of 75, log 37); merged (`bcea959`). **The
+owner deployed the Explorer on Streamlit Community Cloud (2026-12-06); live and checked (log 38).** Site PR #53
+merged (`6effd42`): the case study, card and AI-narrated video on vamsialla.com. The live links are in the README.
+Spend $0.
 
 ## Where everything is
 

@@ -113,6 +113,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- README: "Try it live" link to the deployed Explorer and the case study; the link check reads Community Cloud's
+  status API for the Explorer, which answers an anonymous checker at the root with a sign-in redirect (log 38).
 - The Explorer cached the verification log for the life of the server process, so after a redeploy that added a
   log row (Streamlit Cloud updates a running app in place) a new figure failed with "verification log has no row".
   Found on the local server after the row-35 change. Files are now cached only while their change time and size are
