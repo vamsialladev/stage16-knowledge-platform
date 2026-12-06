@@ -16,5 +16,5 @@
   [31, 32].
 - Built privacy and deletion controls with proof: personal data redacted before indexing (rules plus a spaCy NER
   model; 96.5% recall on generated synthetic records against a 95% mark) [29], a "forget" verified with a canary
-  across every table, trace span and log line (0 hits in 3 runs) [24], and 74 planted bugs, each caught by a
-  failing test [35]; built a read-only results explorer in which every figure quotes its log row and run.
+  across every table, trace span and log line (0 hits in 3 runs) [24], and 75 planted bugs, each caught by a
+  failing test [37]; built a read-only results explorer in which every figure quotes its log row and run.

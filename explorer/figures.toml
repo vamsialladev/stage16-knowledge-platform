@@ -610,14 +610,14 @@ id = "ops-planted-bugs"
 group = "ops"
 section = "Guards and cost"
 label = "Planted bugs that made a test fail"
-value = "74 of 74"
+value = "75 of 75"
 verdict = "PASS"
 mark = "100%"
 mark_field = "guards.planted_bugs_caught_min"
-row = 35
-run = "47657703353"
-quote = "Planted bugs caught: 74 of 74, across 38 guards"
-note = "Nine of the planted bugs are in this Explorer's own checks."
+row = 37
+run = "47662141103"
+quote = "Planted bugs caught: 75 of 75, across 39 guards"
+note = "Ten of the planted bugs are in this Explorer's own checks."
 
 [[figure]]
 id = "ops-cost"
