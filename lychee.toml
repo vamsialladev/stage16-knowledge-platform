@@ -11,6 +11,13 @@ exclude = [
     '^http://localhost',
     '^http://127\.0\.0\.1',
 ]
+# Streamlit Community Cloud answers an anonymous checker at an app's root with 303 to its sign-in page (checked
+# 2026-12-06, log 38), while a browser gets the app. Nothing is excluded: the Explorer's root link is checked at
+# Community Cloud's status API for the app, which answers 200 while the app exists, awake or asleep, and 404 for an
+# app that does not exist, so a deleted app still fails this job (the Stage 12 pattern).
+remap = [
+    '^https://stage16-knowledge-explorer\.streamlit\.app/?$ https://stage16-knowledge-explorer.streamlit.app/api/v2/app/status',
+]
 exclude_path = ["results"]
 max_retries = 2
 timeout = 20

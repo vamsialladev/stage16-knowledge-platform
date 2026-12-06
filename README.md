@@ -16,6 +16,10 @@ version, with personal data removed before anything is indexed.**
 **Demo video (1:29, AI-narrated):** [watch the MP4](docs/video/demo-ai-voice.mp4) · captions burned in ([text](docs/video/demo-ai-voice.srt)). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
 <!-- AI-NARRATED-DEMO:END -->
 
+**Try it live:** [the Results Explorer](https://stage16-knowledge-explorer.streamlit.app/) (stored results from real
+runs; every figure has a Source button with its log row and run; free hosting: may take ~30 s to wake) ·
+[case study](https://vamsialla.com/projects/knowledge-platform.html)
+
 ## At a glance
 
 | | |
@@ -190,7 +194,8 @@ python scripts/load_corpus.py
 macOS or Linux: the same commands with `source .venv/bin/activate` and `cp .env.example .env`. The full corpus
 and every evaluation run in GitHub Actions (about 15 minutes of model time to embed 7,811 chunks on CPU).
 
-The Explorer (stored results from real runs; no database, model or key):
+The Explorer (stored results from real runs; no database, model or key; live at
+https://stage16-knowledge-explorer.streamlit.app/):
 
 ```powershell
 pip install -r explorer/requirements.txt
