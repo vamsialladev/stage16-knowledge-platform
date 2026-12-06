@@ -610,3 +610,11 @@ file = "src/kplatform/explorer.py"
 find = '''            if FORBIDDEN_SOURCE.search(f.file.replace("\\", "/")) or not (ROOT / f.file).is_file():'''
 replace = '''            if not (ROOT / f.file).is_file():'''
 tests = ["tests/test_explorer.py"]
+
+[[mutation]]
+guard = "Explorer: figures are checked against the current log"
+bug = "a log read before a redeploy stays cached after it"
+file = "src/kplatform/explorer.py"
+find = "    return _read(str(path), stat.st_mtime_ns, stat.st_size)"
+replace = "    return _read(str(path), 0, 0)"
+tests = ["tests/test_explorer.py"]

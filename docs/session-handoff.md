@@ -183,7 +183,12 @@ PR #15 merged (`8d605ec`): **every dev mark measured at depth 15 PASS (log 33)**
 `d6926fa9…` at `8d605ec`. PR #16 merged (`3132fac`). **Held-out set scored
 once (log 34): every registered mark PASS** (Q1 0.879, H1 +0.182 with CI low +0.061, H2 +0.2, S1–S5 all 0); only
 the summary and hashes are published. M4 drafts: README, DECISION_MEMO, VIDEO_SCRIPT (with ARCHITECTURE and
-SECURITY from #13). Next: Phase 3 (Explorer, video, site, RESUME_BULLETS) after the owner's go. Spend $0.
+SECURITY from #13). **Phase 3 approved (2026-12-06).** Store PR #2 merged (`a41df42`): sealed question text in the
+public history, 0 places in 75 commits (log 36). PR #18 merged (`b38c7d4`): the Explorer from stored results,
+468 tests, 91% coverage, planted bugs 74 of 74 (log 35). Phase 3 results PR #19: log rows 35–37, résumé bullets,
+the video script over the Explorer, and a fix found on the local server (the Explorer cached the log for the life
+of the process; now re-read when it changes: 469 tests, planted bugs 75 of 75, log 37). Next: the owner deploys the Explorer on Streamlit Community Cloud; then the video,
+the site case study, and the live links here. Spend $0.
 
 ## Where everything is
 

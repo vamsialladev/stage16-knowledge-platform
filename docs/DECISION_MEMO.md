@@ -18,7 +18,7 @@ with the go / no-go marks below. Keep the other apps on their own search until t
    [summary](../results/heldout/heldout-47583405451/summary.json)).
 2. **It also finds more.** Recall@5 0.879 against 0.697 on the held-out set (+0.182, 95% CI +0.061 to +0.333), and
    0.904 against 0.673 on dev.
-3. **The guards are proven, not assumed.** 65 planted bugs, each of which must make a test fail; deletion checked
+3. **The guards are proven, not assumed.** 75 planted bugs, each of which must make a test fail (75 of 75 caught); deletion checked
    with canaries over every store, log and trace (0 hits in 3 runs).
 4. **It costs no API money.** Open models on CPU; about 540 runner-seconds of compute per 1,000 searches on a
    4-CPU CI runner.

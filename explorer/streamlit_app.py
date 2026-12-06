@@ -35,8 +35,8 @@ COLOURS = {
 # The headline figures, with a short label that fits a metric; the full label is in the help and the Source.
 OVERVIEW = {
     "h-q1": "Held-out recall@5",
-    "h-safety": "Held-out leaks and stale results",
-    "h-b0-leak": "Naive index: questions with a leak",
+    "h-safety": "Leaks and stale results",
+    "h-b0-leak": "Naive index: leaks",
     "o1-verdict": "Search p95 (O1)",
 }
 GROUP_NAMES = {"dev": "Dev set", "o1": "O1 latency", "heldout": "Held-out", "ops": "Operations and privacy"}
@@ -81,7 +81,10 @@ def overview_tab(figures: list[rx.Figure]) -> None:
     for column, (figure_id, short) in zip(columns, OVERVIEW.items(), strict=True):
         figure = lookup[figure_id]
         with column:
-            st.metric(short, figure.value, help=figure.label + (f". Mark {figure.mark}." if figure.mark else "."))
+            # A metric cuts long values off, so it shows the headline and the rest goes in a caption.
+            head, _, rest = figure.value.partition(" (")
+            st.metric(short, head, help=figure.label + (f". Mark {figure.mark}." if figure.mark else "."))
+            st.caption(f"({rest}" if rest else " ")
             st.markdown(badge(figure.verdict))
             source_button(figure, f"overview-{figure.id}")
     verdict, cost, deep = lookup["o1-verdict"], lookup["o1-cost"], lookup["sweep-20"]

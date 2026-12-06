@@ -40,9 +40,9 @@ def tiny(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (tmp_path / "explorer" / "figures.toml").write_text('version = 1\n[[figure]]\nid = "a"\n', encoding="utf-8")
     (tmp_path / "explorer" / "streamlit_app.py").write_text("print('app')\n", encoding="utf-8")
     monkeypatch.setattr(rx, "ROOT", tmp_path)
-    rx._text.cache_clear()
+    rx._read.cache_clear()
     yield tmp_path
-    rx._text.cache_clear()
+    rx._read.cache_clear()
 
 
 def good() -> rx.Figure:
@@ -101,6 +101,15 @@ def test_every_number_the_app_writes_comes_from_a_figure() -> None:
     strings = [node.value for node in ast.walk(tree) if isinstance(node, ast.Constant) and isinstance(node.value, str)]
     stray = set().union(*(rx.tokens(text) for text in strings)) - allowed
     assert stray == set()
+
+
+def test_a_changed_file_is_read_again(tmp_path: Path) -> None:
+    # Streamlit Cloud updates a running server in place: a log cached before a push must not outlive the push.
+    log = tmp_path / "verification-log.md"
+    log.write_text("| 1 | old |\n", encoding="utf-8")
+    assert rx.current_text(log) == "| 1 | old |\n"
+    log.write_text("| 1 | old |\n| 2 | new |\n", encoding="utf-8")
+    assert "| 2 | new |" in rx.current_text(log)
 
 
 def test_the_app_reads_no_key_and_opens_no_connection() -> None:

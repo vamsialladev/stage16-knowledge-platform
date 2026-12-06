@@ -1,0 +1,83 @@
+1
+00:00:03,000 --> 00:00:07,544
+Every AI app at this hotel group searched its own copy of the
+documents.
+
+2
+00:00:08,394 --> 00:00:10,954
+So I built one search platform for all of them.
+
+3
+00:00:11,804 --> 00:00:16,220
+The hotel group is simulated; these are stored results from real runs.
+
+4
+00:00:16,828 --> 00:00:22,183
+The real test: forty sealed questions, written before any search code
+and scored once.
+
+5
+00:00:23,033 --> 00:00:27,491
+Recall at five was eighty-eight percent; the naive index got seventy.
+
+6
+00:00:28,341 --> 00:00:29,877
+The platform leaked nothing;
+
+7
+00:00:30,727 --> 00:00:32,861
+the naive index leaked on sixteen.
+
+8
+00:00:34,985 --> 00:00:39,038
+Every figure has a Source button that quotes its log row word for
+word.
+
+9
+00:00:40,441 --> 00:00:42,745
+The dev set agreed: ninety percent,
+
+10
+00:00:43,363 --> 00:00:46,008
+against sixty-seven for the naive index.
+
+11
+00:00:46,613 --> 00:00:47,850
+Speed was harder.
+
+12
+00:00:48,700 --> 00:00:50,962
+The latency job checks the runner first,
+
+13
+00:00:51,812 --> 00:00:55,225
+and two slow runners were refused before a fair one came up.
+
+14
+00:00:55,848 --> 00:01:02,696
+There, rerank depth fifteen passed: seven hundred and fourteen point
+five milliseconds, against eight hundred.
+
+15
+00:01:03,546 --> 00:01:06,853
+It costs one property question that depth twenty finds.
+
+16
+00:01:08,257 --> 00:01:12,310
+The held-out job's p95, about two point seven seconds,
+
+17
+00:01:13,160 --> 00:01:15,550
+came from a slow runner: not a verdict.
+
+18
+00:01:16,963 --> 00:01:20,206
+Deleting a document left zero traces in three runs,
+
+19
+00:01:21,056 --> 00:01:24,213
+and seventy-five planted bugs each made a test fail.
+
+20
+00:01:25,623 --> 00:01:28,823
+Every figure, its source, and the code are linked below.
