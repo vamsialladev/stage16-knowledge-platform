@@ -86,6 +86,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Held-out result (verification log 34): the 40 sealed queries scored once in the private repository on the frozen
   configuration; every registered mark passed (Q1 0.879, H1 +0.182 with paired CI low +0.061, H2 +0.2, S1–S5 all
   0). Only the aggregate summary is published (`results/heldout/heldout-47583405451/summary.json`).
+- Knowledge Platform Explorer (`explorer/`, ADR 0017): a read-only Streamlit app over stored results of real runs
+  (dev, O1 attempts 1–3, held-out scores and hashes, operations and privacy), 46 figures, each with a Source button
+  quoting its verification-log row, run, date and stored file. `kplatform.explorer` checks every figure against its
+  source and the registered marks, and checks that no sealed held-out item is in the app's data; nine planted bugs
+  guard it (74 in all). The private store gained `scripts/check_public.py`, which searches every public commit for
+  sealed question text (0 found, 2026-12-06).
 - `README.md` rewritten around the measured results; `docs/DECISION_MEMO.md` (pilot recommendation, costs, go /
   no-go marks); `docs/VIDEO_SCRIPT.md` (85-second repository walkthrough; the Explorer video follows in Phase 3).
 

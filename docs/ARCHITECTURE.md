@@ -114,6 +114,7 @@ sequenceDiagram
 | API | `src/kplatform/api.py`, `docs/openapi.json` | Search, ingest, status, forget, lineage, health; contract checked in CI |
 | Telemetry | `src/kplatform/telemetry.py` | Allow-listed span attributes only; the query as a salted hash and a length |
 | Lineage | `src/kplatform/lineage.py`, `schemas/lineage-event.json` | OpenLineage-style events for ingest, re-index and deletion; ids, hashes, counts |
+| Explorer | `explorer/streamlit_app.py`, `explorer/figures.toml`, `src/kplatform/explorer.py` | Read-only app over stored results of real runs; every figure checked against its log row, run and stored file; no search, model or key (ADR 0017) |
 
 ## How it is measured
 

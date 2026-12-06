@@ -1,5 +1,7 @@
 # Test and check tools. CI installs requirements.txt and this file. Pinned with ~= (patch updates only).
 -r requirements.txt
+# The Explorer's own requirements (its AppTest tests run in CI).
+-r explorer/requirements.txt
 pytest~=9.2.0
 pytest-cov~=7.1.0
 ruff~=0.17.6

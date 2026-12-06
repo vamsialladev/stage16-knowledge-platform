@@ -1,5 +1,9 @@
 # 0015: Explorer on a free host from a snapshot; answer mode off by default with a hard cap
 
+> **Status (2026-12-06):** the live-search Explorer below is superseded by
+> [ADR 0017](0017-explorer-from-stored-results.md) (stored results only, owner's Phase 3 brief); it is Roadmap. The
+> answer mode is still off and still needs the owner's approval.
+
 **Context.** Visitors should run real searches and see the permission filter work, at $0, on Streamlit Community
 Cloud (as Stages 1–3), which has no Postgres and little memory. An optional answer mode with Claude costs money on a
 public page.

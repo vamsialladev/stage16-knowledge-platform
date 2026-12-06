@@ -25,6 +25,8 @@ Each guard below has a planted-bug proof: a deliberate bug that removes it must 
 | Stolen or misused API key | Keys held as SHA-256 hashes, bound to one tenant and fixed (property, role) pairs; constant-time compare; same 401 for every failure; per-key rate limit (ADR 0003) | API tests |
 | Poisoned documents | Catalogue entry from a data owner required; quality gate with quarantine; lineage events record who added what (ADR 0009, 0016) | Quality-gate suite |
 | Supply chain | Pinned requirements, `pip-audit`, Dependabot; public documents and model files pinned by SHA-256 | CI jobs "Dependency audit", "Gold labels", "Ingest" |
+| Sealed held-out questions made public through the Explorer, case study or video | Only the set's hash and aggregate scores leave the private store; the Explorer's data is checked for held-out ids, sealed sources and per-query held-out files; the private store searches every public commit for each sealed question's text (ADR 0017) | `snapshot_problems()` in CI, with planted bugs; private check 2026-12-06: 0 places in 75 commits |
+| A public results page that claims more than was measured | Every Explorer figure is checked against its verification-log row, run and stored file; PASS and FAIL follow from the registered marks; no search, model or key in the app (ADR 0017) | `problems()` in CI, with planted bugs |
 
 ## OWASP Top 10 for LLM Applications (2025)
 

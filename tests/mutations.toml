@@ -534,3 +534,79 @@ file = "scripts/dev_gate.py"
 find = "        if not QUERY_ID.fullmatch(qid):"
 replace = "        if False:"
 tests = ["tests/test_dev_gate.py"]
+
+[[mutation]]
+guard = "Explorer: every figure has a source"
+bug = "a figure without a log row quote or run is accepted"
+file = "src/kplatform/explorer.py"
+find = "        if f.row is None or not f.quote or not RUN_ID.fullmatch(f.run):"
+replace = "        if f.row is None:"
+tests = ["tests/test_explorer.py"]
+
+[[mutation]]
+guard = "Explorer: every figure has a source"
+bug = "a quote that is not in its log row is accepted"
+file = "src/kplatform/explorer.py"
+find = "        if f.quote not in text:"
+replace = "        if False:"
+tests = ["tests/test_explorer.py"]
+
+[[mutation]]
+guard = "Explorer: every figure has a source"
+bug = "a run that its log row does not record is accepted"
+file = "src/kplatform/explorer.py"
+find = "        if f.run not in text:"
+replace = "        if False:"
+tests = ["tests/test_explorer.py"]
+
+[[mutation]]
+guard = "Explorer: every number is in its source"
+bug = "a number that is not in the source is accepted"
+file = "src/kplatform/explorer.py"
+find = '''        if stray:
+            found.append(f"{where} numbers not in its source: {sorted(stray)}")'''
+replace = '''        if False:
+            found.append(f"{where} numbers not in its source: {sorted(stray)}")'''
+tests = ["tests/test_explorer.py"]
+
+[[mutation]]
+guard = "Explorer: every number is in its source"
+bug = "a value that differs from the stored results file is accepted"
+file = "src/kplatform/explorer.py"
+find = "            if not matches_stored(f.value, stored):"
+replace = "            if False:"
+tests = ["tests/test_explorer.py"]
+
+[[mutation]]
+guard = "Explorer: verdicts follow the registered marks"
+bug = "a PASS or FAIL that the value and the mark do not give is accepted"
+file = "src/kplatform/explorer.py"
+find = "            if f.verdict in JUDGED and verdict != f.verdict:"
+replace = "            if False:"
+tests = ["tests/test_explorer.py"]
+
+[[mutation]]
+guard = "Explorer: no sealed item in the app data"
+bug = "a held-out query id in the app's figures or code is accepted"
+file = "src/kplatform/explorer.py"
+find = '''        for match in sorted(set(HELDOUT_ID.findall(text))):
+            found.append(f"{path.relative_to(root).as_posix()}: held-out query id {match!r}")'''
+replace = '''        for match in []:
+            pass'''
+tests = ["tests/test_explorer.py"]
+
+[[mutation]]
+guard = "Explorer: no sealed item in the app data"
+bug = "per-query held-out data in a summary is accepted"
+file = "src/kplatform/explorer.py"
+find = "        if extra:"
+replace = "        if False:"
+tests = ["tests/test_explorer.py"]
+
+[[mutation]]
+guard = "Explorer: no sealed item in the app data"
+bug = "a figure may cite the sealed store"
+file = "src/kplatform/explorer.py"
+find = '''            if FORBIDDEN_SOURCE.search(f.file.replace("\\", "/")) or not (ROOT / f.file).is_file():'''
+replace = '''            if not (ROOT / f.file).is_file():'''
+tests = ["tests/test_explorer.py"]
