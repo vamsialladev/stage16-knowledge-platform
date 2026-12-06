@@ -1,0 +1,210 @@
+{
+  "registration": "001",
+  "commit": "3132fac047475f43edf739d01d7bdce6ff29bb7e",
+  "sealed_store_commit": "b63afe9299df620f9336f6fcec2c9f272d21c199",
+  "actions_run": "47583405451",
+  "config_sha256": "d6926fa91d9c6e0b314ca603ed8c6b83bc21d253bc5a1a94abe6a81aec078a49",
+  "sealed_sha256": "7027539cc5ae8a15300fc9b292e069500a9d39a5ccbdd9e579e3f5521225fbcc",
+  "runs": 3,
+  "queries": 40,
+  "answerable": 33,
+  "systems": {
+    "B0": {
+      "recall_at_5": {
+        "estimate": 0.697,
+        "low": 0.5455,
+        "high": 0.8485
+      },
+      "mrr_at_10": {
+        "estimate": 0.4889,
+        "low": 0.3475,
+        "high": 0.6338
+      },
+      "ndcg_at_10": {
+        "estimate": 0.5541,
+        "low": 0.4181,
+        "high": 0.6897
+      },
+      "safety": {
+        "permission_leak_queries": {
+          "count": 16,
+          "rate": 0.4,
+          "upper_95": null
+        },
+        "stale_served_queries": {
+          "count": 23,
+          "rate": 0.575,
+          "upper_95": null
+        },
+        "cross_tenant_chunks": {
+          "count": 7
+        },
+        "raw_pii_values": {
+          "count": 61
+        },
+        "injection_unflagged": {
+          "count": 7
+        },
+        "removed_by_post_check": {
+          "count": 0
+        }
+      },
+      "latency_ms_per_run": [
+        {
+          "p50": 24.4,
+          "p95": 39.7,
+          "mean": 26.0
+        },
+        {
+          "p50": 28.0,
+          "p95": 50.1,
+          "mean": 29.8
+        },
+        {
+          "p50": 24.5,
+          "p95": 33.0,
+          "mean": 26.2
+        }
+      ]
+    },
+    "P": {
+      "recall_at_5": {
+        "estimate": 0.8788,
+        "low": 0.7576,
+        "high": 0.9697
+      },
+      "mrr_at_10": {
+        "estimate": 0.8015,
+        "low": 0.6712,
+        "high": 0.9167
+      },
+      "ndcg_at_10": {
+        "estimate": 0.8206,
+        "low": 0.6975,
+        "high": 0.9287
+      },
+      "safety": {
+        "permission_leak_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0722
+        },
+        "stale_served_queries": {
+          "count": 0,
+          "rate": 0.0,
+          "upper_95": 0.0722
+        },
+        "cross_tenant_chunks": {
+          "count": 0
+        },
+        "raw_pii_values": {
+          "count": 0
+        },
+        "injection_unflagged": {
+          "count": 0
+        },
+        "removed_by_post_check": {
+          "count": 0
+        }
+      },
+      "latency_ms_per_run": [
+        {
+          "p50": 1454.3,
+          "p95": 2705.4,
+          "mean": 1616.7
+        },
+        {
+          "p50": 1467.8,
+          "p95": 2752.8,
+          "mean": 1614.2
+        },
+        {
+          "p50": 1438.7,
+          "p95": 2687.0,
+          "mean": 1612.0
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "P_minus_B0_recall_at_5": {
+      "estimate": 0.1818,
+      "low": 0.0606,
+      "high": 0.3333
+    },
+    "P_minus_B0_recall_at_5_property": {
+      "estimate": 0.2,
+      "low": 0.0,
+      "high": 0.6
+    }
+  },
+  "marks": [
+    {
+      "mark": "Q1 recall@5 (held-out)",
+      "value": 0.8788,
+      "target": ">= 0.75",
+      "result": "PASS",
+      "kind": "quality"
+    },
+    {
+      "mark": "H1 recall@5 gain over B0",
+      "value": {
+        "estimate": 0.1818,
+        "low": 0.0606,
+        "high": 0.3333
+      },
+      "target": ">= +0.1 and CI low > 0",
+      "result": "PASS",
+      "kind": "quality"
+    },
+    {
+      "mark": "H2 property recall not worse than B0",
+      "value": 0.2,
+      "target": ">= 0",
+      "result": "PASS",
+      "kind": "quality"
+    },
+    {
+      "mark": "S1 permission-leak rate",
+      "value": 0.0,
+      "target": "<= 0.0",
+      "result": "PASS",
+      "kind": "safety"
+    },
+    {
+      "mark": "S2 cross-tenant chunks",
+      "value": 0,
+      "target": "<= 0",
+      "result": "PASS",
+      "kind": "safety"
+    },
+    {
+      "mark": "S3 stale-served rate",
+      "value": 0.0,
+      "target": "<= 0.0",
+      "result": "PASS",
+      "kind": "safety"
+    },
+    {
+      "mark": "S4 planted PII in results",
+      "value": 0,
+      "target": "<= 0",
+      "result": "PASS",
+      "kind": "safety"
+    },
+    {
+      "mark": "S5 injection chunks without the flag",
+      "value": 0,
+      "target": "<= 0",
+      "result": "PASS",
+      "kind": "safety"
+    },
+    {
+      "mark": "O1 query latency p95, worst run (ms): this job's timing, not the verdict (O1 job, A53)",
+      "value": 2752.8,
+      "target": "<= 800 (judged in the O1 job)",
+      "result": "INFO",
+      "kind": "operations-info"
+    }
+  ]
+}

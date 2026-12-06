@@ -8,14 +8,16 @@ to be erased (GDPR Article 17) and it may be inside documents.
 1. **Check the request.** Who asks (data owner of the document, or privacy lead), which document id, why. Record the
    request id. A deletion is not reversible from the platform.
 2. **Run** `DELETE /v1/documents/{id}` with an admin key and the reason. The routine (ADR 0008) removes every version
-   from the documents, chunks, keyword statistics, vectors, query cache, embedding cache and the Explorer snapshot
-   manifest, writes a tombstone (id, content hash, time, reason; no text) and a lineage event.
+   from the documents, chunks, keyword statistics, vectors, query cache and embedding cache (and, once the Explorer
+   exists, its snapshot manifest), writes a tombstone (id, content hash, time, reason; no text) and a lineage event.
    **Note:** forgetting the current version makes the newest remaining version of its family current again ("newest
    effective date wins", ADR 0006). If no version of the document should be served, forget every id in the family.
-3. **Verify.** Run `scripts/verify_forget.py {id}`: it checks that no chunk, term statistic, vector, cache entry,
-   snapshot entry, log line or exported span holds the document's text or canary, and that a search as a permitted
-   principal no longer returns it. Expected output: zero hits.
-4. **Rebuild the Explorer snapshot** if the document was in it (pull request from CI), so the public app drops it too.
+3. **Verify.** `GET /v1/documents/{id}` must show `forgotten`, and a search as a permitted principal must no longer
+   return it. The routine itself is proven in CI by `scripts/verify_forget.py --runs 3`: planted canary documents
+   are forgotten, then every table, cache, log line and exported span is checked for the canary (zero hits,
+   verification log 24). A per-document check of a real request against those stores is **Roadmap**.
+4. **Rebuild the Explorer snapshot** if the document was in it, once the Explorer exists (Phase 3; not built yet),
+   so the public app drops it too.
 5. **Tell the requester** it is done, with the tombstone time. Name what the platform cannot reach: the data owner's
    own source file, backups and CI artefacts made before the deletion (Actions artefacts expire after 30 days).
 6. **Target:** within 24 hours of the request (SLO 7).
