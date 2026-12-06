@@ -3,9 +3,11 @@
 **When:** anyone reports that an app showed a document they should not see; the post-check logged a removal
 (ADR 0004); the CI oracle reported a leak; or a cross-tenant result is suspected.
 
-1. **Contain first (minutes).** Fail closed for the scope affected: set the tenant's or the document's
-   `serving = off` flag (admin API). Searches then return nothing from that scope instead of possibly the wrong thing.
-   Do not delete anything yet; evidence is needed.
+1. **Contain first (minutes).** Fail closed for the scope affected. A per-tenant or per-document `serving = off`
+   switch in the admin API is **Roadmap** (not built in this stage); until it exists, revoke the affected app keys
+   (remove their `KP_KEY_*` value and restart the API: a key with no value cannot authenticate). Those apps then
+   get nothing instead of possibly the wrong thing. Do not delete anything yet; evidence is
+   needed.
 2. **Capture evidence without copying text.** From the report: trace id, time, app key id (not the key), principal
    (tenant, property, role), document ids returned. Spans hold ids and hashes only.
 3. **Reproduce** with the same principal against a staging copy, and run the oracle (`eval/oracle.py`) on the returned

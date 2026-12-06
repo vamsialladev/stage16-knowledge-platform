@@ -83,6 +83,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   aggregates only and names the frozen public commit (`--commit`). Four planted bugs guard it (61 in all).
 - `docs/ARCHITECTURE.md` (system and search diagrams, components, scaling path) and `SECURITY.md` (risks with their
   measured proofs, OWASP LLM Top 10 mapping, secrets).
+- Held-out result (verification log 34): the 40 sealed queries scored once in the private repository on the frozen
+  configuration; every registered mark passed (Q1 0.879, H1 +0.182 with paired CI low +0.061, H2 +0.2, S1–S5 all
+  0). Only the aggregate summary is published (`results/heldout/heldout-47583405451/summary.json`).
+- `README.md` rewritten around the measured results; `docs/DECISION_MEMO.md` (pilot recommendation, costs, go /
+  no-go marks); `docs/VIDEO_SCRIPT.md` (85-second repository walkthrough; the Explorer video follows in Phase 3).
 
 ### Changed
 
@@ -102,6 +107,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Runbooks named features that are not built: the leak runbook's per-tenant serving switch and the deletion
+  runbook's per-document check are now marked Roadmap, with what to do until then; the Explorer is Phase 3.
 - The folder watcher now embeds new chunks and clears the search caches after every poll (`Platform.sync`,
   `Platform.watch`); before, a document dropped in the folder was keyword-searchable only until something else
   embedded it. Two planted bugs guard the fix (40 in all).

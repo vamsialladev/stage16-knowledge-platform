@@ -31,6 +31,7 @@
 | Dev marks at that configuration, measured | log 33: Q1 0.904, H1 +0.231 (CI +0.115 to +0.346), H2 +0.3, S1–S5 all 0; dev gate PASS |
 | Held-out run | once, in the private repository, on the merge commit of the pull request that adds this section and `eval/frozen_config.sha256` (it changes no code and no configuration); `score_heldout.py` refuses any other configuration |
 | Held-out set | `heldout_queries.jsonl`, SHA-256 in `eval/sealed.sha256` (40 queries; labels check: 33 answerable, 7 none, 0 problems) |
+| Held-out result (2026-12-06, log 34) | Run once, private Actions run 47583405451, on `3132fac` (PR #16, the freeze record); every registered mark PASS: Q1 0.879 (CI 0.758 to 0.970), H1 +0.182 (CI +0.061 to +0.333), H2 +0.2, S1–S5 all 0. Set `7027539c…`, config `d6926fa9…`. Summary only: `results/heldout/heldout-47583405451/summary.json` |
 
 Nothing is tuned after the held-out result is seen; anything learned goes to the Roadmap.
 
@@ -165,10 +166,12 @@ check); dev regression gate A52 (PR #12). PR #12 merged (`cd5867c`). O1 attempts
 31); owner decision 8 (A53.1): up to 6 attempts, manual trigger only (`o1.yml`, on `main` via PR #14, `9a9886b`).
 **Attempt 3 valid (Intel Xeon 6975P-C): the rule picked depth 15, O1 PASS at depth 15 with a worst valid p95 of
 714.5 ms; depth 20 measured 970.3 ms (log 32).** PR #13 merged (`d8fce61`). **Owner decision 9 (A54): depth 15,
-d29 waived in the dev gate.** The private held-out workflow is merged in the store repository (`b63afe9`), not run.
+d29 waived in the dev gate.** The private held-out workflow is merged in the store repository (`b63afe9`) and run once (Actions run 47583405451).
 PR #15 merged (`8d605ec`): **every dev mark measured at depth 15 PASS (log 33)**. **Configuration frozen:**
-`d6926fa9…` at `8d605ec`. Next: the one held-out run in the private repository, then M4 (ARCHITECTURE and SECURITY
-merged in #13). Spend $0.
+`d6926fa9…` at `8d605ec`. PR #16 merged (`3132fac`). **Held-out set scored
+once (log 34): every registered mark PASS** (Q1 0.879, H1 +0.182 with CI low +0.061, H2 +0.2, S1–S5 all 0); only
+the summary and hashes are published. M4 drafts: README, DECISION_MEMO, VIDEO_SCRIPT (with ARCHITECTURE and
+SECURITY from #13). Next: Phase 3 (Explorer, video, site, RESUME_BULLETS) after the owner's go. Spend $0.
 
 ## Where everything is
 
