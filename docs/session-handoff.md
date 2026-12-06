@@ -1,7 +1,7 @@
 # Session handoff
 
 > Stage 16 of a simulated hotel-group engagement. Synthetic personal data; public-domain regulations.
-> Updated 2026-12-04.
+> Updated 2026-12-06. **Stage 16 complete** (see "Stage 16 complete" below).
 
 ## Decisions waiting for the owner (with my recommended answer)
 
@@ -191,6 +191,73 @@ of the process; now re-read when it changes: 469 tests, planted bugs 75 of 75, l
 owner deployed the Explorer on Streamlit Community Cloud (2026-12-06); live and checked (log 38).** Site PR #53
 merged (`6effd42`): the case study, card and AI-narrated video on vamsialla.com. The live links are in the README.
 Spend $0.
+
+## Stage 16 complete (2026-12-06)
+
+Simulated client engagement for a fictional hotel group; synthetic personal data; no production users.
+
+**Live**
+
+| What | Link |
+|---|---|
+| Results Explorer (stored results from real runs; no model, key or sign-in) | https://stage16-knowledge-explorer.streamlit.app/ |
+| Case study | https://vamsialla.com/projects/knowledge-platform.html |
+| Demo video (1:29, AI-narrated, captions) | https://vamsialla.com/videos/knowledge-platform-demo.mp4 |
+| Public repository | https://github.com/vamsialladev/stage16-knowledge-platform |
+| Verification log (every number) | [verification-log.md](verification-log.md) |
+
+**Results (each from its log row, or the stored file the row names)**
+
+- Held-out, 40 sealed queries scored once (log 34): Q1 recall@5 0.879 (CI 0.758 to 0.970) against 0.697 for the
+  naive index; H1 +0.182 (CI +0.061 to +0.333); H2 +0.2; S1 to S5 all 0; every registered mark PASS.
+- Dev at the frozen configuration (log 33): recall@5 0.904, H1 +0.231, every safety count 0.
+- O1 (log 32): PASS at rerank depth 15, worst valid p95 714.5 ms; the cost is one retrieval miss, d29 (dev
+  recall@5 0.923 → 0.904); depth 20 measured 970.3 ms. Attempts 1 and 2 were refused as slow runners (log 31). The
+  held-out job's p95 of about 2.7 s came from a slow private runner and is information only.
+- Quality (log 37): 469 tests, 1 skipped, 91.44% coverage; planted bugs 75 of 75 across 39 guards.
+
+**Hashes and merges**
+
+| Item | Value |
+|---|---|
+| Frozen configuration | `d6926fa9…` at `8d605ec` (PR #15); freeze merged in PR #16 (`3132fac`) |
+| Sealed set | SHA-256 `7027539c…`; scored once in the store, Actions run 47583405451 (store commit `b63afe9`) |
+| Public-history check (store PR #2, `a41df42`) | Re-run 2026-12-06 after PR #20: 0 places in 85 commits; 1 summary naming the set's hash |
+| Explorer | PR #18 (`b38c7d4`); results and cache fix PR #19 (`bcea959`); live links and log 38 PR #20 (`7588c27`) |
+| Site | vamsialla.com PR #53 (`6effd42`) |
+| Video | rendered with video-kit at `2691182` or later: -16.2 LUFS, true peak -1.7 dBTP |
+
+**Live checks (2026-12-06, after PR #20)**
+
+- Explorer: status API 5 (up), viewer auth off; the app loads, not a sign-in page. Source buttons checked
+  live: rows 34, 32 and 37 (log 38), then rows 34, 33 and 31 after the PR #20 redeploy; each shows its row, run
+  and stored file, and the stored-file links answer 200.
+- Case study, video and Projects page: 200. Links on the case study: 33 of 34 answer 2xx; LinkedIn answers
+  automated checkers with 999 (excluded from every link check for that reason) and loads in a browser.
+- gitleaks on `main` at `7588c27`: passed (Secret scan workflow).
+- Lighthouse on the live site (vamsialla.com Actions run 47696274387, mobile, median of 5): case study
+  `knowledge-platform` 100 / 100 / 100 / 100 (performance, accessibility, best practices, SEO), CLS 0; every
+  live page in that run scored 100 in all four.
+
+**Spend:** $0 of the $2 L1 cap (L1 was never run; no API key was used). Every heavy run used GitHub Actions in
+the public repository ($0); the held-out job ran once in the private store.
+
+**Secrets:** none in either repository's Actions secrets or variables, no deploy keys, none in the Explorer.
+Local only, in the owner's `.env` (names from `.env.example`): `POSTGRES_PASSWORD`, `KP_DATABASE_URL`,
+`KP_KEY_A_GUEST_APP`, `KP_KEY_A_STAFF_APP`, `KP_KEY_A_HR_APP`, `KP_KEY_B_APP`, `KP_KEY_PLATFORM_ADMIN`,
+`KP_TRACE_SALT`. They serve the local Docker stack only and are not needed unless it runs again. Nothing deleted.
+
+**Open roadmap**
+
+- Recover d29: a faster reranker so depth 20 fits under the 800 ms mark (depth 20 measured 970.3 ms).
+- Run O1 on a pinned machine (a fixed runner type or a self-hosted runner), so the verdict does not depend on
+  which CPU a job lands on.
+- Live search in the Explorer from a hash-checked index snapshot (ADR 0017); the "Answer with Claude" mode and
+  live run L1 stay off until the owner approves the $2 run.
+- The owner's own-voice video replaces the AI narration (`docs/VIDEO_SCRIPT.md`).
+
+**Branches kept (nothing deleted):** `m3-depth15`, `m4-docs` and every other local branch as they are; the site
+branch `feat/stage16-knowledge-platform` and its worktree `portfolio-stage16`.
 
 ## Where everything is
 
