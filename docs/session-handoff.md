@@ -1,7 +1,7 @@
 # Session handoff
 
 > Stage 16 of a simulated hotel-group engagement. Synthetic personal data; public-domain regulations.
-> Updated 2026-12-06. **Stage 16 complete** (see "Stage 16 complete" below).
+> Updated 2026-12-08. **Stage 16 complete** (see "Stage 16 complete" below).
 
 ## Decisions waiting for the owner (with my recommended answer)
 
@@ -192,7 +192,7 @@ owner deployed the Explorer on Streamlit Community Cloud (2026-12-06); live and 
 merged (`6effd42`): the case study, card and AI-narrated video on vamsialla.com. The live links are in the README.
 Spend $0.
 
-## Stage 16 complete (2026-12-06)
+## Stage 16 complete (2026-12-06; finishing touches 2026-12-08)
 
 Simulated client engagement for a fictional hotel group; synthetic personal data; no production users.
 
@@ -226,6 +226,10 @@ Simulated client engagement for a fictional hotel group; synthetic personal data
 | Explorer | PR #18 (`b38c7d4`); results and cache fix PR #19 (`bcea959`); live links and log 38 PR #20 (`7588c27`) |
 | Site | vamsialla.com PR #53 (`6effd42`) |
 | Video | rendered with video-kit at `2691182` or later: -16.2 LUFS, true peak -1.7 dBTP |
+| Résumé bullets | Shorter versions, log rows in brackets, plus the simulated-engagement line: PR #22 (`1b4ca13`); runner variance stated as about 1.9× (the logged 194.7 and 198.9 ms against 104.8 ms, 1.86× to 1.90×): PR #23 (`1a97f58`) |
+| Release | `v1.0.0` (2026-12-08): version 1.0.0 in `pyproject.toml` and the package; CHANGELOG section 1.0.0 |
+| Repository card | Website https://vamsialla.com/projects/knowledge-platform.html; topics ai-engineering, evaluation, forward-deployed-engineering, llm, python (as Stages 12, 13 and 15), plus rag, hybrid-search, pgvector |
+| GitHub profile | Stage 16 listed first under "Newest" (profile PR #4, `ae58772`); sixteen stages, thirteen with a live demo. Stages 14 and 15 are not published yet, so they are not listed |
 
 **Live checks (2026-12-06, after PR #20)**
 
@@ -254,7 +258,8 @@ Local only, in the owner's `.env` (names from `.env.example`): `POSTGRES_PASSWOR
   which CPU a job lands on.
 - Live search in the Explorer from a hash-checked index snapshot (ADR 0017); the "Answer with Claude" mode and
   live run L1 stay off until the owner approves the $2 run.
-- The owner's own-voice video replaces the AI narration (`docs/VIDEO_SCRIPT.md`).
+- The owner's own-voice video replaces the AI narration (`docs/VIDEO_SCRIPT.md`); until then the video stays
+  AI-narrated and labelled. This is the only item the owner left open (2026-12-08); the LinkedIn post was skipped.
 
 **Branches kept (nothing deleted):** `m3-depth15`, `m4-docs` and every other local branch as they are; the site
 branch `feat/stage16-knowledge-platform` and its worktree `portfolio-stage16`.

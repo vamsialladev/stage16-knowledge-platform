@@ -1,6 +1,6 @@
 [project]
 name = "stage16-knowledge-platform"
-version = "0.1.0"
+version = "1.0.0"
 description = "Stage 16 of a simulated hotel-group engagement: a permission-aware knowledge platform for AI apps. Synthetic personal data; public-domain regulations."
 readme = "README.md"
 license = "MIT"

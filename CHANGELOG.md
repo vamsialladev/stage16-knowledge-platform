@@ -5,6 +5,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-08
+
+Stage 16 complete: the platform, the sealed held-out result (log 34), the Results Explorer live on Streamlit
+Community Cloud (log 38), the case study and AI-narrated demo video on vamsialla.com, and the résumé bullets.
+Simulated client engagement for a fictional hotel group; synthetic personal data.
+
 ### Added
 
 - Phase 1 plan: problem, users, naive baseline, metrics and marks, scope, milestones and caps, risks.
@@ -113,6 +119,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Résumé bullets: shorter versions with log rows in brackets (PR #22); runner variance stated as about 1.9×, the
+  logged 1.86× to 1.90× (PR #23).
 - README: "Try it live" link to the deployed Explorer and the case study; the link check reads Community Cloud's
   status API for the Explorer, which answers an anonymous checker at the root with a sign-in redirect (log 38).
 - The Explorer cached the verification log for the life of the server process, so after a redeploy that added a
