@@ -3,4 +3,4 @@
 Simulated engagement for a fictional hotel group. Personal data in the hotel documents is synthetic.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
