@@ -29,7 +29,7 @@ runs; every figure has a Source button with its log row and run; free hosting: m
 | **Measured quality (dev, 62 queries, 3 runs)** | Recall@5 **0.904** against 0.673 for a naive index (+0.231, paired 95% CI +0.115 to +0.346). Permission leaks, stale results, cross-tenant chunks, planted PII and unflagged injections: **0** (the naive index leaked on 45% of queries in its worst run) |
 | **Held-out (40 sealed queries, scored once)** | Recall@5 **0.879** against 0.697 (+0.182, CI +0.061 to +0.333); every safety count **0**; every registered mark PASS. Queries never published; set and frozen-config hashes in [Results](#held-out-set-40-sealed-queries-scored-once) |
 | **Latency** | O1 PASS at depth 15 (worst p95 714.5 ms on a valid runner); this costs one retrieval miss (d29, a property query); depth 20 measured 970.3 ms |
-| **Cost** | $0 in API fees: open models on CPU (ONNX), GitHub Actions for every heavy run. Compute: about 540 runner-seconds per 1,000 searches on a 4-CPU CI runner (Intel Xeon 6975P-C, frozen configuration) |
+| **Cost** | $0 in API fees: open models on CPU (ONNX), GitHub Actions for every heavy run. Compute: 541.6 runner-seconds per 1,000 searches on a 4-CPU CI runner (Intel Xeon 6975P-C, frozen configuration) |
 
 ## The problem
 
@@ -104,7 +104,7 @@ Ablations (recall@5): no rerank 0.865, BM25 only 0.769, vector only 0.865, fixed
 **O1 PASS at depth 15 (worst p95 714.5 ms on a valid runner); this costs one retrieval miss (d29, a property
 query); depth 20 measured 970.3 ms.** The first O1 measurements failed
 (3,000, 1,274, 1,280.6 and 1,186.5 ms, all still on record) because GitHub runners differ: the same fixed
-benchmark took 105 ms on one CPU and 199 ms on another. The O1 job now runs `VACUUM ANALYZE` and that benchmark
+benchmark took 108.6 ms on one CPU and 195 to 199 ms on another. The O1 job now runs `VACUUM ANALYZE` and that benchmark
 before every timing, runs the depth sweep and the verdict on one runner, and refuses a runner more than 25% slower
 than the reference. Two attempts were refused that way before a valid runner came up
 ([results/o1/](results/o1/), amendments A53 and A53.1 in the [handoff](docs/session-handoff.md)).
