@@ -1,7 +1,8 @@
 # Runtime core: the ingest pipeline and search (what the free Explorer host installs; no database, no NER model).
 # Pinned with ~= (patch updates only). The database and NER pins are in requirements-platform.txt.
 # 6.21.4: pip-audit listed 18 advisories against 6.19.0, the last fixed in 6.21.4 (CI run 47413810430).
-pypdf~=6.21.4
+# 7.2.0: the first version with CVE-2026-150312 fixed (memory use through a crafted CMap).
+pypdf~=7.2.0
 # Lineage events are validated against schemas/lineage-event.json (ADR 0016).
 jsonschema~=4.26.0
 # Search: vectors for the in-memory backend, and the two open models on CPU through ONNX Runtime (ADR 0013).
