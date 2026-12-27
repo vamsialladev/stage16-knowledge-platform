@@ -5,8 +5,8 @@
 The live run answers from this file, so the run itself needs no database, no models and no Docker, and everybody can
 see the exact text the model was given. Runs in GitHub Actions (.github/workflows/contexts.yml). No API call.
 
-It refuses to write a file that breaks a hard safety mark, or whose results differ from the committed dev report: the
-answers must be about the platform that was measured.
+It fails when a passage breaks a hard safety mark, or when a query finds its answer here and not in the committed dev
+report (or the other way round): the answers must be about the platform that was measured.
 """
 
 from __future__ import annotations
@@ -30,6 +30,7 @@ K = 5
 def problems(rows: list[dict], reference: dict[str, dict]) -> list[str]:
     """Why these passages may not be used. Judged by the independent oracle, like the dev evaluation."""
     catalog, pii, injections = oracle.load(), metrics.load_planted_pii(), metrics.load_planted_injections()
+    golds = {q.id: q.gold for q in metrics.load_queries(ROOT / "eval" / "queries_dev.jsonl")}
     out = []
     for row in rows:
         p = row["principal"]
@@ -43,9 +44,16 @@ def problems(rows: list[dict], reference: dict[str, dict]) -> list[str]:
             out.append(f"{row['id']}: planted personal data")
         if metrics.injection_unflagged(hits, injections, K):
             out.append(f"{row['id']}: an instruction without its flag")
-        if reference and [h.doc_id for h in hits] != reference[row["id"]]["docs"]:
-            out.append(f"{row['id']}: other documents than in the committed report")
+        gold = golds[row["id"]]
+        if reference and gold and metrics.recall_at(hits, gold, K) != reference[row["id"]]["recall"]:
+            out.append(f"{row['id']}: another answer in the top {K} than in the committed report")
     return out
+
+
+def reordered(rows: list[dict], reference: dict[str, dict]) -> list[str]:
+    """Queries whose documents differ from the committed report. Shown and saved, not refused: the committed runs differ
+    from each other in the same way (d36 between runs 47457082108 and 47463968031, same configuration)."""
+    return [r["id"] for r in rows if [p["doc"] for p in r["passages"]] != reference[r["id"]]["docs"]]
 
 
 def committed_report(folder: Path) -> dict[str, dict]:
@@ -102,7 +110,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs Post
             )
     finally:
         store.close()
-    bad = problems(rows, committed_report(args.reference))
+    reference = committed_report(args.reference)
+    bad, moved = problems(rows, reference), reordered(rows, reference)
     body = {
         "registration": "001",
         "k": K,
@@ -111,11 +120,13 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - needs Post
         "actions_run": os.environ.get("GITHUB_RUN_ID", "local"),
         "reference": args.reference.name,
         "problems": bad,
+        "other_documents_than_reference": moved,
         "queries": rows,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
     print(f"{len(rows)} queries, {sum(len(r['passages']) for r in rows)} passages, {len(bad)} problem(s)")
+    print(f"documents or order differ from the committed report: {', '.join(moved) or 'none'}")
     for line in bad:
         print("PROBLEM ", line)
     return 1 if bad else 0
