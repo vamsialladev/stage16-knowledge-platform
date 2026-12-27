@@ -12,6 +12,13 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   has no fixed version. Streamlit installs Pillow for the Explorer, and nothing here uses the affected ImageMath
   division. From 2027-02-01 the audit fails on it again.
 
+### Added
+
+- `realruns/`: live run L1 (section 7 of the registration), sealed and not run yet. 62 dev queries, 3 times, Claude
+  Haiku 5.5, a $0.50 hard cap held in code, and a dry run that calls no model.
+- `scripts/export_contexts.py` and its workflow: saves the passages L1 answers from, after checking them against the
+  committed dev run.
+
 ## [1.0.0] - 2026-12-08
 
 Stage 16 complete: the platform, the sealed held-out result (log 34), the Results Explorer live on Streamlit

@@ -8,3 +8,5 @@ ruff~=0.17.6
 pip-audit~=2.10.1
 # FastAPI's TestClient (API tests run where requirements-platform.txt is installed; they skip elsewhere).
 httpx~=0.29.0
+# Only for live run L1 (realruns/). The platform itself never calls a model.
+-r realruns/requirements.txt
