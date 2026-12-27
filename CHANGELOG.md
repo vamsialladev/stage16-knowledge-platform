@@ -5,6 +5,13 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- pypdf `~=6.21.4` to `~=7.2.0` (CVE-2026-150312, memory use through a crafted PDF).
+- One dated exception in the dependency audit, allowed by the owner until 2027-01-31: CVE-2026-137940 in Pillow, which
+  has no fixed version. Streamlit installs Pillow for the Explorer, and nothing here uses the affected ImageMath
+  division. From 2027-02-01 the audit fails on it again.
+
 ## [1.0.0] - 2026-12-08
 
 Stage 16 complete: the platform, the sealed held-out result (log 34), the Results Explorer live on Streamlit
