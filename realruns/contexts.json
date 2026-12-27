@@ -2,15 +2,11 @@
  "registration": "001",
  "k": 5,
  "config_sha256": "d6926fa91d9c6e0b314ca603ed8c6b83bc21d253bc5a1a94abe6a81aec078a49",
- "commit": "62b0a6d64d11d6a976e15d500ea4cc85efbef016",
- "actions_run": "52109391888",
- "reference": "dev-47576554202",
+ "commit": "db3cc1360360674f0c933dc3cc8cf928a9f75ca5",
+ "actions_run": "52131768822",
+ "reference": "dev-52125349760",
  "problems": [],
- "other_documents_than_reference": [
-  "d31",
-  "d38",
-  "d49"
- ],
+ "other_documents_than_reference": [],
  "queries": [
   {
    "id": "d01",
@@ -239,11 +235,11 @@
      "text": "Add\nCHLORINE (bleach) to FLOATATION TANK to provide 40 ppm of available free chlorine levels and\nensure pH is 7.5 or lower and adjust if necessary. Verify and maintain water temperature at 77º F (25\nC) or higher.\n5) Run the pump without a filter for at least 30 minutes.\n6) Empty the FLOATATION TANK of all bleach solution, including all applicable equipment connected to\nthe floatation tank (such as the filter housing, UV light housing).\n7) Refill the FLOTATION TANK and add a new filter, this time with magnesium sulfate, and add any\nother chemicals to return the FLOATATION TANK to normal operating levels."
     },
     {
-     "doc": "cdc-mahc-2024",
-     "title": "cdc-mahc-2024",
-     "tenant": "public",
+     "doc": "a-br-pool-sop",
+     "title": "a-br-pool-sop",
+     "tenant": "tenant-a",
      "untrusted": false,
-     "text": "5.7.3.1.1.2A Minimum DPD-FC Concentrations  Minimum DPD-FC concentrations shall be \nmaintained at all times in all areas as follows in MAHC 5.7.3.1.1.2.1 to 5.7.3.1.1.2.3."
+     "text": "## Closing the pool\nClose the pool at once for a fecal incident, a lightning strike within 10 miles, or free chlorine below 1.0 ppm.\nA closure is logged with the time, the reason and the name of the person who reopened it."
     }
    ]
   },
@@ -262,14 +258,21 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "5.7.3.1.3.1A Cyanuric Acid  CYA or stabilized CHLORINE products shall not be used at the \nfollowing for all new construction, SUBSTANTIAL ALTERATION, or DISINFECTION equipment replacements \nafter the effective date of this CODE: \n1) S PAS and\n2) Therapy pools."
+     "text": "5.7.5.5 Total Alkalinity  Total Alkalinity (TA) shall be tested weekly at all AQUATIC \nVENUES. \n5.7.5.6 Calcium Hardness Calcium hardness shall be tested monthly at all AQUATIC \nVENUES. \n5.7.5.7 Cyanuric Acid  CYA shall be tested monthly at all AQUATIC VENUES utilizing \nCYA. \n5.7.5.7.1 Tested CYA shall be tested 24 hours after the addition of CYA to the AQUATIC VENUE. \n5.7.5.7.2 Stabilized Chlorine If AQUATIC VENUES utilize stabilized CHLORINE as its primary \ndisinfectant, the operator shall measure CYA concentrations weekly or more frequently as necessary to \nensure compliance with MAHC 5.7.3."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "5.7.5.5 Total Alkalinity  Total Alkalinity (TA) shall be tested weekly at all AQUATIC \nVENUES. \n5.7.5.6 Calcium Hardness Calcium hardness shall be tested monthly at all AQUATIC \nVENUES. \n5.7.5.7 Cyanuric Acid  CYA shall be tested monthly at all AQUATIC VENUES utilizing \nCYA. \n5.7.5.7.1 Tested CYA shall be tested 24 hours after the addition of CYA to the AQUATIC VENUE. \n5.7.5.7.2 Stabilized Chlorine If AQUATIC VENUES utilize stabilized CHLORINE as its primary \ndisinfectant, the operator shall measure CYA concentrations weekly or more frequently as necessary to \nensure compliance with MAHC 5.7.3."
+     "text": "5.7.3.1.1.2.1 Not Using Cyanuric Acid  AQUATIC VENUES not using CYA shall maintain a minimum \nDPD-FC concentration of 1.0 ppm (mg/L). \n5.7.3.1.1.2.2 Using Cyanuric Acid  AQUATIC VENUES using CYA shall maintain a minimum DPD-\nFC concentration of 2.0 ppm (mg/L). \n5.7.3.1.1.2.3 Spas SPAS shall maintain a minimum DPD-FC concentration of 3.0 ppm (mg/L). \n5.7.3.1.1.3 Stagnant Water Lines  Recirculated AQUATIC FEATURE water lines susceptible to \nholding stagnant water shall maintain disinfectant throughout the lines as per MAHC 5.7.3.1.1.2."
+    },
+    {
+     "doc": "cdc-mahc-2024",
+     "title": "cdc-mahc-2024",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "6.1.2.1.1.5 Cyanuric Acid  CYA and stabilized CHLORINE product use including: \n1) Description of CYA and how CHLORINE is bound to it,\n2) Description of CYA use via addition of stabilized CHLORINE compounds or addition of CYA alone,\n3) Response curves showing the impact of CYA on stabilization of FREE CHLORINE RESIDUALS in the\npresence of UV,\n4) Dose response curves showing the impact of CYA on CHLORINE kill rates including the impact of\nCYA concentrations on diarrheal fecal incident remediation procedures,\n5) Strategies for controlling the concentration of CYA,\n6) Strategies for reducing the concentration of CYA when it exceeds the maximum allowable\nconcentration, and\n7) Response curves showing the impact of CYA on HOCl concentrations."
     },
     {
      "doc": "cdc-mahc-2024",
@@ -283,14 +286,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "5.7.3.1.1.2.1 Not Using Cyanuric Acid  A QUATIC VENUES not using CYA shall maintain a minimum \nDPD-FC concentration of 1.0 ppm (mg/L). \n5.7.3.1.1.2.2 Using Cyanuric Acid  A QUATIC VENUES using CYA shall maintain a minimum DPD-\nFC concentration of 2.0 ppm (mg/L). \n5.7.3.1.1.2.3 Spas S PAS shall maintain a minimum DPD-FC concentration of 3.0 ppm (mg/L). \n5.7.3.1.1.3 Stagnant Water Lines   Recirculated AQUATIC FEATURE water lines susceptible to \nholding stagnant water shall maintain disinfectant throughout the lines as per MAHC 5.7.3.1.1.2."
-    },
-    {
-     "doc": "cdc-mahc-2024",
-     "title": "cdc-mahc-2024",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "6.1.2.1.1.5 Cyanuric Acid  CYA and stabilized CHLORINE product use including: \n1) Description of CYA and how CHLORINE is bound to it,\n2) Description of CYA use via addition of stabilized CHLORINE compounds or addition of CYA alone,\n3) Response curves showing the impact of CYA on stabilization of FREE CHLORINE RESIDUALS in the\npresence of UV,\n4) Dose response curves showing the impact of CYA on CHLORINE kill rates including the impact of\nCYA concentrations on diarrheal fecal incident remediation procedures,\n5) Strategies for controlling the concentration of CYA,\n6) Strategies for reducing the concentration of CYA when it exceeds the maximum allowable\nconcentration, and\n7) Response curves showing the impact of CYA on HOCl concentrations."
+     "text": "5.7.3.1.3.1A Cyanuric Acid  CYA or stabilized CHLORINE products shall not be used at the \nfollowing for all new construction, SUBSTANTIAL ALTERATION, or DISINFECTION equipment replacements \nafter the effective date of this CODE: \n1) SPAS and\n2) Therapy pools."
     }
    ]
   },
@@ -316,28 +312,28 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.8.6.2.3 Windows  Windows on a building that forms part of an ENCLOSURE around an AQUATIC\nVENUE shall have a maximum opening width not to exceed 4 inches (10.2 cm)."
+     "text": "4.8.6.2.3.1 Opened If designed to be opened, windows shall also be provided with a non- \nremovable screen. \n4.8.6.2.4A Height AQUATIC FACILITY ENCLOSURES shall be no less than 6 feet (1.83 m) in height. \n4.8.6.2.4.1 Change in Grade Where a change in grade occurs at an ENCLOSURE, height shall \nbe measured from the uppermost grade to the top of the ENCLOSURE."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.8.6.2.5 Clearance Above Grade   The maximum vertical clearance at the bottom of the AQUATIC\nVENUE OR AQUATIC FACILITY ENCLOSURE when measured on the side of the ENCLOSURE facing away from the \nenclosed space, shall not exceed: \n1) 2 inches (5.1 cm) above grade when the ENCLOSURE rests on a non-solid surface, including grass or\ngravel or\n2) 4 inches (10.2 cm) above grade when the ENCLOSURE rests on a solid surface."
+     "text": "4.8.6.2.3 Windows Windows on a building that forms part of an ENCLOSURE around an AQUATIC\nVENUE shall have a maximum opening width not to exceed 4 inches (10.2 cm)."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.8.6.5.2 Wading Pools  WADING POOLS shall not require separation from other WADING \nPOOLS by a BARRIER. Refer to MAHC 4.12.9 for additional guidance about WADING POOLS."
+     "text": "4.8.6.2.5 Clearance Above Grade  The maximum vertical clearance at the bottom of the AQUATIC\nVENUE OR AQUATIC FACILITY ENCLOSURE when measured on the side of the ENCLOSURE facing away from the \nenclosed space, shall not exceed: \n1) 2 inches (5.1 cm) above grade when the ENCLOSURE rests on a non-solid surface, including grass or\ngravel or\n2) 4 inches (10.2 cm) above grade when the ENCLOSURE rests on a solid surface."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.8.6.1.1.2 Patron Accessibility  An ENCLOSURE shall be provided between CHEMICAL STORAGE\nSPACES, POOL, mechanical spaces, and areas accessible to the public, in accordance with applicable local, \nstate, territorial, federal, and tribal building CODES."
+     "text": "4.8.6.5.2 Wading Pools WADING POOLS shall not require separation from other WADING \nPOOLS by a BARRIER. Refer to MAHC 4.12.9 for additional guidance about WADING POOLS."
     }
    ]
   },
@@ -363,7 +359,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "6.6.4 Enforcement \n6.6.4.1 Placarding of Pool   Where an IMMINENT HEALTH HAZARD is found and remains \nuncorrected, the AQUATIC VENUE shall be placarded to prohibit use until the hazard is corrected in order to \nprotect the public health or SAFETY of BATHERS."
+     "text": "6.6.4 Enforcement \n6.6.4.1 Placarding of Pool  Where an IMMINENT HEALTH HAZARD is found and remains \nuncorrected, the AQUATIC VENUE shall be placarded to prohibit use until the hazard is corrected in order to \nprotect the public health or SAFETY of BATHERS."
     },
     {
      "doc": "cdc-mahc-2024",
@@ -377,7 +373,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "However, these aquatics sector changes—c ombined with changes in the general population, emergence of \npathogens protected from chlorine, and imperfect bather hygiene—have resulted in subs tantial i ncreases in \nthe number of reports of recreational water–asso ciated outbreaks. This increase is driven by the substantial \nincrease in the number of outbreaks associated with public aquatic venues and caused by Cryptosporidium. Drowning continues to claim the lives of far too many, particularly young children. Thousands of people \nvisit U.S. emergency departments every year for pool chemical injuries. Public aquatic facility operation can \nbe improved through engineering, education, and enforcement.1 The increase in the number of reported \noutbreaks and the continued occurrence of drowning and other injuries suggest the prevention of public \naquatic venue–associated illness, injury, disability, and death would benefit from building stronger \nenvironmental health regulatory programs and supporting them with strong partnerships."
+     "text": "However, these aquatics sector changes—combined with changes in the general population, emergence of \npathogens protected from chlorine, and imperfect bather hygiene—have resulted in subs tantial increases in \nthe number of reports of recreational water–associated outbreaks. This increase is driven by the substantial \nincrease in the number of outbreaks associated with public aquatic venues and caused by Cryptosporidium. Drowning continues to claim the lives of far too many, particularly young children. Thousands of people \nvisit U.S. emergency departments every year for pool chemical injuries. Public aquatic facility operation can \nbe improved through engineering, education, and enforcement.1 The increase in the number of reported \noutbreaks and the continued occurrence of drowning and other injuries suggest the prevention of public \naquatic venue–associated illness, injury, disability, and death would benefit from building stronger \nenvironmental health regulatory programs and supporting them with strong partnerships."
     },
     {
      "doc": "cdc-mahc-2024",
@@ -753,7 +749,7 @@
      "title": "fda-food-code-2022",
      "tenant": "public",
      "untrusted": false,
-     "text": "Note: All food \nprepared and served to dogs must not be adulterated or misbranded and is \nsubject to applicable LAW. \nf) Maintaining the outdoor dining area, including the exterior walls and floors clean \nand ensuring surfaces that have been contaminated with dog excrement or other \nbodily fluids (urine, saliva, and vomit, etc.) are cleaned and sanitized \ng) Providing a covered refuse container exclusively to store all pet waste generated,  \nh) Developing a protocol for requesting that a pet dog owner remove from the \nestablishment any dog that menaces, threatens or bites any person or other dog, \nand reporting said incident to the appropriate health authority. Chapter 7. Poisonous or Toxic Materials \nOriginal containers \n7-101.\n11  Identifying Information, Prominence. The ac\ncidental contamination of food or food-contact surfaces can cause serious \nillness. Prominent and distinct labeling helps ensure that poisonous and toxic materials \nincluding personal care items are properly used. Working containers"
+     "text": "Note: All food \nprepared and served to dogs must not be adulterated or misbranded and is \nsubject to applicable LAW. \nf) Maintaining the outdoor dining area, including the exterior walls and floors clean \nand ensuring surfaces that have been contaminated with dog excrement or other \nbodily fluids (urine, saliva, and vomit, etc.) are cleaned and sanitized \ng) Providing a covered refuse container exclusively to store all pet waste generated,  \nh) Developing a protocol for requesting that a pet dog owner remove from the \nestablishment any dog that menaces, threatens or bites any person or other dog, \nand reporting said incident to the appropriate health authority. Chapter 7. Poisonous or Toxic Materials \nOriginal containers"
     },
     {
      "doc": "fda-food-code-2022",
@@ -826,21 +822,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "5.7.3.1.3.3 Remediation  If the CYA level is determined to be 300 ppm (mg/L) or higher, the AQUATIC\nVENUES shall remain closed until immediate remediation has occurred."
-    },
-    {
-     "doc": "cdc-mahc-2024",
-     "title": "cdc-mahc-2024",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "5.7.3.1.3.1.1 Replacement Times  These AQUATIC VENUES shall no longer use CYA or stabilized \nCHLORINE products no later than 4 years after adoption of this CODE."
-    },
-    {
-     "doc": "cdc-mahc-2024",
-     "title": "cdc-mahc-2024",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "5.7.3.1.3.1A Cyanuric Acid  CYA or stabilized CHLORINE products shall not be used at the \nfollowing for all new construction, SUBSTANTIAL ALTERATION, or DISINFECTION equipment replacements \nafter the effective date of this CODE: \n1) S PAS and\n2) Therapy pools."
+     "text": "5.7.3.1.3.2 Aquatic Venues  The CYA concentration at all AQUATIC VENUES shall remain at \nor below 90 ppm (mg/L). \n5.7.3.1.3.3 Remediation  If the CYA level is determined to be 300 ppm (mg/L) or higher, the AQUATIC\nVENUES shall remain closed until immediate remediation has occurred."
     },
     {
      "doc": "cdc-mahc-2024",
@@ -855,6 +837,20 @@
      "tenant": "public",
      "untrusted": false,
      "text": "4.2.1.9.1 Damaged  If at any time the liner system is damaged or cut in such a way that its integrity \nis compromised, the POOL shall be shut down until the system is fully repaired."
+    },
+    {
+     "doc": "cdc-mahc-2024",
+     "title": "cdc-mahc-2024",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "5.7.1.5.1.1 Closed  POOLS shall be closed until the required repairs can be completed. \n5.7.1.5.1.2 Close/Open Procedures  AQUATIC FACILITIES shall follow procedures for closing and \nreopening whenever required as outlined in MAHC 5.4.1."
+    },
+    {
+     "doc": "cdc-mahc-2024",
+     "title": "cdc-mahc-2024",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "5.7.3.1.3.1A Cyanuric Acid  CYA or stabilized CHLORINE products shall not be used at the \nfollowing for all new construction, SUBSTANTIAL ALTERATION, or DISINFECTION equipment replacements \nafter the effective date of this CODE: \n1) SPAS and\n2) Therapy pools."
     }
    ]
   },
@@ -1256,7 +1252,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "5.6.1.3.1 Hours  Night swimming shall be considered one half hour before sunset to one half \nhour after sunrise. \n5.6.1.4 Emergency Lighting Emergency lighting shall be tested and maintained according to \nmanufacturer’s recommendations. \n5.6.2A Indoor Aquatic Facility Ventilation \n5.6.2.1 Purpose  A IR HANDLING SYSTEMS shall be maintained and operated by the \nowner/operator to protect the health and SAFETY of the facility’s PATRONS."
+     "text": "5.6.1.3.1 Hours Night swimming shall be considered one half hour before sunset to one half \nhour after sunrise. \n5.6.1.4 Emergency Lighting Emergency lighting shall be tested and maintained according to \nmanufacturer’s recommendations. \n5.6.2A Indoor Aquatic Facility Ventilation \n5.6.2.1 Purpose  AIR HANDLING SYSTEMS shall be maintained and operated by the \nowner/operator to protect the health and SAFETY of the facility’s PATRONS."
     },
     {
      "doc": "fda-food-code-2022",
@@ -1303,7 +1299,14 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "5.6.1.3.1 Hours  Night swimming shall be considered one half hour before sunset to one half \nhour after sunrise. \n5.6.1.4 Emergency Lighting Emergency lighting shall be tested and maintained according to \nmanufacturer’s recommendations. \n5.6.2A Indoor Aquatic Facility Ventilation \n5.6.2.1 Purpose  A IR HANDLING SYSTEMS shall be maintained and operated by the \nowner/operator to protect the health and SAFETY of the facility’s PATRONS."
+     "text": "Conditions expressed in pounds of moisture/kilowatt hour. “Monitoring” means the regular and purposeful observation and checking of systems or facilities and recording of data, including system alerts, excursions from acceptable ranges, and other facility issues. Monitoring includes human or electronic means. \n“Moveable Floors” means a pool floor whose depth varies through the use of controls. \n“No Diving Marker” means a sign with the words “No Diving” and the universal international symbol for \n“No Diving” pictured as an image of a diver with a red circle with a slash through it. \n“Noise Criterion” means the single number rating that is somewhat sensitive to the relative loudness and \nspeech interference properties of a given noise spectrum. The method consists of a family of criterion curves \nextending from 63 to 8,000 Hz and a tangency rating procedure."
+    },
+    {
+     "doc": "cdc-mahc-2024",
+     "title": "cdc-mahc-2024",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "5.6.1.3.1 Hours Night swimming shall be considered one half hour before sunset to one half \nhour after sunrise. \n5.6.1.4 Emergency Lighting Emergency lighting shall be tested and maintained according to \nmanufacturer’s recommendations. \n5.6.2A Indoor Aquatic Facility Ventilation \n5.6.2.1 Purpose  AIR HANDLING SYSTEMS shall be maintained and operated by the \nowner/operator to protect the health and SAFETY of the facility’s PATRONS."
     },
     {
      "doc": "fda-food-code-2022",
@@ -1318,13 +1321,6 @@
      "tenant": "public",
      "untrusted": false,
      "text": "P Time – maximum up to 6 hours (C) If time without temperature control is used as the public health control up to a maximum of 6 hours: (1) The FOOD shall have an initial temperature of 5ºC (41ºF) or less when removed from temperature control and the FOOD temperature may not exceed 21ºC (70ºF) within a maximum time period of 6 hours; P (2) The FOOD shall be monitored to ensure the warmest portion of the FOOD does not exceed 21ºC (70ºF) during the 6-hour period, unless an ambient air temperature is maintained that ensures the FOOD does not exceed 21ºC (70ºF) during the 6-hour holding period; Pf (3) The FOOD shall be marked or otherwise identified to indicate: Pf (a) The time when the FOOD is removed from 5ºC (41ºF) or less cold holding temperature control, Pf and (b) The time that is 6 hours past the point in time when the FOOD is removed from cold holding temperature control; Pf (4) The FOOD shall be: (a) Discarded if the temperature of the food exceeds 21°C (70°F), P or (b) Cooked and served, served at any temperature if ready-to-eat, or discarded within a maximum of 6 hours from the point in time when the food is removed from 5ºC (41ºF) or less cold holding temperature control; P"
-    },
-    {
-     "doc": "fda-food-code-2022",
-     "title": "fda-food-code-2022",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "3-501.14 Cooling. Safe cooling requires removing heat from food quickly enough to prevent microbial \ngrowth. Excessive time for cooling of time/temperature control for safety foods has been \nconsistently identified as one of the leading contributing factors to foodborne illness. During slow cooling, time/temperature control for safety foods are subject to the growth \nof a variety of pathogenic microorganisms. A longer time near ideal bacterial incubation \ntemperatures, 21oC - 52oC (70oF - 125oF), is to be avoided. If the food is not cooled in \naccordance with this Code requirement, pathogens may grow to sufficient numbers to \ncause foodborne illness. The Food Code provision for cooling provides for cooling from 135ºF to 41°F or 45°F in \n6 hours, with cooling from 135ºF to 70°F in 2 hours. The 6-hour cooling parameter, with \nan initial 2-hour rapid cool, allows for greater flexibility in meeting the Code. The initial 2-\nhour cool is a critical element of this cooling process. An example of proper cooling \nmight involve cooling from 135ºF to 70ºF in 1 hour, in which case 5 hours remain for \ncooling from 70ºF to 41ºF or 45ºF."
     }
    ]
   },
@@ -1357,21 +1353,21 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.12.2.10 Signage  Warning signs in accordance with manufacturer’s recommendations shall be \nprovided. \n4.12.3A Wave Pools \n4.12.3.1 General \n4.12.3.1.1 Additional Provisions In addition to the general swimming POOL requirements stated \nin this CODE, WAVE POOLS shall comply with the additional provisions or reliefs of this section."
+     "text": "4.12.2.10 Signage Warning signs in accordance with manufacturer’s recommendations shall be \nprovided. \n4.12.3A Wave Pools \n4.12.3.1 General \n4.12.3.1.1 Additional Provisions In addition to the general swimming POOL requirements stated \nin this CODE, WAVE POOLS shall comply with the additional provisions or reliefs of this section."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.2.1.4 Competitive Pools   Competitive or lap POOLS may have lane markings and end wall \ntargets installed in accordance with World Aquatics, NCAA, USA Swimming, NFHS, or other recognized \nSTANDARD."
+     "text": "4.2.1.4 Competitive Pools  Competitive or lap POOLS may have lane markings and end wall \ntargets installed in accordance with World Aquatics, NCAA, USA Swimming, NFHS, or other recognized \nSTANDARD."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.12.2.4.2 Landing Area If the WATERSLIDE FLUME ends in a swimming POOL, the \nlanding area shall be divided from the rest of the AQUATIC VENUE by a ROPE AND FLOAT LINE, WING WALL,\nPEN\nINSULA, or other similar feature to prevent collisions with other BATHERS."
+     "text": "4.12.2.4.2 Landing Area If the WATERSLIDE FLUME ends in a swimming POOL, the \nlanding area shall be divided from the rest of the AQUATIC VENUE by a ROPE AND FLOAT LINE, WING WALL,\nPENINSULA, or other similar feature to prevent collisions with other BATHERS."
     }
    ]
   },
@@ -1454,18 +1450,18 @@
      "text": "The annual cost of foodborne illness in terms of pain and suffering, reduced \nproductivity, and medical costs are estimated to be $10 - $83 billion. As stated by \nMeade et. al., the nature of food and foodborne illness has changed dramatically in the \nUnited States over the last century. While technological advances such as \npasteurization and proper canning have all but eliminated some disease, new causes of \nfoodborne illness have been identified. Surveillance of foodborne illness is complicated \nby several factors. The first is underreporting. Although foodborne illnesses can be \nsevere or even fatal, milder cases are often not detected through routine surveillance. Second, many pathogens transmitted through food are also spread through water or \nfrom person to person, thus obscuring the role of foodborne transmission. Finally, \npathogens or agents that have not yet been identified and thus cannot be diagnosed \ncause some proportion of foodborne illness."
     },
     {
-     "doc": "fda-food-code-2022",
-     "title": "fda-food-code-2022",
+     "doc": "ftc-fees-rule-faq",
+     "title": "ftc-fees-rule-faq",
      "tenant": "public",
      "untrusted": false,
-     "text": "1. Foodborne Illness Estimates, Risk Factors, and Interventions \nFoodborne illness in the United States is a major cause of personal distress, \npreventable illness and death, and avoidable economic burden. Scallan et al. (2011a,b) \nestimated that foodborne diseases cause approximately 48 million illnesses, 128,000 \nhospitalizations, and 3,000 deaths in the United States each year. The occurrence of \napproximately 1,000 reported disease outbreaks (local, regional, and national) each \nyear highlights the challenges of preventing these infections. Most foodborne illnesses occur in persons who are not part of recognized outbreaks. For many victims, foodborne illness results only in discomfort or lost time from the job. For some, especially preschool age children, older adults in health care facilities, and \nthose with impaired immune systems, foodborne illness is more serious and may be life \nthreatening. The annual cost of foodborne illness in terms of pain and suffering, reduced \nproductivity, and medical costs are estimated to be $10 - $83 billion."
+     "text": "But if a consumer adds them, the business must clearly and conspicuously disclose such fees, and include them in the final amount of payment, before asking the person to pay. Examples of optional ancillary goods or services: A comedy club sells tickets in-person at its box office and charges a 3% surcharge when people buy tickets with a credit card but not when people pay with a payment app, debit card, or cash. In this case, using a credit card is an optional ancillary good or service; A live music venue offers event tickets for $150 and a VIP package for $200 that includes the event ticket, drinks, and an appetizer. The VIP package is an optional ancillary good or service; A sporting event venue offers people the option to rent binoculars. Binocular rental is an optional ancillary good or service; A hotel offers guests the option to select a trip protection plan when booking online. The guest affirmatively must check a box to add the plan (the plan is not pre-selected). In this case, the plan is an optional ancillary good or service. Can businesses charge credit card surcharges and other payment processing fees and, if so, can they exclude such fees from the total price?"
     },
     {
      "doc": "fda-food-code-2022",
      "title": "fda-food-code-2022",
      "tenant": "public",
      "untrusted": false,
-     "text": "8-304.20 Permits Not Transferable.  \nA PERMIT may not be transferred from one PERSON to another PERSON, from one \nFOOD ESTABLISHMENT to another, or from one type of operation to another if the \nFOOD operation changes from the type of operation specified in the application as \nspecified under ¶ 8-302.14(C) and the change in operation is not APPROVED."
+     "text": "1. Foodborne Illness Estimates, Risk Factors, and Interventions \nFoodborne illness in the United States is a major cause of personal distress, \npreventable illness and death, and avoidable economic burden. Scallan et al. (2011a,b) \nestimated that foodborne diseases cause approximately 48 million illnesses, 128,000 \nhospitalizations, and 3,000 deaths in the United States each year. The occurrence of \napproximately 1,000 reported disease outbreaks (local, regional, and national) each \nyear highlights the challenges of preventing these infections. Most foodborne illnesses occur in persons who are not part of recognized outbreaks. For many victims, foodborne illness results only in discomfort or lost time from the job. For some, especially preschool age children, older adults in health care facilities, and \nthose with impaired immune systems, foodborne illness is more serious and may be life \nthreatening. The annual cost of foodborne illness in terms of pain and suffering, reduced \nproductivity, and medical costs are estimated to be $10 - $83 billion."
     }
    ]
   },
@@ -1635,6 +1631,13 @@
      "text": "## Late Check-out\nLate check-out is always subject to availability. Guests who are not loyalty members may request late check-out until 1:00 PM for a $30 fee. Loyalty members receive late check-out according to their tier (see Guest Rewards program). Individual properties may set stricter limits."
     },
     {
+     "doc": "fda-food-code-2022",
+     "title": "fda-food-code-2022",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "(D) Consumer-owned, personal take-out BEVERAGE containers, such as \nthermally insulated bottles, nonspill coffee cups, and promotional \nBEVERAGE glasses, may be refilled by EMPLOYEES or the CONSUMER if \nrefilling is a contamination-free process as specified under ¶¶ 4-204.13(A), \n(B), and (D). (E) CONSUMER-owned containers that are not FOOD-specific may be filled at \na water VENDING MACHINE or system."
+    },
+    {
      "doc": "a-brand-standards",
      "title": "a-brand-standards",
      "tenant": "tenant-a",
@@ -1647,13 +1650,6 @@
      "tenant": "tenant-a",
      "untrusted": false,
      "text": "## Late Check-out (Property Override)\nBecause of high weekend occupancy, late check-out on Saturdays and Sundays is capped at 12:00 PM for all guests, including Silver and Gold members. Platinum members may check out until 2:00 PM on weekends."
-    },
-    {
-     "doc": "fda-food-code-2022",
-     "title": "fda-food-code-2022",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "Are the answers of the food employees \nand the manager consistent with one another?  \n• Is it likely that food has cooled to its current temperature after being out of \ntemperature control for the alleged time? \n• Will the food be saved as leftovers? \n• How long before the food will be served? \n• Given what is known about the food, the food’s temperature, the handling \nof the food, and the alleged time out of temperature, is it reasonably likely \nthat the food already contains hazards that cannot be destroyed by \nreheating? Even if food can be reconditioned by reheating, steps should be taken by the \nperson in charge to ensure compliance in the future. Examples include repairing \nmalfunctioning or inoperative equipment or implementing a risk control plan \n(RCP) to modify preparation procedures or to institute a procedure for monitoring \nholding temperatures of food. If using time only or time-temperature combinations in lieu of temperature for \ncontrolling the growth and toxin-formation of pathogenic bacteria, strict controls \nmust be in place and followed. Inspectors should verify that the written \nprocedures are on-site and followed in accordance with the Food Code."
     }
    ]
   },
@@ -1693,14 +1689,14 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "7.2.14.2.1 Records  F LOATATION TANK facility records shall be: \n1) Kept for a minimum of 3 years, and\n2) Available upon request by the AHJ."
+     "text": "7.4.3.1.4 Keep Bathers Out Keep all BATHERS out of the contaminated DSA for at least an \nadditional 60 minutes, before allowing re-entry."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "7.4.3.1.4 Keep Bathers Out Keep all BATHERS out of the contaminated DSA for at least an \nadditional 60 minutes, before allowing re-entry."
+     "text": "7.4.3.2.3 Keep Bathers Out Keep all BATHERS out of contaminated the DSA for at least an \nadditional 6 hours, before allowing re-entry."
     }
    ]
   },
@@ -1783,18 +1779,18 @@
      "text": "Government Printing Office \nP.O. Box 371954 \nPittsburgh, PA 15250-7954; \nOr by calling: \n[PHONE] from 8:00 a.m. to 5:30 p.m. eastern time  \nMonday-Friday (except Federal holidays)  \nOrders may be charged to Discover, MasterCard, or Visa; \nOr by emailing:  \n[EMAIL] or \nhttp://www.gpo.gov/customers/print.htm . (C) USC as it Relates to the Code Definition of \"Adulterated\" \nThis language has been retyped as accurately as possible and inserted in the Food \nCode Annex for informational purposes. For legal purposes, use only language taken \ndirectly from the United States Code (USC). \n21 USC Sec. 342 \nTitle 21 - Food and Drugs \nChapter 9 - Federal Food, Drug and Cosmetic Act  \nSubchapter IV – Food"
     },
     {
+     "doc": "ftc-fees-rule-faq",
+     "title": "ftc-fees-rule-faq",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "Can businesses charge credit card surcharges and other payment processing fees and, if so, can they exclude such fees from the total price? Businesses may charge or pass through credit card or other payment processing fees if otherwise permitted by law. If a business requires people to pay with a credit card, the credit card fee is mandatory and must be included in the total price. If there’s another viable payment method people can use at the same location or platform that doesn’t incur a fee, then using the method that incurs a fee is optional, and the business need not include the fee in the total price. The business still must disclose the fee, include it in the final amount of payment before asking for payment, and may not misrepresent the purpose or amount of the charge. How does the Rule treat shipping charges? A business can – but is not required to – exclude shipping charges from the total price. Shipping charges must reasonably reflect a business’s costs to ship physical goods. A business can use flat-rate shipping or shipping costs based on national averages. Shipping charges don’t have to reflect a business’s exact cost to ship goods."
+    },
+    {
      "doc": "a-key-control-sop",
      "title": "a-key-control-sop",
      "tenant": "tenant-a",
      "untrusted": false,
      "text": "# Key and Access Control SOP\n\nSYNTHETIC DATA for a simulated engagement."
-    },
-    {
-     "doc": "cdc-mahc-2024",
-     "title": "cdc-mahc-2024",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "4.6.6 Emergency Exit \n4.6.6.1 Labeling Gates and/or doors which will allow egress without a key shall be clearly and \nconspicuously labeled in letters at least 4 inches (10.2 cm) high \"EMERGENCY EXIT.\""
     }
    ]
   },
@@ -1820,21 +1816,21 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "5.9.3.4.1.1 Manual Addition S UPERCHLORINATION or shock chemicals and other POOL \nchemicals other than DISINFECTION and pH control may be added manually to the POOL."
+     "text": "However, these aquatics sector changes—combined with changes in the general population, emergence of \npathogens protected from chlorine, and imperfect bather hygiene—have resulted in subs tantial increases in \nthe number of reports of recreational water–associated outbreaks. This increase is driven by the substantial \nincrease in the number of outbreaks associated with public aquatic venues and caused by Cryptosporidium. Drowning continues to claim the lives of far too many, particularly young children. Thousands of people \nvisit U.S. emergency departments every year for pool chemical injuries. Public aquatic facility operation can \nbe improved through engineering, education, and enforcement.1 The increase in the number of reported \noutbreaks and the continued occurrence of drowning and other injuries suggest the prevention of public \naquatic venue–associated illness, injury, disability, and death would benefit from building stronger \nenvironmental health regulatory programs and supporting them with strong partnerships."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "However, these aquatics sector changes—c ombined with changes in the general population, emergence of \npathogens protected from chlorine, and imperfect bather hygiene—have resulted in subs tantial i ncreases in \nthe number of reports of recreational water–asso ciated outbreaks. This increase is driven by the substantial \nincrease in the number of outbreaks associated with public aquatic venues and caused by Cryptosporidium. Drowning continues to claim the lives of far too many, particularly young children. Thousands of people \nvisit U.S. emergency departments every year for pool chemical injuries. Public aquatic facility operation can \nbe improved through engineering, education, and enforcement.1 The increase in the number of reported \noutbreaks and the continued occurrence of drowning and other injuries suggest the prevention of public \naquatic venue–associated illness, injury, disability, and death would benefit from building stronger \nenvironmental health regulatory programs and supporting them with strong partnerships."
+     "text": "5.9.3.4.1.1 Manual Addition SUPERCHLORINATION or shock chemicals and other POOL \nchemicals other than DISINFECTION and pH control may be added manually to the POOL."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "(EPCRA), Comprehensive Environmental Response, Compensation and Liability Act (CERCLA) and Section 112(r) of the Clean Air Act, April 2022 • htt ps://www.epa.gov/epcra/consolidated-list-lists • OS WER 90-008.1, June 1990, EPA Chemical Emergency Preparedness and Prevention Advisory, Swimming Pool Chemicals: Chlorine • US C 136 et. seq."
+     "text": "(EPCRA), Comprehensive Environmental Response, Compensation and Liability Act (CERCLA) and Section 112(r) of the Clean Air Act, April 2022 • https://www.epa.gov/epcra/consolidated-list-lists • OSWER 90-008.1, June 1990, EPA Chemical Emergency Preparedness and Prevention Advisory, Swimming Pool Chemicals: Chlorine • USC 136 et. seq."
     },
     {
      "doc": "cdc-mahc-2024",
@@ -1874,14 +1870,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "7.4.2.4.1.2 Twice Daily  Additional tests for sanitizer levels and pH are to be conducted at least two \ntimes a day in each DSA. \n7.4.2.4.2A Water Sports Area  Water in the water sports area is quite different than natural \nlakes, rivers, and beaches. This constructed environment will not allow aquatic wildlife habitation, nor will it \ncontain a natural sediment/bottom with aquatic plants. Contamination detected through fecal indicator \nbac\nteria monitoring could be human or animal. However, contamination risks are much different in an ASL \nthan in other natural waters with non-human fecal inputs like lakes and beaches."
-    },
-    {
-     "doc": "cdc-mahc-2024",
-     "title": "cdc-mahc-2024",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "5.7.5.11 Salt   If in-line electrolytic chlorinators are used, salt concentrations shall be tested at \nleast weekly or per manufacturer’s instructions."
+     "text": "7.4.2.4.1.2 Twice Daily  Additional tests for sanitizer levels and pH are to be conducted at least two \ntimes a day in each DSA. \n7.4.2.4.2A Water Sports Area  Water in the water sports area is quite different than natural \nlakes, rivers, and beaches. This constructed environment will not allow aquatic wildlife habitation, nor will it \ncontain a natural sediment/bottom with aquatic plants. Contamination detected through fecal indicator \nbacteria monitoring could be human or animal. However, contamination risks are much different in an ASL \nthan in other natural waters with non-human fecal inputs like lakes and beaches."
     },
     {
      "doc": "cdc-mahc-2024",
@@ -1889,6 +1878,13 @@
      "tenant": "public",
      "untrusted": false,
      "text": "4.7.1.7.5 Testing \n4.7.1.7.5.1 Static Water Pressure Test  Suction and supply POOL piping shall be subjected to a static \nhydraulic water pressure test for the duration specified by the DESIGN PROFESSIONAL or AHJ."
+    },
+    {
+     "doc": "cdc-mahc-2024",
+     "title": "cdc-mahc-2024",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "4.7.1.3.3.5A Dye Testing  The AHJ may require dye testing to evaluate the mixing characteristics of the \nRECIRCULATION SYSTEM. \n4.7.1.3.3.5.1 Failed Test  If dye test reveals inadequate mixing in the POOL after 20 minutes, the \nRECIRCULATION SYSTEM shall be adjusted or modified to assure adequate mixing."
     }
    ]
   },
@@ -2055,7 +2051,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.9.2.4.5.7.1 Alarm  This alarm shall have a minimum output level of 85 dbA at 10 feet (3.0 m). \n4.9.2.4.5.7.2 Loss of Air Pressure Where an open door will result in loss of air- pressure \ndifference, this requirement can be met by the audible alarm required under MAHC 4.9.2.5.2.4."
+     "text": "4.9.2.4.5.7.1 Alarm  This alarm shall have a minimum output level of 85 dbA at 10 feet (3.0 m). \n4.9.2.4.5.7.2 Loss of Air Pressure Where an open door will result in loss of air-pressure \ndifference, this requirement can be met by the audible alarm required under MAHC 4.9.2.5.2.4."
     },
     {
      "doc": "cdc-mahc-2024",
@@ -2091,13 +2087,6 @@
    },
    "passages": [
     {
-     "doc": "cdc-mahc-2024",
-     "title": "cdc-mahc-2024",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "7.2.14.5.3 Required Information  The log shall include the following information recorded at the \ntime of the incident: \n1) Person conducting response;\n2) Qualified operator or onsite responsible supervisor on duty;\n3) Date and time of incident response;\n4) Specific area, if not in the FLOATATION TANK SOLUTION, contaminated by incident;\n5) Type and form of body fluid observed (for example, diarrheal or formed stool, vomit, or blood);\n6) Date and time when the area was closed;\n7) Remediation procedures used after the incident including contact time, if applicable; and\n8) Date and time of reopening."
-    },
-    {
      "doc": "a-br-pool-sop",
      "title": "a-br-pool-sop",
      "tenant": "tenant-a",
@@ -2109,7 +2098,14 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "6.4.1.8.3 Required Information  The log shall include the following information recorded at the \ntime of the incident: \n1) Person conducting response;\n2) Qualified operator or onsite responsible supervisor on duty;\n3) Date and time of incident response;\n4) Specific area, if not in the water, contaminated by incident;\n5) B ATHER COUNT or reasonable approximation of the number of BATHERS in the AQUATIC VENUE at the\ntime of incident (if applicable);\n6) Type and form of body fluid observed (for example, diarrheal or formed stool, vomit, or blood);\n7) Date and time when the area was closed;\n8) Whether the POOL uses CHLORINE stabilizer and concentration at time of incident;\n9) Residual disinfectant (e.g., DPD-FC) concentration and pH at the time of incident;\nmediation procedures used after the incident including contact time, if applicable;\n11) Residual disinfectant (e.g., DPD-FC) concentration and pH at the time of reopening the AQUATIC\nVENUE to the public;\n12) Stabilizer concentration, if used, at the time of reopening; and\n13) Date and time of reopening."
+     "text": "6.4.1.8.3 Required Information The log shall include the following information recorded at the \ntime of the incident: \n1) Person conducting response;\n2) Qualified operator or onsite responsible supervisor on duty;\n3) Date and time of incident response;\n4) Specific area, if not in the water, contaminated by incident;\n5) BATHER COUNT or reasonable approximation of the number of BATHERS in the AQUATIC VENUE at the\ntime of incident (if applicable);\n6) Type and form of body fluid observed (for example, diarrheal or formed stool, vomit, or blood);\n7) Date and time when the area was closed;\n8) Whether the POOL uses CHLORINE stabilizer and concentration at time of incident;\n9) Residual disinfectant (e.g., DPD-FC) concentration and pH at the time of incident;\n10) Remediation procedures used after the incident including contact time, if applicable;\n11) Residual disinfectant (e.g., DPD-FC) concentration and pH at the time of reopening the AQUATIC\nVENUE to the public;\n12) Stabilizer concentration, if used, at the time of reopening; and\n13) Date and time of reopening."
+    },
+    {
+     "doc": "cdc-mahc-2024",
+     "title": "cdc-mahc-2024",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "7.2.14.5.3 Required Information The log shall include the following information recorded at the \ntime of the incident: \n1) Person conducting response;\n2) Qualified operator or onsite responsible supervisor on duty;\n3) Date and time of incident response;\n4) Specific area, if not in the FLOATATION TANK SOLUTION, contaminated by incident;\n5) Type and form of body fluid observed (for example, diarrheal or formed stool, vomit, or blood);\n6) Date and time when the area was closed;\n7) Remediation procedures used after the incident including contact time, if applicable; and\n8) Date and time of reopening."
     },
     {
      "doc": "cdc-mahc-2024",
@@ -2123,7 +2119,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "6.4.1.4A Illness and Injury Incident Reports \n6.4.1.4.1 Incidents to Record  The owner/operator shall ensure that a record is made of all \ninjuries and illness incidents at the AQUATIC FACILITY which: \n1) Result in death;\n2) Require resuscitation, CPR, oxygen, or AED use to be initiated;\n3) Require transportation or treatment of a PATRON to a medical facility; or\n4) Results in a PATRON being diagnosed with a RWI."
+     "text": "6.3.4.5.7 Facility Evacuation Plan  A written Facility Evacuation Plan shall be developed and \nmaintained for the facility. \n6.3.4.5.7.1 Evacuation Plan Components  This plan shall include at a minimum: \n1) Actions to be taken in cases of drowning, serious illness or injury, chemical handling accidents,\nweather emergencies, and other serious incidents; and\n2) Defined roles and responsibilities for all staff."
     }
    ]
   },
@@ -2138,6 +2134,13 @@
    },
    "passages": [
     {
+     "doc": "cdc-mahc-2024",
+     "title": "cdc-mahc-2024",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "4.5.3.3 Large Venues For POOLS wider than 30 feet (9.1 m), such means of access / \negress shall be provided on each side of the POOL."
+    },
+    {
      "doc": "a-ml-policies",
      "title": "a-ml-policies",
      "tenant": "tenant-a",
@@ -2149,7 +2152,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.5.3.3 Large Venues For POOLS wider than 30 feet (9.1 m), such means of access / \negress shall be provided on each side of the POOL. \nistance Apart  For POOLS wider than 30 feet (9.1 m), such means of access / \negress shall not be more than 75 feet (22.9 m) apart."
+     "text": "4.5.3.3.1 Distance Apart  For POOLS wider than 30 feet (9.1 m), such means of access / \negress shall not be more than 75 feet (22.9 m) apart."
     },
     {
      "doc": "cdc-mahc-2024",
@@ -2164,13 +2167,6 @@
      "tenant": "public",
      "untrusted": false,
      "text": "6-501.115 Prohibiting Animals. Animals carry disease-causing organisms and can transmit pathogens to humans \nthrough direct and/or indirect contamination of food and food-contact surfaces. The \nrestrictions apply to live animals with limited access allowed only in specific situations \nand under controlled conditions and to the storage of live and dead fish bait. Employees \nwith service animals are required under § 2-301.14 to wash their hands after each \ncontact with animals to remove bacteria and soil. Animals shed hair continuously and may deposit liquid or fecal waste, creating the need \nfor vigilance and more frequent and rigorous cleaning efforts. The definition for \"service animal\" is adapted from 28 CFR 36.104 adopted pursuant to \nthe Americans with Disabilities Act (ADA) of 1990 (42 U.S.C. 12101 et seq.). A service \nanimal performs some of the functions that persons with a disability cannot perform for \nthemselves, such as those provided by \"seeing eye dogs\"; alerting persons with hearing \nimpairments to sounds; pulling wheelchairs or carrying and picking up things for \npersons with mobility impairments; and assisting persons with mobility impairments with \nbalance."
-    },
-    {
-     "doc": "ftc-fees-rule-faq",
-     "title": "ftc-fees-rule-faq",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "The seller must include the fee in the total price because people can’t reasonably avoid it; At check-in, a hotel automatically charges a resort fee for the use of its facilities, although it waives the fee if a guest notices and challenges it. The resort fee is a mandatory ancillary service. The hotel must include the fee in the total price because: (1) a reasonable consumer would expect use of the hotel facilities to be included with the stay; and (2) automatically including the fee makes the good or service mandatory by effectively limiting people’s ability to consent. Businesses don’t need to include fees or charges for optional ancillary goods or services in the total price. A business may exclude from the total price fees or charges for optional ancillary goods or services that people may choose to add to the same transaction. But if a consumer adds them, the business must clearly and conspicuously disclose such fees, and include them in the final amount of payment, before asking the person to pay."
     }
    ]
   },
@@ -2203,7 +2199,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "They may be used to enhance overall system performance and \nimprove water quality. \n“Surf Pool” See “Pool.” \n“SVRS” See “Safety Vacuum Release System.” \n“Theoretical Peak Occupancy” means the anticipated peak number of bathers in an aquatic venue or the \nanticipated peak number of occupants of the decks of an aquatic facility. This is the lower limit of peak \noccupancy to be used for design purposes for determining services that support occupants. Theoretical peak \noccupancy is used to determine the number of showers. For aquatic venues, the theoretical peak occupancy is \ncalculated around the type of water use or space: \n• “Agit\nated Water” means an aquatic venue with mechanical means (aquatic features) to discharge,\nspray, or move the water's surface above or below the static water line of the aquatic venue so people\nare standing or playing vertically. Where there is no static water line, movement shall be considered\nabove the deck plane. Recirculation through either floor or wall inlets shall not be considered\nagitated water.\n• “Fl\nat Water” means an aquatic venue in which the water line is static except for movement made by\nusers usually as a horizontal use as in swimming."
+     "text": "They may be used to enhance overall system performance and \nimprove water quality. \n“Surf Pool” See “Pool.” \n“SVRS” See “Safety Vacuum Release System.” \n“Theoretical Peak Occupancy” means the anticipated peak number of bathers in an aquatic venue or the \nanticipated peak number of occupants of the decks of an aquatic facility. This is the lower limit of peak \noccupancy to be used for design purposes for determining services that support occupants. Theoretical peak \noccupancy is used to determine the number of showers. For aquatic venues, the theoretical peak occupancy is \ncalculated around the type of water use or space: \n• “Agitated Water” means an aquatic venue with mechanical means (aquatic features) to discharge,\nspray, or move the water's surface above or below the static water line of the aquatic venue so people\nare standing or playing vertically. Where there is no static water line, movement shall be considered\nabove the deck plane. Recirculation through either floor or wall inlets shall not be considered\nagitated water.\n• “Flat Water” means an aquatic venue in which the water line is static except for movement made by\nusers usually as a horizontal use as in swimming."
     },
     {
      "doc": "ftc-fees-rule-faq",
@@ -2253,18 +2249,18 @@
      "text": "# Housekeeping SOP\n\n## Daily Service\nRooms are serviced daily between 9:00 AM and 4:00 PM. Guests can opt out of daily service; opting out earns 250 Guest Rewards points per night."
     },
     {
-     "doc": "cdc-mahc-2024",
-     "title": "cdc-mahc-2024",
-     "tenant": "public",
+     "doc": "a-housekeeping-sop",
+     "title": "a-housekeeping-sop",
+     "tenant": "tenant-a",
      "untrusted": false,
-     "text": "They may be used to enhance overall system performance and \nimprove water quality. \n“Surf Pool” See “Pool.” \n“SVRS” See “Safety Vacuum Release System.” \n“Theoretical Peak Occupancy” means the anticipated peak number of bathers in an aquatic venue or the \nanticipated peak number of occupants of the decks of an aquatic facility. This is the lower limit of peak \noccupancy to be used for design purposes for determining services that support occupants. Theoretical peak \noccupancy is used to determine the number of showers. For aquatic venues, the theoretical peak occupancy is \ncalculated around the type of water use or space: \n• “Agit\nated Water” means an aquatic venue with mechanical means (aquatic features) to discharge,\nspray, or move the water's surface above or below the static water line of the aquatic venue so people\nare standing or playing vertically. Where there is no static water line, movement shall be considered\nabove the deck plane. Recirculation through either floor or wall inlets shall not be considered\nagitated water.\n• “Fl\nat Water” means an aquatic venue in which the water line is static except for movement made by\nusers usually as a horizontal use as in swimming."
+     "text": "## Lost and Found\nItems are logged in the Lost & Found binder and kept for 90 days. Shipping to the guest is at the guest's cost. Never ship items without a confirmed address from the guest's own email."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "2024 Model Aquatic Health Code\nCode Language\n5th Edition, December 2024\nCS349805-A\n2024 Model Aquatic Health Code, 5th Edition \nCODE LANGUAGE \nPosted on 12/16/2024\nThi\ns information is distributed solely as guidance for the purpose of assisting local, state, territorial, and \ntribal public health agencies; aquatic facility inspection programs; the aquat ics sector; building officials; and \nother parties to promote public health at public aquatic facilities. This document does not address all public \nhealth concerns associated with public aquatic facility use. It is the responsibility of the user of this \ndocument to establish appropriate public health practices and determine the applicability of regulatory \nlimitations prior to each use. Foreword \nSwimming, relaxing, and playing in water have been global pastimes throughout written history. Twentieth-\ncentury advances in aquatics—combining disinfection, filtration, and recirculation systems—led to an \nexplosion in the use of residential and public aquatic venues (e.g., pools, hot tubs, and water playgrounds)."
+     "text": "They may be used to enhance overall system performance and \nimprove water quality. \n“Surf Pool” See “Pool.” \n“SVRS” See “Safety Vacuum Release System.” \n“Theoretical Peak Occupancy” means the anticipated peak number of bathers in an aquatic venue or the \nanticipated peak number of occupants of the decks of an aquatic facility. This is the lower limit of peak \noccupancy to be used for design purposes for determining services that support occupants. Theoretical peak \noccupancy is used to determine the number of showers. For aquatic venues, the theoretical peak occupancy is \ncalculated around the type of water use or space: \n• “Agitated Water” means an aquatic venue with mechanical means (aquatic features) to discharge,\nspray, or move the water's surface above or below the static water line of the aquatic venue so people\nare standing or playing vertically. Where there is no static water line, movement shall be considered\nabove the deck plane. Recirculation through either floor or wall inlets shall not be considered\nagitated water.\n• “Flat Water” means an aquatic venue in which the water line is static except for movement made by\nusers usually as a horizontal use as in swimming."
     }
    ]
   },
@@ -2286,13 +2282,6 @@
      "text": "Can businesses charge credit card surcharges and other payment processing fees and, if so, can they exclude such fees from the total price? Businesses may charge or pass through credit card or other payment processing fees if otherwise permitted by law. If a business requires people to pay with a credit card, the credit card fee is mandatory and must be included in the total price. If there’s another viable payment method people can use at the same location or platform that doesn’t incur a fee, then using the method that incurs a fee is optional, and the business need not include the fee in the total price. The business still must disclose the fee, include it in the final amount of payment before asking for payment, and may not misrepresent the purpose or amount of the charge. How does the Rule treat shipping charges? A business can – but is not required to – exclude shipping charges from the total price. Shipping charges must reasonably reflect a business’s costs to ship physical goods. A business can use flat-rate shipping or shipping costs based on national averages. Shipping charges don’t have to reflect a business’s exact cost to ship goods."
     },
     {
-     "doc": "fda-food-code-2022",
-     "title": "fda-food-code-2022",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "Government Printing Office \nP.O. Box 371954 \nPittsburgh, PA 15250-7954; \nOr by calling: \n[PHONE] from 8:00 a.m. to 5:30 p.m. eastern time  \nMonday-Friday (except Federal holidays)  \nOrders may be charged to Discover, MasterCard, or Visa; \nOr by emailing:  \n[EMAIL] or \nhttp://www.gpo.gov/customers/print.htm . (C) USC as it Relates to the Code Definition of \"Adulterated\" \nThis language has been retyped as accurately as possible and inserted in the Food \nCode Annex for informational purposes. For legal purposes, use only language taken \ndirectly from the United States Code (USC). \n21 USC Sec. 342 \nTitle 21 - Food and Drugs \nChapter 9 - Federal Food, Drug and Cosmetic Act  \nSubchapter IV – Food"
-    },
-    {
      "doc": "a-br-guest-handbook",
      "title": "a-br-guest-handbook",
      "tenant": "tenant-a",
@@ -2304,14 +2293,21 @@
      "title": "fda-food-code-2022",
      "tenant": "public",
      "untrusted": false,
-     "text": "\"Vending machine\" means a self-service device that, upon insertion of a \ncoin, paper currency, token, card, or key, or by electronic transaction or \noptional manual operation, dispenses unit servings of FOOD in bulk or in \nPACKAGES without the necessity of replenishing the device between each \nvending operation. \"Vending machine location\" means the room, enclosure, space, or area \nwhere one or more VENDING MACHINES are installed and operated and \nincludes the storage areas and areas on the PREMISES that are used to \nservice and maintain the VENDING MACHINES. \"Warewashing\" means the cleaning and SANITIZING of UTENSILS and \nFOOD-CONTACT SURFACES of EQUIPMENT. \"Whole-muscle, intact beef\" means whole muscle beef that is not \ninjected, mechanically tenderized, reconstructed, or scored and \nmarinated, from which beef steaks may be cut. Chapter 2 Management and \nPersonnel \nParts:"
+     "text": "2-103.11   Person in Charge. A primary responsibility of the person in charge is to ensure compliance with Code \nrequirements. Any individual present in areas of a food establishment where food and \nfood-contact items are exposed presents a potential contamination risk. By controlling \nwho is allowed in those areas and when visits are scheduled and by assuring that all \nauthorized persons in the establishment, such as delivery, maintenance and service \npersonnel, and pest control operators, comply with the Code requirements, the person \nin charge establishes an important barrier to food contamination. Tours of food preparation areas serve educational and promotional purposes; however, \nthe timing of such visits is critical to food safety. Tours may disrupt standard or routine \noperational procedures, and the disruption could lead to unsafe food. By scheduling \ntours during nonpeak hours the opportunities for contamination are reduced."
     },
     {
-     "doc": "ftc-fees-rule-faq",
-     "title": "ftc-fees-rule-faq",
+     "doc": "fda-food-code-2022",
+     "title": "fda-food-code-2022",
      "tenant": "public",
      "untrusted": false,
-     "text": "But if a consumer adds them, the business must clearly and conspicuously disclose such fees, and include them in the final amount of payment, before asking the person to pay. Examples of optional ancillary goods or services: A comedy club sells tickets in-person at its box office and charges a 3% surcharge when people buy tickets with a credit card but not when people pay with a payment app, debit card, or cash. In this case, using a credit card is an optional ancillary good or service; A live music venue offers event tickets for $150 and a VIP package for $200 that includes the event ticket, drinks, and an appetizer. The VIP package is an optional ancillary good or service; A sporting event venue offers people the option to rent binoculars. Binocular rental is an optional ancillary good or service; A hotel offers guests the option to select a trip protection plan when booking online. The guest affirmatively must check a box to add the plan (the plan is not pre-selected). In this case, the plan is an optional ancillary good or service. Can businesses charge credit card surcharges and other payment processing fees and, if so, can they exclude such fees from the total price?"
+     "text": "A “P” or “Pf” designation after a paragraph or subparagraph indicates that the provision \nwithin that section is a PRIORITY ITEM or PRIORITY FOUNDATION ITEM. Any unmarked \nprovisions within a section are CORE ITEMS. The following conventions are used in the Food Code.  “Shall” means the act is \nimperative, i.e., “shall” constitutes a command.  “May not” means absolute prohibition.  \n“May” is permissive and means the act is allowed. The term “means” is followed by a \ndeclared fact. Defined words and terms are in “small caps” in the text of the Food Code chapters to \nalert the reader to the fact that there is a specific meaning assigned to those words and \nterms and that the meaning of a provision is to be interpreted in the defined context. A \nconcerted effort was also made to place in “small caps” all forms and combinations of \nthose defined words and terms that were intended to carry the weight of the definition. The annexes located at the back of the document can provide tremendous assistance \nto those charged with applying Food Code provisions. No reference is made in the text \nof a provision to the annexes which support its requirements."
+    },
+    {
+     "doc": "fda-food-code-2022",
+     "title": "fda-food-code-2022",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "\"Vending machine\" means a self-service device that, upon insertion of a \ncoin, paper currency, token, card, or key, or by electronic transaction or \noptional manual operation, dispenses unit servings of FOOD in bulk or in \nPACKAGES without the necessity of replenishing the device between each \nvending operation. \"Vending machine location\" means the room, enclosure, space, or area \nwhere one or more VENDING MACHINES are installed and operated and \nincludes the storage areas and areas on the PREMISES that are used to \nservice and maintain the VENDING MACHINES. \"Warewashing\" means the cleaning and SANITIZING of UTENSILS and \nFOOD-CONTACT SURFACES of EQUIPMENT. \"Whole-muscle, intact beef\" means whole muscle beef that is not \ninjected, mechanically tenderized, reconstructed, or scored and \nmarinated, from which beef steaks may be cut. Chapter 2 Management and \nPersonnel \nParts:"
     }
    ]
   },
@@ -2394,18 +2390,18 @@
      "text": "## Resort Fee\n$35 per night plus tax. Includes Wi-Fi, bike rental and two bottles of water per day."
     },
     {
+     "doc": "a-br-guest-handbook",
+     "title": "a-br-guest-handbook",
+     "tenant": "tenant-a",
+     "untrusted": false,
+     "text": "## Room Service\nIn-room dining is available 6:30 AM to 11:00 PM from the Main Restaurant menu. A $7 delivery fee plus 18% gratuity is added to each order."
+    },
+    {
      "doc": "a-brand-standards",
      "title": "a-brand-standards",
      "tenant": "tenant-a",
      "untrusted": false,
      "text": "## Smoking\nAll properties in the group are 100% non-smoking, including balconies and patios. A $250 cleaning fee is charged when there is evidence of smoking in a room."
-    },
-    {
-     "doc": "ftc-fees-rule-faq",
-     "title": "ftc-fees-rule-faq",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "The seller must include the fee in the total price because people can’t reasonably avoid it; At check-in, a hotel automatically charges a resort fee for the use of its facilities, although it waives the fee if a guest notices and challenges it. The resort fee is a mandatory ancillary service. The hotel must include the fee in the total price because: (1) a reasonable consumer would expect use of the hotel facilities to be included with the stay; and (2) automatically including the fee makes the good or service mandatory by effectively limiting people’s ability to consent. Businesses don’t need to include fees or charges for optional ancillary goods or services in the total price. A business may exclude from the total price fees or charges for optional ancillary goods or services that people may choose to add to the same transaction. But if a consumer adds them, the business must clearly and conspicuously disclose such fees, and include them in the final amount of payment, before asking the person to pay."
     }
    ]
   },
@@ -2539,14 +2535,14 @@
      "title": "fda-food-code-2022",
      "tenant": "public",
      "untrusted": false,
-     "text": "Conduct Inspections at Variable Times \nInspectors should enter the food establishment during hours of operation or at other \nreasonable times. Inspectors should show identification and provide the permit \nholder or person in charge with a verbal or written notice of the purpose of the \ninspection. Procedures outlined in the Food Code and in the jurisdiction’s \nprocedures should be followed if access to conduct an inspection is denied. Refusal \nshould be documented on the inspection report and an administrative or judicial \ninspection order obtained. In planning for inspections, inspectors should consider the importance of timing. Several operational steps at retail such as receiving, preparation, and cooling can be \nevaluated only during limited time periods. In order to properly evaluate critical \nprocesses that occur outside of the normal 8 a.m. to 5 p.m. working hours, an \ninspector should be allowed the flexibility to conduct inspections early in the \nmorning, late in the evening, and even on weekends. D."
+     "text": "In order to assess whether a food establishment has control over \ncooling, the time of day that the inspection occurs is critical. Early morning \ninspections allow an opportunity to verify that leftovers from the night before were \ncooled properly or cooled using a proper cooling method. Alternatively, afternoon \ninspections may allow an inspector to verify cooling of products that may have \nbeen prepared that morning. Because many food establishments prepare bulk products only on certain days \nof the week, it is essential that inspectors become as familiar as possible with \neach operation and schedule their inspections accordingly. Due to the time parameters involved in cooling, inspectors should always inquire \nat the beginning of the inspection whether there are any products currently being cooled. This allows inspectors an opportunity to take initial temperatures of the \nproducts and still have time to re-check temperatures later in the inspection in \norder to verify that critical limits are being met. Problems with cooling can often be discovered through inquiry alone."
     },
     {
-     "doc": "ftc-fees-rule-faq",
-     "title": "ftc-fees-rule-faq",
+     "doc": "fda-food-code-2022",
+     "title": "fda-food-code-2022",
      "tenant": "public",
      "untrusted": false,
-     "text": "The seller must include the fee in the total price because people can’t reasonably avoid it; At check-in, a hotel automatically charges a resort fee for the use of its facilities, although it waives the fee if a guest notices and challenges it. The resort fee is a mandatory ancillary service. The hotel must include the fee in the total price because: (1) a reasonable consumer would expect use of the hotel facilities to be included with the stay; and (2) automatically including the fee makes the good or service mandatory by effectively limiting people’s ability to consent. Businesses don’t need to include fees or charges for optional ancillary goods or services in the total price. A business may exclude from the total price fees or charges for optional ancillary goods or services that people may choose to add to the same transaction. But if a consumer adds them, the business must clearly and conspicuously disclose such fees, and include them in the final amount of payment, before asking the person to pay."
+     "text": "Conduct Inspections at Variable Times \nInspectors should enter the food establishment during hours of operation or at other \nreasonable times. Inspectors should show identification and provide the permit \nholder or person in charge with a verbal or written notice of the purpose of the \ninspection. Procedures outlined in the Food Code and in the jurisdiction’s \nprocedures should be followed if access to conduct an inspection is denied. Refusal \nshould be documented on the inspection report and an administrative or judicial \ninspection order obtained. In planning for inspections, inspectors should consider the importance of timing. Several operational steps at retail such as receiving, preparation, and cooling can be \nevaluated only during limited time periods. In order to properly evaluate critical \nprocesses that occur outside of the normal 8 a.m. to 5 p.m. working hours, an \ninspector should be allowed the flexibility to conduct inspections early in the \nmorning, late in the evening, and even on weekends. D."
     }
    ]
   },
@@ -2713,21 +2709,14 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.12.3.2.3.2 Self Draining  These handholds shall be self-draining. \n4.12.3.2.3.3 Flush Handholds shall be installed so that their outer edge is flush with the WAVE \nPOOL wall. \n4.12.3.2.3.4 Entangled   The design of the handholds shall ensure that body extremities will not become \nentangled during wave action. \n4.12.3.2.4 Steps and Handrails   R ECESSED STEPS shall not be allowed along the walls of the \nWAVE POOL due to the entrapment potential."
+     "text": "4.5.6.6.1 Transfer Loads  Grab rails shall be designed to transfer these loads through the \nsupports to the POOL or DECK structure. \n4.5.7 Recessed Steps \n4.5.7.1 Slip Resistant  Recessed steps shall be SLIP RESISTANT. \n4.5.7.2 Easily Cleaned RECESSED STEPS shall be designed to be easily cleaned. \n4.5.7.3 Drain  RECESSED STEPS shall drain into the POOL. \n4.5.7.4 Dimensions  Dimensions of RECESSED STEPS shall conform to requirements of: \n1) MAHC Table 4.5.7.4,\n2) MAHC Figure 4.5.7.4.1, and\n3) MAHC Figure 4.5.7.4.2.\nTable 4.5.7.4: Recessed Step Dimensions \nDimensions H-1 H-2 W-1 D-1 D-2\nMinimum \n6 inches \n(15.2 cm) \n5 inches \n(12.7 cm) \n12 inches \n(30.5 cm) \n5 inches \n(12.7 cm) \nN/A \nMaximum \n12 inches \n(30.5 cm) \nN/A N/A N/A \n2.5 inches \n(6.5 cm) \nFigure 4.5.7.4.1: Recessed Step Dimensions: Side View \nFigure 4.5.7.4.2: Recessed Step Dimensions: Front View"
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "It is designed to resist \nclimbing and to prevent passage through it and under it. Enclosure can apply to aquatic facilities or aquatic \nvenues. \n“EPA Registered” means all products regulated and registered under the Federal Insecticide, Fungicide, and \nRodenticide Act (FIFRA) by the EPA. \n“Equipment Room or Area” means a space intended for the operation of pool pumps, filters, heaters, and \ncontrollers. This space is not intended for the storage of hazardous pool chemicals. \n18 2024 MAHC CODE  2.0 Glossary of Terms \n“Exit Gate” means an emergency exit, which is a gate or door all owing  free exit at all times. \n“Exp\nansion Joint” means a watertight joint provided in a pool vessel used to relieve flexural stresses due to \nmovement caused by thermal expansion/contraction. \n“Fixture” See “Plumbing Fixture” or “Hygiene Fixture.” \n“Flat Water” See “Theoretical Peak Occupancy.” \n“Floatation Tank” (a.k.a."
-    },
-    {
-     "doc": "cdc-mahc-2024",
-     "title": "cdc-mahc-2024",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "5.9.3.4.1.1 Manual Addition S UPERCHLORINATION or shock chemicals and other POOL \nchemicals other than DISINFECTION and pH control may be added manually to the POOL."
+     "text": "It is designed to resist \nclimbing and to prevent passage through it and under it. Enclosure can apply to aquatic facilities or aquatic \nvenues. \n“EPA Registered” means all products regulated and registered under the Federal Insecticide, Fungicide, and \nRodenticide Act (FIFRA) by the EPA. \n“Equipment Room or Area” means a space intended for the operation of pool pumps, filters, heaters, and \ncontrollers. This space is not intended for the storage of hazardous pool chemicals. \n18 2024 MAHC CODE  2.0 Glossary of Terms \n“Exit Gate” means an emergency exit, which is a gate or door all owing free exit at all times. \n“Expansion Joint” means a watertight joint provided in a pool vessel used to relieve flexural stresses due to \nmovement caused by thermal expansion/contraction. \n“Fixture” See “Plumbing Fixture” or “Hygiene Fixture.” \n“Flat Water” See “Theoretical Peak Occupancy.” \n“Floatation Tank” (a.k.a."
     },
     {
      "doc": "cdc-mahc-2024",
@@ -2735,6 +2724,13 @@
      "tenant": "public",
      "untrusted": false,
      "text": "aquatic venues and the surrounding bather and spectator/stadium seating areas within a structure that meets the definition of “Building” per the International Building Code (IBC). Indoor Aquatic Facility does not include equipment, \nchemical storage, or bather hygiene rooms or any other rooms with a direct opening to the aquatic facility. Otherwise known as a natatorium. \n“Infinity Edge” means a pool wall structure and adjacent perimeter deck that is designed in such a way \nwhere the top of the pool wall and adjacent deck are not visible from certain vantage points in the pool or \nfrom the opposite side of the pool. Water from the pool flows over the edge and is captured and treated for \nreuse through the normal pool filtration system."
+    },
+    {
+     "doc": "cdc-mahc-2024",
+     "title": "cdc-mahc-2024",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "4.9.1.7.3 Indoor Aquatic Facility Access \n4.9.1.7.3.1A Floor Slope  Where a door or doors must be installed in a wall between an EQUIPMENT\nROOM and an INDOOR AQUATIC FACILITY, the floor of the EQUIPMENT ROOM shall slope per all applicable \nlocal, state, territorial, federal, and tribal building requirements back into the EQUIPMENT ROOM in such a way \nas to prevent any EQUIPMENT ROOM spills from running under the door into the INDOOR AQUATIC FACILITY."
     }
    ]
   },
@@ -2821,7 +2817,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "4.6 Indoor / Outdoor Environment \n4.6.1 Lighting \n4.6.1.1 General Requirements \n4.6.1.1.1 Outdoor Aquatic Venues   Lighting as described in this subsection shall be provided for all \noutdoor AQUATIC VENUES open for use from 30 minutes before sunset to 30 minutes after sunrise, or during \nperiods of natural illumination below the levels required in MAHC 4.6.1.3.1."
+     "text": "4.6 Indoor / Outdoor Environment \n4.6.1 Lighting \n4.6.1.1 General Requirements \n4.6.1.1.1 Outdoor Aquatic Venues  Lighting as described in this subsection shall be provided for all \noutdoor AQUATIC VENUES open for use from 30 minutes before sunset to 30 minutes after sunrise, or during \nperiods of natural illumination below the levels required in MAHC 4.6.1.3.1."
     },
     {
      "doc": "a-br-guest-handbook",
@@ -2847,21 +2843,28 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "6.5.3.3.1 Pools Containing Chlorine Stabilizers   In AQUATIC VENUE water that contains CYA or a \nstabilized CHLORINE product, water shall be treated by doubling the inactivation time required under MAHC \n6.5.3.3."
+     "text": "6.5.3.3.1 Pools Containing Chlorine Stabilizers  In AQUATIC VENUE water that contains CYA or a \nstabilized CHLORINE product, water shall be treated by doubling the inactivation time required under MAHC \n6.5.3.3."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "6.5.3.1.1A Pools Containing Chlorine Stabilizers  In AQUATIC VENUE water that contains CYA, \nwater shall be treated by doubling the inactivation time required under MAHC 6.5.3.1."
+     "text": "6.5.3.2.1A Pools Containing Chlorine Stabilizers  In AQUATIC VENUE water that contains CYA or a \nstabilized CHLORINE product, water shall be treated by: \n1) HYPERCHLORINATION accomplished by:\na) Following the preparatory guidance outlined in MAHC 6.5.2.3;\nb) Lowering the CYA concentration to less than or equal to 15 ppm (mg/L) by draining and then\nrefilling with water from the approved water source per MAHC 4.11.1, if necessary;\nc) Raising the DPD-FC concentration to 20 ppm (mg/L); 30 ppm (mg/L); or 40 ppm (mg/L) for\nat least the corresponding inactivation time (in hours) in MAHC table 6.5.3.2.1, which is\nneeded to reach the CT INACTIVATION VALUE; and\nd) Measuring the inactivation time required, which shall start when the AQUATIC VENUE reaches\nthe intended DPD-FC concentration or;\n2) Circulating the water through a SECONDARY TREATMENT to theoretically reduce the number of\nCryptosporidium OOCYSTS in the AQUATIC VENUE below one OOCYST/100 mL as outlined in MAHC\n4.7.3.3.2.4 or;\n3) Draining the AQUATIC VENUE completely."
     },
     {
      "doc": "cdc-mahc-2024",
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "6.5.3.2.1A Pools Containing Chlorine Stabilizers   In AQUATIC VENUE water that contains CYA or a \nstabilized CHLORINE product, water shall be treated by: \n1) H YPERCHLORINATION accomplished by:\na) Following the preparatory guidance outlined in MAHC 6.5.2.3;\nb) Lowering the CYA concentration to less than or equal to 15 ppm (mg/L) by draining and then\nrefilling with water from the approved water source per MAHC 4.11.1, if necessary;\nc) Raising the DPD-FC concentration to 20 ppm (mg/L); 30 ppm (mg/L); or 40 ppm (mg/L) for\nat least the corresponding inactivation time (in hours) in MAHC table 6.5.3.2.1, which is\nneeded to reach the CT INACTIVATION VALUE; and\nd) Measuring the inactivation time required, which shall start when the AQUATIC VENUE reaches\nthe intended DPD-FC concentration or;\n2) Circulating the water through a SECONDARY TREATMENT to theoretically reduce the number of\nCryptosporidium OOCYSTS in the AQUATIC VENUE below one OOCYST/100 mL as outlined in MAHC\n4.7.3.3.2.4 or;\n3) Draining the AQUATIC VENUE completely."
+     "text": "6.5.3.1.1A Pools Containing Chlorine Stabilizers In AQUATIC VENUE water that contains CYA, \nwater shall be treated by doubling the inactivation time required under MAHC 6.5.3.1."
+    },
+    {
+     "doc": "cdc-mahc-2024",
+     "title": "cdc-mahc-2024",
+     "tenant": "public",
+     "untrusted": false,
+     "text": "Table 6.5.3.2.1: Inactivation Time \nInitial \n[CYA] \n(mg/L) \n% of pool \ndrained/refilled \nLog-\nreduction by \ndraining \nInactivation \ntime for 20 \nppm DPD-FC \nInactivation \ntime for 30 \nppm DPD-FC \nInactivation \ntime for 40 \nppm DPD-FC \n≤ 15 0 0 28 hours 18 hours 8.5 hours \n30 50% 0.30 25.2 hours 16.2 hours 7.7 hours \n50 70% 0.52 23.2 hours 14.9 hours 7.0 hours \n70 79% 0.67 21.8 hours 14.0 hours 6.6 hours \n90 83% 0.78 20.7 hours 13.3 hours 6.3 hours"
     },
     {
      "doc": "cdc-mahc-2024",
@@ -2869,13 +2872,6 @@
      "tenant": "public",
      "untrusted": false,
      "text": "5.7.3.1.3.1.1 Replacement Times  These AQUATIC VENUES shall no longer use CYA or stabilized \nCHLORINE products no later than 4 years after adoption of this CODE."
-    },
-    {
-     "doc": "cdc-mahc-2024",
-     "title": "cdc-mahc-2024",
-     "tenant": "public",
-     "untrusted": false,
-     "text": "Tab\nle 6.5.3.2.1: Inactivation Time \nInitial \n[CYA] \n(mg/L) \n% of pool \ndrained/refilled \nLog-\nreduction by \ndraining \nInactivation \ntime for 20 \nppm DPD-FC \nInactivation \ntime for 30 \nppm DPD-FC \nInactivation \ntime for 40 \nppm DPD-FC \n≤ 15 0 0 28 hours 18 hours 8.5 hours \n30 50% 0.30 25.2 hours 16.2 hours 7.7 hours \n50 70% 0.52 23.2 hours 14.9 hours 7.0 hours \n70 79% 0.67 21.8 hours 14.0 hours 6.6 hours \n90 83% 0.78 20.7 hours 13.3 hours 6.3 hours"
     }
    ]
   },
@@ -2922,7 +2918,7 @@
      "title": "cdc-mahc-2024",
      "tenant": "public",
      "untrusted": false,
-     "text": "(3.54 m) 12.17 ft. (3.71 m) \nN Maximum slope to reduce height E 30° 30° 30° 30° \nP \nMaximum floor slope to reduce depth ahead \nof K, to the sides of M, or back to pool wall \nbehind H \n3:1 3:1 3:1 3:1 \nFigure 4.8.2.2.1: Diving Platform Longitudinal Section: Side View \nFigure \n4.8.2.2.2: Diving Platform Cross Section: Front View"
+     "text": "(3.54 m) 12.17 ft. (3.71 m) \nN Maximum slope to reduce height E 30° 30° 30° 30° \nP \nMaximum floor slope to reduce depth ahead \nof K, to the sides of M, or back to pool wall \nbehind H \n3:1 3:1 3:1 3:1 \nFigure 4.8.2.2.1: Diving Platform Longitudinal Section: Side View \nFigure 4.8.2.2.2: Diving Platform Cross Section: Front View"
     }
    ]
   }

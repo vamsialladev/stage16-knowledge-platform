@@ -45,7 +45,7 @@ def test_the_model_is_never_told_the_category_the_id_or_the_gold() -> None:
 
 def test_the_passages_passed_every_safety_check_when_they_were_saved() -> None:
     body = json.loads((run.HERE / "contexts.json").read_text(encoding="utf-8"))
-    assert body["problems"] == [] and len(body["queries"]) == 62 and body["reference"] == "dev-47576554202"
+    assert body["problems"] == [] and len(body["queries"]) == 62 and body["reference"] == "dev-52125349760"
 
 
 def row(qid: str, answer: str, cited: list[int], found: bool = True) -> dict:

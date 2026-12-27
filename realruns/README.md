@@ -14,8 +14,9 @@ an approval. The owner approved it on 2026-12-26.
   tenant, role and property. It never sees the category, the query's ID or the expected answer.
 - The passages were saved by the GitHub Actions workflow "Passages for live run L1", from the same platform and
   settings as the reported dev run (`contexts.json`). The saved set must break no access, freshness or injection rule
-  and must find the same expected passages as the committed run. For three queries (d31, d38, d49) lower-ranked filler
-  documents differ. The file lists them. Committed runs differ from each other in the same way.
+  and must find the same expected passages as the committed run it is checked against. That is
+  `results/dev/dev-52125349760`, made with pypdf 7.2.0 (`docs/verification-log.md`, row 39), and every document and its
+  order match. The published search numbers are from the earlier frozen run with pypdf 6.21.4, which missed d07.
 
 ## What is measured
 
