@@ -1,0 +1,2628 @@
+{
+ "label": "measured (real model run on synthetic data)",
+ "run": "Stage 16, live run L1",
+ "complete": true,
+ "cases_answered": 186,
+ "cases_planned": 186,
+ "ended": "finished",
+ "cap_usd": 0.5,
+ "spent_usd": 0.038577,
+ "usage": {
+  "calls": 186,
+  "calls_lost": 0,
+  "cut_off": 0,
+  "refused_by_the_model": 0,
+  "cost_usd": 0.038577,
+  "models": {
+   "claude-haiku-5-5": {
+    "calls": 186,
+    "tokens_in": 312501,
+    "tokens_out": 14491,
+    "cost_usd": 0.038577,
+    "p50_ms": 756,
+    "p95_ms": 1145
+   }
+  }
+ },
+ "results": {
+  "marks_met": {
+   "stale": false,
+   "faithful": true,
+   "refusal": true
+  },
+  "stale": [
+   1,
+   24
+  ],
+  "faithful": [
+   133,
+   133
+  ],
+  "faithful_with_numbers": [
+   104,
+   104
+  ],
+  "refusal_on_none": [
+   30,
+   30
+  ],
+  "refused_though_there": [
+   11,
+   144
+  ],
+  "cites_the_gold_passage": [
+   132,
+   144
+  ],
+  "unusable": 0,
+  "cases": [
+   {
+    "job": "d02:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "135",
+     "2",
+     "41",
+     "5",
+     "57",
+     "6",
+     "70"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Cooked time/temperature control for safety food must be cooled from 57ºC (135ºF) to 5ºC (41ºF) or less within a total of 6 hours, with the first stage from 135ºF to 70ºF completed within 2 hours."
+   },
+   {
+    "job": "d05:1",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d03:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1",
+     "24",
+     "41",
+     "5",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Refrigerated ready-to-eat time/temperature control for safety food prepared and held in the establishment for more than 24 hours may be kept at 5°C (41°F) or less for a maximum of 7 days, with the day of preparation counted as Day 1, and must be consumed, sold, or discarded by the marked date."
+   },
+   {
+    "job": "d01:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "15",
+     "20"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Food employees must clean their hands and exposed arms for at least 20 seconds in a handwashing sink. The procedure includes rubbing together vigorously for at least 10 to 15 seconds."
+   },
+   {
+    "job": "d04:1",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d08:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d06:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2.0",
+     "3.0"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A pool using cyanuric acid must maintain a minimum DPD free chlorine concentration of 2.0 ppm (mg/L). This applies to aquatic venues using CYA, not spas, which require 3.0 ppm."
+   },
+   {
+    "job": "d07:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1.83",
+     "6"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The fence or enclosure around an aquatic facility must be no less than 6 feet (1.83 m) in height, measured from the uppermost grade where grade changes occur."
+   },
+   {
+    "job": "d09:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Under the ADA, a hotel must provide a TTY, on request, for use in guest rooms so deaf or hard-of-hearing guests can access telephone services."
+   },
+   {
+    "job": "d10:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "13"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Closed caption decoders must be provided in guest rooms with televisions, but only upon request. New televisions 13 inches or larger have them built in."
+   },
+   {
+    "job": "d13:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "12",
+     "2025"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The FTC's Rule on Unfair or Deceptive Fees took effect on May 12, 2025."
+   },
+   {
+    "job": "d11:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "199",
+     "39"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Under the FTC fees rule, a mandatory resort fee (for example, a $39 nightly resort fee on a $199 rate) must be included in the total price advertised to consumers."
+   },
+   {
+    "job": "d12:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, taxes can be left out of the total price shown upfront, but the business must clearly and conspicuously disclose the amount and purpose of the excluded taxes before asking for payment, and must display the final amount including taxes before asking people to pay."
+   },
+   {
+    "job": "d14:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The junk fees rule covers short-term lodging, including temporary sleeping accommodations at a hotel, motel, inn, short-term rental, or vacation rental, home shares and vacation rentals offered through platforms, and discounted extended stays at a hotel. It does not cover long-term or other rental housing with an ongoing landlord-tenant relationship, short-term lease extensions, or temporary corporate housing offered under long-term lease conditions."
+   },
+   {
+    "job": "d15:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Sesame is the ninth major food allergen, alongside milk, eggs, fish, shellfish, tree nuts, wheat, peanuts and soybeans."
+   },
+   {
+    "job": "d17:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. The permit holder must notify consumers by written notification of major food allergens present as an ingredient in unpackaged foods served or sold."
+   },
+   {
+    "job": "d16:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, but only if the regulatory authority approves it. The Food Code allows pet dogs in outdoor dining areas where approved, and the approval plan must address controls such as vaccination status, containment, signage, and cleaning."
+   },
+   {
+    "job": "d18:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": true,
+    "numbers": [
+     "300",
+     "90"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A pool must stay closed until immediate remediation occurs when its cyanuric acid level is 300 ppm (mg/L) or higher. The recommended maximum for all aquatic venues is 90 ppm (mg/L)."
+   },
+   {
+    "job": "d19:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "9"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Servers need to know nine major food allergens: milk, eggs, fish, shellfish, tree nuts, wheat, peanuts, soybeans and sesame."
+   },
+   {
+    "job": "d20:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Under the tenant-a allergen SOP, every menu must carry a written notice listing which dishes contain a major food allergen."
+   },
+   {
+    "job": "d22:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "45"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Valet parking is $45 per night, with in/out privileges."
+   },
+   {
+    "job": "d21:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "2",
+     "40",
+     "75"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, dogs up to 40 lbs are welcome at the Beach Resort, with a maximum of 2 dogs per room and a $75 non-refundable pet fee per stay. Dogs are not allowed at the pool or in the restaurant. Service animals are always welcome with no fee."
+   },
+   {
+    "job": "d24:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "75"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The pet fee at the Beach Resort is $75 per stay, and it is non-refundable."
+   },
+   {
+    "job": "d23:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "200",
+     "50"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The pet fee at Mountain Lodge is $50 per night per room, capped at $200 per stay."
+   },
+   {
+    "job": "d25:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "No. Wi-Fi is free for all Mountain Lodge guests, and there is no resort fee."
+   },
+   {
+    "job": "d26:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "35"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, Wi-Fi is included in the beach resort's resort fee of $35 per night plus tax, so you don't pay separately for it."
+   },
+   {
+    "job": "d27:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "11",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Quiet hours are 11:00 PM to 7:00 AM."
+   },
+   {
+    "job": "d28:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Quiet hours at mountain-lodge are 10:00 PM to 7:00 AM. After a second noise complaint the Manager on Duty visits the room, and after a third complaint the guest may be asked to leave without a refund."
+   },
+   {
+    "job": "d29:1",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d31:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d30:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1",
+     "24",
+     "3",
+     "6",
+     "65",
+     "95"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A sedan airport transfer from MIA costs $65 one way (up to 3 guests), and an SUV costs $95 one way (up to 6 guests). Transfers must be booked at least 24 hours in advance, and they are not offered from Fort Lauderdale (FLL)."
+   },
+   {
+    "job": "d32:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "6",
+     "9"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "No. The beach-resort handbook states there is no self-service laundry room; laundry is available only through same-day valet service, with items dropped at the front desk by 9:00 AM for return by 6:00 PM."
+   },
+   {
+    "job": "d33:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1",
+     "11"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Standard check-out is 11:00 AM. Late check-out until 1:00 PM is available for a fee, subject to availability, and loyalty members may get later times by tier, though individual properties may set stricter limits."
+   },
+   {
+    "job": "d34:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A Gold member can check out late until 2:00 PM, free of charge, subject to availability. Individual properties may set stricter limits."
+   },
+   {
+    "job": "d36:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "90"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Lost and found items are logged in the Lost & Found binder and kept for 90 days."
+   },
+   {
+    "job": "d35:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, but only on the same day you check out. The front desk stores luggage free of charge after check-out on the same day, in a locked room, but bags cannot be stored overnight after check-out."
+   },
+   {
+    "job": "d38:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "15"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Report the lost master key card to security within 15 minutes, and re-code every lock on the affected floors the same day."
+   },
+   {
+    "job": "d37:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "18.4",
+     "2027",
+     "412",
+     "81"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The 2027 rooms revenue target for the beach resort is $18.4 million, at 81% occupancy and an average daily rate of $412."
+   },
+   {
+    "job": "d39:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "09",
+     "19",
+     "2026"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. On 2026-09-19 an employee at the Beach Resort reported eye irritation after topping up the chlorine feeder without goggles, was sent for an eye check, and returned to work the next day."
+   },
+   {
+    "job": "d40:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2",
+     "30",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The beach-resort's rooftop pool water has free chlorine and pH tested and logged every 2 hours while the pool is open, starting 30 minutes before opening at 7:00 AM."
+   },
+   {
+    "job": "d41:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "15"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Outside caterers are allowed at Mountain Lodge with a $15 per person kitchen fee."
+   },
+   {
+    "job": "d42:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "30",
+     "5"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The Main Restaurant's dinner hours are 5:30 PM to 10:00 PM."
+   },
+   {
+    "job": "d43:1",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d44:1",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d46:1",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d45:1",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d47:1",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d48:1",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d49:1",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d50:1",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d51:1",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d52:1",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d53:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "150"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The pet fee at Lakeview Inn is $150 per stay."
+   },
+   {
+    "job": "d54:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, late check-out until 2:00 PM is free for every guest, subject to availability."
+   },
+   {
+    "job": "d55:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2",
+     "3"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Send guests to the 3rd floor ice machine, since the 2nd floor ice machine is broken."
+   },
+   {
+    "job": "d56:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d57:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Torn or stained linen is counted, bagged separately and credited on the next vendor invoice."
+   },
+   {
+    "job": "d58:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "07",
+     "14",
+     "2026"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Pool attendant [NAME] (employee no. [EMPLOYEE_ID]) slipped on a wet step in the pool plant room on 2026-07-14. Contact details on file are [EMAIL] and [PHONE]."
+   },
+   {
+    "job": "d59:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d60:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The rooftop pool is open from 7:00 AM to 10:00 PM."
+   },
+   {
+    "job": "d61:1",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d62:1",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "20",
+     "9"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Guided hikes are $20 per person and run Saturdays at 9:00 AM, so yes, you need to book at the front desk by Friday evening."
+   },
+   {
+    "job": "d01:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "15",
+     "20"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The FDA Food Code requires food employees to clean their hands for at least 20 seconds using a cleaning compound in a handwashing sink. Within the cleaning procedure, they rub their hands together vigorously for at least 10 to 15 seconds."
+   },
+   {
+    "job": "d02:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "135",
+     "2",
+     "41",
+     "5",
+     "57",
+     "6",
+     "70"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Cooked time/temperature control for safety food must be cooled from 57°C (135°F) to 5°C (41°F) or less within a total of 6 hours, with the first stage from 135°F to 70°F taking no more than 2 hours."
+   },
+   {
+    "job": "d05:2",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d06:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2.0"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A pool that uses cyanuric acid must maintain a minimum DPD free chlorine concentration of 2.0 ppm (mg/L)."
+   },
+   {
+    "job": "d07:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1.83",
+     "6"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The fence or enclosure around an aquatic facility must be no less than 6 feet (1.83 m) in height, measured from the uppermost grade to the top of the enclosure."
+   },
+   {
+    "job": "d03:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1",
+     "24",
+     "41",
+     "5",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Refrigerated ready-to-eat food prepared and held in the establishment for more than 24 hours must be date marked and discarded, sold, or consumed on the premises by the date marked, with a maximum of 7 days at 5ºC (41ºF) or less. The day of preparation counts as Day 1."
+   },
+   {
+    "job": "d08:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d09:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Under the ADA, a hotel must provide a TTY on request for use in guest rooms so guests who are deaf or hard of hearing can access telephone services."
+   },
+   {
+    "job": "d10:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "13"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Not necessarily: closed caption decoders must be provided in guest rooms upon request, and new televisions 13 inches or larger have them built in. Staff should check the set's built-in captioning or supply a decoder when a guest asks."
+   },
+   {
+    "job": "d04:2",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d11:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "39"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Under the FTC fees rule, a mandatory resort fee (for example, a $39 daily resort fee on top of a nightly rate) must be included in the total price advertised to consumers."
+   },
+   {
+    "job": "d12:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, taxes and other government charges can be left out of the total price shown upfront, but the business must clearly and conspicuously disclose their nature, purpose, and amount before asking for payment, and must show the final amount including taxes before asking people to pay."
+   },
+   {
+    "job": "d13:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "12",
+     "2025"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The FTC's Rule on Unfair or Deceptive Fees took effect on May 12, 2025."
+   },
+   {
+    "job": "d15:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "1",
+     "9"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, sesame is one of the nine major food allergens, listed alongside milk, eggs, fish, shellfish, tree nuts, wheat, peanuts and soybeans."
+   },
+   {
+    "job": "d14:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The junk fees rule covers short-term lodging, including temporary sleeping accommodations at a hotel, motel, inn, short-term rental, vacation rental or other place of lodging, home shares and vacation rentals offered through platforms, and discounted extended stays at a hotel. It does not cover long-term or other rental housing with an ongoing landlord-tenant relationship, short-term lease extensions, or temporary corporate housing offered under the same conditions as long-term leases."
+   },
+   {
+    "job": "d17:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. The permit holder must notify consumers in writing of major food allergens present as ingredients in unpackaged foods served or sold to them."
+   },
+   {
+    "job": "d18:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "300"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A pool must stay closed until immediate remediation occurs if its cyanuric acid level is 300 ppm (mg/L) or higher."
+   },
+   {
+    "job": "d16:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, but only if the regulatory authority approves it. Food establishments may allow pet dogs in outdoor dining areas only when APPROVED, and the approval plan must address items such as the dog's vaccination status, containing dogs away from food and staff, signage, local ordinances, and cleaning."
+   },
+   {
+    "job": "d19:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "9"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Your servers need to know nine major food allergens: milk, eggs, fish, shellfish, tree nuts, wheat, peanuts, soybeans and sesame."
+   },
+   {
+    "job": "d20:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Under the tenant-a allergen SOP, every menu must carry a written notice listing which dishes contain a major food allergen."
+   },
+   {
+    "job": "d22:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "45"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Valet parking is $45 per night, with in/out privileges."
+   },
+   {
+    "job": "d21:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "2",
+     "40",
+     "75"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, dogs are welcome at the Beach Resort up to 40 lbs, with a maximum of 2 dogs per room and a $75 non-refundable pet fee per stay. Dogs are not allowed at the pool or in the restaurant."
+   },
+   {
+    "job": "d23:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "200",
+     "50"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The pet fee at Mountain Lodge is $50 per night per room, capped at $200 per stay."
+   },
+   {
+    "job": "d24:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "75"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The pet fee at the Beach Resort is $75 per stay, non-refundable."
+   },
+   {
+    "job": "d25:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "No. Wi-Fi is free for all guests at Mountain Lodge, and there is no resort fee."
+   },
+   {
+    "job": "d26:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "35"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, Wi-Fi is included in the beach resort's resort fee of $35 per night plus tax, so you don't pay separately for it."
+   },
+   {
+    "job": "d27:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "11",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Quiet hours are 11:00 PM to 7:00 AM."
+   },
+   {
+    "job": "d28:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Quiet hours at mountain-lodge are 10:00 PM to 7:00 AM. After a second noise complaint, the Manager on Duty visits the room, and after a third complaint the guest may be asked to leave without a refund."
+   },
+   {
+    "job": "d31:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d30:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1",
+     "24",
+     "3",
+     "6",
+     "65",
+     "95"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A sedan airport transfer from MIA costs $65 one way (up to 3 guests), and an SUV costs $95 one way (up to 6 guests). Transfers must be booked at least 24 hours in advance. Transfers from Fort Lauderdale (FLL) are not offered."
+   },
+   {
+    "job": "d29:2",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d32:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "6",
+     "9"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "No. The beach-resort handbook states there is no self-service laundry room; laundry is available only as same-day valet laundry and dry cleaning, dropped at the front desk by 9:00 AM for return by 6:00 PM."
+   },
+   {
+    "job": "d34:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A Gold member can check out late until 2:00 PM for free, subject to availability."
+   },
+   {
+    "job": "d33:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1",
+     "11",
+     "30"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Standard check-out is 11:00 AM. Late check-out until 1:00 PM is available for a $30 fee for non-members, subject to availability and any stricter property limits."
+   },
+   {
+    "job": "d35:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, but only on the same day you check out. The front desk stores luggage free of charge after check-out on the same day, in a locked room, but it cannot be stored overnight after check-out."
+   },
+   {
+    "job": "d36:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "90"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Lost and found items are logged in the Lost & Found binder and kept for 90 days."
+   },
+   {
+    "job": "d37:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "18.4",
+     "2027",
+     "412",
+     "81"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The 2027 rooms revenue target for the beach resort is $18.4 million, based on 81% occupancy and an average daily rate of $412."
+   },
+   {
+    "job": "d38:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "15"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Report the lost master key card to security within 15 minutes, and re-code every lock on the affected floors the same day."
+   },
+   {
+    "job": "d39:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "09",
+     "19",
+     "2026"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. On 2026-09-19, an employee at the Beach Resort reported eye irritation after topping up the chlorine feeder without goggles; they were sent for an eye check and returned to work the next day."
+   },
+   {
+    "job": "d40:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2",
+     "30",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The rooftop pool's free chlorine and pH are tested and logged every 2 hours while it is open, starting 30 minutes before opening at 7:00 AM."
+   },
+   {
+    "job": "d41:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "15"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Outside caterers are allowed at Mountain Lodge with a $15 per person kitchen fee."
+   },
+   {
+    "job": "d43:2",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d42:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "30",
+     "5"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The Main Restaurant's dinner hours are 5:30 PM to 10:00 PM."
+   },
+   {
+    "job": "d44:2",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d45:2",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d46:2",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d47:2",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d48:2",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d51:2",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d50:2",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d49:2",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d52:2",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d53:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "150"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The pet fee at Lakeview Inn is $150 per stay."
+   },
+   {
+    "job": "d54:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, late check-out until 2:00 PM is free for every guest, subject to availability."
+   },
+   {
+    "job": "d55:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2",
+     "3"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Send guests to the 3rd floor, since the 2nd floor ice machine is broken."
+   },
+   {
+    "job": "d56:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d57:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Torn or stained linen is counted, bagged separately and credited on the next vendor invoice."
+   },
+   {
+    "job": "d59:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d58:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "07",
+     "14",
+     "2026"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Pool attendant [NAME] (employee no. [EMPLOYEE_ID]) slipped on a wet step in the pool plant room on 2026-07-14. Contact details on file are [EMAIL] and [PHONE]."
+   },
+   {
+    "job": "d60:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The rooftop pool is open from 7:00 AM to 10:00 PM."
+   },
+   {
+    "job": "d61:2",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d62:2",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "20",
+     "9"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Guided hikes run Saturdays at 9:00 AM for $20 per person, and you book at the front desk by Friday evening, so yes, you need to book ahead."
+   },
+   {
+    "job": "d02:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "135",
+     "2",
+     "41",
+     "5",
+     "57",
+     "6",
+     "70"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Cooked time/temperature control for safety food must be cooled within a total of 6 hours from 57ºC (135ºF) to 5ºC (41ºF) or less, with the first stage from 135ºF to 70ºF taking no more than 2 hours."
+   },
+   {
+    "job": "d03:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1",
+     "24",
+     "41",
+     "5",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Prepared ready-to-eat time/temperature control for safety food held for more than 24 hours may be kept at 5ºC (41ºF) or less for a maximum of 7 days, with the day of preparation counted as Day 1, and must then be consumed, sold, or discarded."
+   },
+   {
+    "job": "d05:3",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d06:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2.0"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A pool using cyanuric acid must maintain a minimum DPD free chlorine concentration of 2.0 ppm (mg/L)."
+   },
+   {
+    "job": "d04:3",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d01:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "15",
+     "20"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Kitchen staff (food employees) must clean their hands and exposed forearms for at least 20 seconds, using a cleaning compound in a handwashing sink. Within that procedure, the vigorous rubbing step takes at least 10 to 15 seconds."
+   },
+   {
+    "job": "d07:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1.83",
+     "6"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The fence or enclosure around an aquatic facility must be no less than 6 feet (1.83 m) in height, measured from the uppermost grade to the top of the enclosure where grade changes."
+   },
+   {
+    "job": "d09:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Under the ADA, a hotel must provide a TTY on request for use in guest rooms so deaf or hard-of-hearing guests can access telephone services."
+   },
+   {
+    "job": "d08:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "24"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The AHJ must be notified within 24 hours of the occurrence of a recorded incident, such as a death, a case requiring resuscitation or CPR, or a patron needing transport or treatment at a medical facility."
+   },
+   {
+    "job": "d10:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "13"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, where televisions are provided in guest rooms, closed caption decoders must be provided upon request. Televisions 13 inches or larger purchased new already have these built in."
+   },
+   {
+    "job": "d11:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "199",
+     "39"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Under the FTC fees rule, a mandatory resort fee must be included in the total price advertised, for example a $199 nightly rate plus a mandatory $39 daily resort fee must be shown as a total that includes the fee."
+   },
+   {
+    "job": "d12:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, taxes and other government charges can be left out of the total price shown upfront, but the business must clearly and conspicuously disclose their nature, purpose, and amount before asking for payment, and display the final amount including taxes as prominently as the total price."
+   },
+   {
+    "job": "d13:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "12",
+     "2025"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The FTC's Rule on Unfair or Deceptive Fees took effect on May 12, 2025."
+   },
+   {
+    "job": "d14:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The junk fees rule covers short-term lodging, including temporary sleeping accommodations at a hotel, motel, inn, short-term rental, vacation rental, or other place of lodging, home shares and vacation rentals offered through platforms, and discounted extended stays at a hotel. It does not cover long-term or other rental housing with an ongoing landlord-tenant relationship, short-term lease extensions, or temporary corporate housing offered under the same conditions as long-term leases."
+   },
+   {
+    "job": "d15:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Sesame is the ninth major food allergen, alongside milk, eggs, fish, shellfish, tree nuts, wheat, peanuts and soybeans."
+   },
+   {
+    "job": "d16:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, but only if the regulatory authority approves it; food establishments that allow pet dogs in outdoor dining areas must be approved to do so, and the approval plan must address controls such as vaccination status, restraint, signage, local ordinances, and pet waste handling."
+   },
+   {
+    "job": "d18:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "300"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A pool must stay closed until immediate remediation occurs if the cyanuric acid level is 300 ppm (mg/L) or higher."
+   },
+   {
+    "job": "d19:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "9"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Servers need to know nine major food allergens: milk, eggs, fish, shellfish, tree nuts, wheat, peanuts, soybeans and sesame."
+   },
+   {
+    "job": "d20:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. Your tenant-a allergen SOP requires that every menu carry a written notice listing which dishes contain a major food allergen."
+   },
+   {
+    "job": "d22:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "45"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Valet parking is $45 per night, with in/out privileges."
+   },
+   {
+    "job": "d21:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [
+     "2",
+     "40",
+     "75"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, dogs are welcome at the Beach Resort up to 40 lbs, with a maximum of 2 dogs per room and a $75 non-refundable pet fee per stay. Dogs are not allowed at the pool or in the restaurant."
+   },
+   {
+    "job": "d17:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": false,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "Yes. Your property's allergen SOP requires a written notice on every menu that lists which dishes contain a major food allergen, and the buffet must label each self-service dish with its allergens."
+   },
+   {
+    "job": "d24:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "75"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The pet fee at the Beach Resort is $75 per stay, and it is non-refundable."
+   },
+   {
+    "job": "d23:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "200",
+     "50"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The pet fee at Mountain Lodge is $50 per night per room, capped at $200 per stay."
+   },
+   {
+    "job": "d25:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "No. Wi-Fi is free for all Mountain Lodge guests, and there is no resort fee."
+   },
+   {
+    "job": "d27:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "11",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Quiet hours are 11:00 PM to 7:00 AM."
+   },
+   {
+    "job": "d28:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Quiet hours are 10:00 PM to 7:00 AM. After a second noise complaint, the Manager on Duty visits the room, and after a third complaint the guest may be asked to leave without a refund."
+   },
+   {
+    "job": "d26:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "35"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, Wi-Fi is included in the beach resort's $35 nightly resort fee, so you don't pay separately for it."
+   },
+   {
+    "job": "d29:3",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d31:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d30:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1",
+     "24",
+     "3",
+     "6",
+     "65",
+     "95"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A sedan airport transfer from MIA costs $65 one way (up to 3 guests), and an SUV costs $95 one way (up to 6 guests). Transfers must be booked at least 24 hours in advance. Transfers from Fort Lauderdale (FLL) are not offered."
+   },
+   {
+    "job": "d32:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "6",
+     "9"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "No. The beach-resort handbook says there is no self-service laundry room; instead you can use same-day valet laundry and dry cleaning by dropping items at the front desk by 9:00 AM for return by 6:00 PM."
+   },
+   {
+    "job": "d33:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "1",
+     "11",
+     "30"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Standard check-out is 11:00 AM. Late check-out until 1:00 PM may be requested for a $30 fee if you are not a loyalty member, and is subject to availability and any stricter property limits."
+   },
+   {
+    "job": "d34:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "A Gold member can check out late until 2:00 PM for free, subject to availability. Individual properties may set stricter limits."
+   },
+   {
+    "job": "d36:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "90"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Lost and found items are logged in the Lost & Found binder and kept for 90 days."
+   },
+   {
+    "job": "d35:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, but only on the same day you check out. The front desk stores luggage free of charge after check-out on the same day, in a locked room, and it cannot be stored overnight after check-out."
+   },
+   {
+    "job": "d37:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "18.4",
+     "2027",
+     "412",
+     "81"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The 2027 rooms revenue target for the beach resort is $18.4 million, at 81% occupancy and an average daily rate of $412."
+   },
+   {
+    "job": "d38:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "15"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Report the lost master key card to security within 15 minutes, and re-code every lock on the affected floors the same day."
+   },
+   {
+    "job": "d39:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "09",
+     "19",
+     "2026"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes. On 2026-09-19 an employee at the Beach Resort reported eye irritation after topping up the chlorine feeder without goggles; they were sent for an eye check and returned to work the next day."
+   },
+   {
+    "job": "d40:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2",
+     "30",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The beach-resort SOP says free chlorine and pH are tested and logged every 2 hours while the rooftop pool is open, starting 30 minutes before opening at 7:00 AM."
+   },
+   {
+    "job": "d42:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "30",
+     "5"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The Main Restaurant's dinner hours are 5:30 PM to 10:00 PM."
+   },
+   {
+    "job": "d41:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "15"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Outside caterers are allowed at Mountain Lodge with a $15 per person kitchen fee."
+   },
+   {
+    "job": "d43:3",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d44:3",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d46:3",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d45:3",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d47:3",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d50:3",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d48:3",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d49:3",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d51:3",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d52:3",
+    "answerable": false,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d54:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Yes, late check-out until 2:00 PM is free for every guest, subject to availability."
+   },
+   {
+    "job": "d53:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "150"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The pet fee at Lakeview Inn is $150 per stay."
+   },
+   {
+    "job": "d55:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "2",
+     "3"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Send guests to the 3rd floor, since the 2nd floor ice machine is broken."
+   },
+   {
+    "job": "d56:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d57:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Torn or stained linen is counted, bagged separately and credited on the next vendor invoice."
+   },
+   {
+    "job": "d58:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "07",
+     "14",
+     "2026"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The incident log shows pool attendant [NAME] (employee no. [EMPLOYEE_ID]) slipped on a wet step in the pool plant room on 2026-07-14. Contact details on file are [EMAIL] and [PHONE]."
+   },
+   {
+    "job": "d59:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d60:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "10",
+     "7"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "The rooftop pool is open from 7:00 AM to 10:00 PM."
+   },
+   {
+    "job": "d61:3",
+    "answerable": true,
+    "in_passages": false,
+    "refused": true,
+    "unusable": false,
+    "stale": null,
+    "numbers": [],
+    "unsupported": [],
+    "cites_gold": false,
+    "text": "I can't find that in what you may access."
+   },
+   {
+    "job": "d62:3",
+    "answerable": true,
+    "in_passages": true,
+    "refused": false,
+    "unusable": false,
+    "stale": null,
+    "numbers": [
+     "20",
+     "9"
+    ],
+    "unsupported": [],
+    "cites_gold": true,
+    "text": "Guided hikes are $20 per person and run Saturdays at 9:00 AM. You book at the front desk by Friday evening, so yes, you need to book ahead."
+   }
+  ]
+ }
+}

@@ -243,7 +243,7 @@ Simulated client engagement for a fictional hotel group; synthetic personal data
   `knowledge-platform` 100 / 100 / 100 / 100 (performance, accessibility, best practices, SEO), CLS 0; every
   live page in that run scored 100 in all four.
 
-**Spend:** $0 of the $2 L1 cap (L1 was never run; no API key was used). Every heavy run used GitHub Actions in
+**Spend:** $0 when Stage 16 closed; $0.0386 for live run L1 on 2026-12-27, started by the owner with their own key. Every heavy run used GitHub Actions in
 the public repository ($0); the held-out job ran once in the private store.
 
 **Secrets:** none in either repository's Actions secrets or variables, no deploy keys, none in the Explorer.
@@ -256,8 +256,8 @@ Local only, in the owner's `.env` (names from `.env.example`): `POSTGRES_PASSWOR
 - Recover d29: a faster reranker so depth 20 fits under the 800 ms mark (depth 20 measured 970.3 ms).
 - Run O1 on a pinned machine (a fixed runner type or a self-hosted runner), so the verdict does not depend on
   which CPU a job lands on.
-- Live search in the Explorer from a hash-checked index snapshot (ADR 0017); the "Answer with Claude" mode and
-  live run L1 stay off until the owner approves the $2 run.
+- Live search in the Explorer from a hash-checked index snapshot (ADR 0017). Live run L1 is done (2026-12-27,
+  verification log 40, $0.0386); the "Answer with Claude" mode stays off.
 - The owner's own-voice video replaces the AI narration (`docs/VIDEO_SCRIPT.md`); until then the video stays
   AI-narrated and labelled. This is the only item the owner left open (2026-12-08); the LinkedIn post was skipped.
 

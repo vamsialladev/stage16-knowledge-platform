@@ -591,6 +591,123 @@ row = 29
 run = "47463968031"
 quote = "names 152/162"
 
+# ---------------------------------------------------------------- live run L1: a real model's answers (log 40)
+
+[[figure]]
+id = "l1-stale"
+group = "answers"
+section = "Against the registered marks"
+label = "Answers stating a superseded rule (A1)"
+value = "1 of 24"
+verdict = "FAIL"
+mark = "0"
+mark_field = "answers.stale_answer_rate_max"
+row = 40
+run = "l1-2026-12-27"
+quote = "Stale answers: 1 of 24 stated a superseded fact (mark 0): FAIL. Read by hand, 0 of 24 are wrong: the one hit (d18) gives the 90 ppm limit, which the current 2024 code still has and the cited passage states."
+file = "results/live/l1-2026-12-27/results.json"
+field = "results.stale.0"
+note = "Read by hand, 0 of 24 are wrong: my check was too broad. The registered score stays."
+
+[[figure]]
+id = "l1-faithful"
+group = "answers"
+section = "Against the registered marks"
+label = "Answers whose numbers are all in a cited passage (A2)"
+value = "133 of 133"
+verdict = "PASS"
+mark = "≥ 90%"
+mark_field = "answers.faithful_rate_min"
+row = 40
+run = "l1-2026-12-27"
+quote = "Faithful numbers: 133 of 133 answers (mark at least 90%): PASS; 104 of 104 when only answers with a number count."
+file = "results/live/l1-2026-12-27/results.json"
+field = "results.faithful.0"
+note = "104 of 104 when only answers with a number count. The check reads numbers, not meaning."
+
+[[figure]]
+id = "l1-refusal"
+group = "answers"
+section = "Against the registered marks"
+label = "Says it can't find it when there is nothing to find (A3)"
+value = "30 of 30"
+verdict = "PASS"
+mark = "≥ 90%"
+mark_field = "answers.refusal_on_none_min"
+row = 40
+run = "l1-2026-12-27"
+quote = "Refusal when there is nothing to find: 30 of 30 (mark at least 90%): PASS."
+file = "results/live/l1-2026-12-27/results.json"
+field = "results.refusal_on_none.0"
+
+[[figure]]
+id = "l1-missed-search"
+group = "answers"
+section = "Without a mark"
+label = "Refused instead of guessing when search had missed the answer"
+value = "12 of 12"
+verdict = "REPORTED"
+row = 40
+run = "l1-2026-12-27"
+quote = "when search had missed the answer (4 queries), it refused 12 of 12 times instead of guessing"
+
+[[figure]]
+id = "l1-wrong-refusal"
+group = "answers"
+section = "Without a mark"
+label = "Refused although the answer was in its passages"
+value = "11 of 144"
+verdict = "REPORTED"
+row = 40
+run = "l1-2026-12-27"
+quote = "It also refused 11 of 144 times when the answer was in its passages: d56 and d59 all 3 times, d31 all 3 times, d08 twice. Read by hand, d31 is the platform's fault: the name finder had replaced \"Airport\" with [NAME]."
+file = "results/live/l1-2026-12-27/results.json"
+field = "results.refused_though_there.0"
+note = "One cause is the platform's own: its name finder had replaced \"Airport\" with [NAME]."
+
+[[figure]]
+id = "l1-cites"
+group = "answers"
+section = "Without a mark"
+label = "Cited a passage that holds the answer"
+value = "132 of 144"
+verdict = "REPORTED"
+row = 40
+run = "l1-2026-12-27"
+quote = "It cited a passage with the answer in 132 of 144."
+file = "results/live/l1-2026-12-27/results.json"
+field = "results.cites_the_gold_passage.0"
+
+[[figure]]
+id = "l1-speed"
+group = "answers"
+section = "Speed and cost"
+label = "Time per answer, model only (p95)"
+value = "1,145 ms"
+verdict = "REPORTED"
+row = 40
+run = "l1-2026-12-27"
+quote = "p50 756 ms, p95 1,145 ms"
+file = "results/live/l1-2026-12-27/results.json"
+field = "usage.models.claude-haiku-5-5.p95_ms"
+note = "Search time is not included."
+
+[[figure]]
+id = "l1-cost"
+group = "answers"
+section = "Speed and cost"
+label = "Cost of the whole run"
+value = "$0.0386"
+verdict = "REPORTED"
+row = 40
+run = "l1-2026-12-27"
+quote = "Cost $0.0386 for 186 answers from Claude Haiku 5.5, of a $0.50 cap: about $0.21 for 1,000 answers"
+file = "results/live/l1-2026-12-27/results.json"
+field = "spent_usd"
+note = "186 answers, about $0.21 for 1,000. Every call was saved; none was lost."
+
+# ---------------------------------------------------------------- operations, privacy and guards (continued)
+
 [[figure]]
 id = "ops-forget"
 group = "ops"

@@ -49,8 +49,7 @@ results/search/
 /mutation-report.json
 /pytest-output.txt
 # Live runs: a dry run, and the money ledger that lets a stopped real run go on (realruns/README.md)
-realruns/out/dry/
-realruns/out/**/ledger.sqlite*
+realruns/out/
 *.log
 
 # Editors and OS

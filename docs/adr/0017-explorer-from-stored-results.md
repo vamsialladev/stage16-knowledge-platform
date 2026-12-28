@@ -30,4 +30,5 @@ results and where each comes from. A live search Explorer, from a hash-checked s
 Roadmap; the answer mode stays off (owner decision 4 is still open).
 
 **Result.** 46 figures, each traced to its log row, run and stored file; the app renders every tab in an AppTest in
-CI. Live check after deploy: verification log.
+CI. Live check after deploy: verification log. Since 2026-12-27 there are 54 figures: 8 from live run L1 (log 40), a
+real model run whose saved answers are in `results/live/`. The app itself still calls no model.

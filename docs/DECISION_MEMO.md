@@ -33,6 +33,9 @@ with the go / no-go marks below. Keep the other apps on their own search until t
   manager may read.
 - **PII recall is 96.5% on generated records**, not 100%, and measured on templates written by the same author.
   Ten of 289 planted values were missed on the one scored seed, all of them names (152 of 162 found).
+- **Redaction sometimes removes too much, and it costs answers.** In a real model run (2026-12-27, Claude Haiku 5.5,
+  dev queries), "How much does an airport transfer cost?" was refused 3 of 3 times: the name finder had replaced
+  "Airport" with [NAME] (verification log 40). The recommendation stays: the pilot should also count wrong refusals.
 - **Some features in the runbooks are not built:** a per-tenant serving switch and a per-document deletion check
   (both Roadmap; the runbooks say what to do until then).
 

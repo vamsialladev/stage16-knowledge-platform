@@ -6,7 +6,8 @@ version, with personal data removed before anything is indexed.**
 > Independent portfolio simulation for a fictional hotel group (Beach Resort, Mountain Lodge). **Personal data and
 > hotel policies are synthetic; the regulatory documents are real public-domain texts** (FDA Food Code, CDC Model
 > Aquatic Health Code, DOJ ADA guidance, FTC guidance), with their sources in [docs/datasets.md](docs/datasets.md).
-> Every number below comes from a CI run with real documents, real open models and real search; no real users,
+> Every number below comes from a CI run with real documents, real open models and real search, or from one real run of
+> Claude Haiku 5.5 (marked as such); no real users,
 > customers or savings.
 
 <!-- DEMO-VIDEO -->
@@ -29,7 +30,8 @@ runs; every figure has a Source button with its log row and run; free hosting: m
 | **Measured quality (dev, 62 queries, 3 runs)** | Recall@5 **0.904** against 0.673 for a naive index (+0.231, paired 95% CI +0.115 to +0.346). Permission leaks, stale results, cross-tenant chunks, planted PII and unflagged injections: **0** (the naive index leaked on 45% of queries in its worst run) |
 | **Held-out (40 sealed queries, scored once)** | Recall@5 **0.879** against 0.697 (+0.182, CI +0.061 to +0.333); every safety count **0**; every registered mark PASS. Queries never published; set and frozen-config hashes in [Results](#held-out-set-40-sealed-queries-scored-once) |
 | **Latency** | O1 PASS at depth 15 (worst p95 714.5 ms on a valid runner); this costs one retrieval miss (d29, a property query); depth 20 measured 970.3 ms |
-| **Cost** | $0 in API fees: open models on CPU (ONNX), GitHub Actions for every heavy run. Compute: 541.6 runner-seconds per 1,000 searches on a 4-CPU CI runner (Intel Xeon 6975P-C, frozen configuration) |
+| **Real model answers (dev, 186 answers)** | Claude Haiku 5.5 on the platform's passages, measured (real model run on synthetic data): every number in a cited passage in 133 of 133 answers; 30 of 30 "nothing to find" refused. The "no superseded rule" mark **failed**, 1 of 24, through my own too-broad check ([details](#real-model-answers-live-run-l1)) |
+| **Cost** | Search: $0 in API fees (open models on CPU, GitHub Actions for every heavy run). Answers: about $0.21 for 1,000 with Claude Haiku 5.5. Compute: 541.6 runner-seconds per 1,000 searches on a 4-CPU CI runner (Intel Xeon 6975P-C, frozen configuration) |
 
 ## The problem
 
@@ -140,6 +142,30 @@ Latency in that job is information, not an O1 result: it ran on a private 2-CPU 
 benchmark was 377.5 ms, 3.5 times the reference, and the platform's p95 there was 2,687 to 2,753 ms per run. O1 is
 judged only in the O1 job, on a checked runner.
 
+### Real model answers (live run L1)
+
+**Measured (real model run on synthetic data), 2026-12-27.** Claude Haiku 5.5 answered the 62 public dev queries from
+the platform's top 5 passages, 3 times each: 186 answers, none lost. Code checked every answer. The marks were
+registered before any pipeline code, and the checks were sealed before the first call.
+
+| Mark | Measured | Target | Result |
+|---|---|---|---|
+| A1 answers stating a superseded rule | 1 of 24 | 0 | **FAIL** |
+| A2 numbers all in a cited passage | 133 of 133 | ≥ 90% | PASS |
+| A3 says it can't find it when there is nothing | 30 of 30 | ≥ 90% | PASS |
+
+- **The failed mark is my check's mistake, and the score stays.** The one hit says the pool limit is 90 ppm. The 2023
+  code said so, and the current 2024 code still does. Read by hand, 0 of the 24 answers are wrong.
+- **It doesn't guess.** When search had missed the answer, the model refused 12 of 12 times.
+- **It refuses too often.** In 11 of 144 cases the answer was in its passages and it still said it couldn't find it.
+  Three of those are the platform's fault: the name finder had replaced "Airport" with `[NAME]`, so the shuttle price
+  was there but the question's own word was not. Fixing that means a new frozen configuration (Roadmap).
+- **Cost and speed:** $0.0386 in all, about $0.21 for 1,000 answers; p50 756 ms, p95 1,145 ms, without the search.
+
+The dev queries were used to build the platform, so this is not a held-out result. The checks read numbers, not
+meaning. Saved answers and report: [results/live/l1-2026-12-27/](results/live/l1-2026-12-27/report.md)
+(verification log 40; how it ran: [realruns/](realruns/README.md)).
+
 ### Business value (projection, not a result)
 
 - **Who benefits:** app teams stop rebuilding document search; data owners decide once who reads what; privacy
@@ -213,8 +239,8 @@ python -m streamlit run explorer/streamlit_app.py
 - **"Newest edition wins"** (ADR 0006): some health departments adopt Food Code editions late; a per-tenant edition
   pin is Roadmap.
 - **The Explorer shows stored results, not live search** ([ADR 0017](docs/adr/0017-explorer-from-stored-results.md)).
-  A live-search Explorer from a hash-checked index snapshot is Roadmap; the answer mode stays off until its $2 run
-  is approved.
+  A live-search Explorer from a hash-checked index snapshot is Roadmap. A question box answered by a model is not
+  built; live run L1 measured such answers once, offline ([above](#real-model-answers-live-run-l1)).
 
 ## Skills demonstrated
 

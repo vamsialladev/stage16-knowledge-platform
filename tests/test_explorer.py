@@ -92,6 +92,26 @@ def test_the_o1_figures_state_both_sides() -> None:
     assert [lookup[f"o1-attempt-{n}"].verdict for n in (1, 2, 3)] == ["INVALID-RUNNER"] * 2 + ["VALID RUNNER"]
 
 
+def test_the_live_run_figures_show_the_missed_mark_and_name_the_kind_of_run() -> None:
+    lookup = rx.by_id(rx.load())
+    stale = lookup["l1-stale"]
+    assert stale.verdict == "FAIL" and "0 of 24 are wrong" in stale.note and "registered score stays" in stale.note
+    assert "live model run l1-2026-12-27" in rx.where(stale)
+    assert "GitHub Actions run 47576554202" in rx.where(lookup["dev-q1"])
+
+
+def test_the_live_run_figures_match_the_saved_answers() -> None:
+    """The counts are counted again from the saved cases, so a figure can't drift from what the model wrote."""
+    saved = json.loads((REAL_ROOT / "results/live/l1-2026-12-27/results.json").read_text(encoding="utf-8"))
+    cases = saved["results"]["cases"]
+    there = [c for c in cases if c["answerable"] and c["in_passages"]]
+    missed = [c for c in cases if c["answerable"] and not c["in_passages"]]
+    lookup = rx.by_id(rx.load())
+    assert lookup["l1-wrong-refusal"].value == f"{sum(c['refused'] for c in there)} of {len(there)}"
+    assert lookup["l1-missed-search"].value == f"{sum(c['refused'] for c in missed)} of {len(missed)}"
+    assert lookup["l1-cites"].value == f"{sum(c['cites_gold'] for c in there)} of {len(there)}"
+
+
 def test_every_number_the_app_writes_comes_from_a_figure() -> None:
     """Numbers in the app's own text (not the figures') must be in some figure's quote or value."""
     allowed = {"16"}  # the stage number
@@ -291,6 +311,7 @@ def test_the_app_renders_every_tab_with_a_source_for_every_figure() -> None:
         "Dev set",
         "O1 latency",
         "Held-out",
+        "Real model answers",
         "Operations and privacy",
         "Evidence",
     ]

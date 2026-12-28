@@ -1,7 +1,13 @@
 # Live run L1: Claude Haiku 5.5 answers from the platform's passages
 
-**Status: not run yet.** Everything here was written and sealed before the first model call. Simulated client
-engagement, synthetic hotel documents.
+**Status: run once, on 2026-12-27.** 186 of 186 answers, none lost, $0.0386 of the $0.50 cap. Two of the three marks
+were met; the first was not (1 of 24). Results: [results/live/l1-2026-12-27/](../results/live/l1-2026-12-27/report.md).
+Everything below was written and sealed before the first model call and is unchanged. Simulated client engagement,
+synthetic hotel documents.
+
+**What went wrong in my check:** `superseded.toml` counts "90 ppm" as the old cyanuric acid rule for d18. The current
+2024 code still has that limit; what is new is the 300 ppm closing level. So an answer that gave both, correctly, was
+counted as stale. The sealed check and its score stay as they are.
 
 Stage 16 measured search: which passages come back, and to whom. It never measured the answers a model writes from
 them. The registration planned that as [live run L1](../eval/preregistration.md) (section 7), once there was a key and

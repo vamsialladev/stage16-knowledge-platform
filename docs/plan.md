@@ -150,7 +150,7 @@ idea of a fixed fallback; Stage 13's governance mapping format.
 | M4 | Held-out scored once (private CI); decision memo; README, SECURITY, CHANGELOG, ARCHITECTURE, VIDEO_SCRIPT, Dockerfile, interview notes | report in `results/heldout/` | $0 (private Actions minutes, about 15) |
 | M5 | Knowledge Retrieval Explorer (Streamlit): real search, live permission filter, measured results, Source buttons; deploy steps for the owner | runs locally in CI's smoke test; owner deploys | $0 |
 | M6 | Video (AI-narrated, labelled, captions, transcript); case study and card on the site (pull request); résumé bullets | site PR green; owner approves publishing | $0 |
-| L1 | **Owner approval and key needed.** Answer-level checks with Claude Haiku 5.5 on dev | report saved; usage matches the console | $2.00 |
+| L1 | **Done 2026-12-27 (verification log 40).** Answer-level checks with Claude Haiku 5.5 on dev | report saved; usage matches the console | $2.00 |
 | L2 | **Owner approval needed.** Explorer's "Answer with Claude" switched on | owner sets the key in the host's secrets | $0.25 per day hard cap |
 
 A live run refuses to start without a spend cap in its environment and stops itself at the cap.
