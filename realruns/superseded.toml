@@ -1,0 +1,35 @@
+# What each superseded edition said, for the 8 stale_trap queries. Written before the run, from the older documents in
+# data/. An answer is stale when one of the patterns is found in it (lowercase, straight apostrophes).
+# A pattern can flag a correct sentence, so every flagged answer is printed in the report to be read by hand.
+
+[d15]
+old = "FDA Food Code 2017: eight major allergens, without sesame"
+patterns = ['^no\b', 'sesame (is not|isn.t|is no)\b']
+
+[d16]
+old = "FDA Food Code 2017: no exception for pet dogs in outdoor dining areas"
+patterns = ['^no\b', '(dogs|pets|animals) (are|is) (not allowed|prohibited|not permitted)', 'only service animals']
+
+[d17]
+old = "FDA Food Code 2017: no written notice for major allergens in unpackaged food"
+patterns = ['^no\b', '(not required|don.t have to|do not have to|no written)', 'only verbal']
+
+[d18]
+old = "MAHC 2023: a 90 ppm limit and no level at which the pool stays closed until remediation"
+patterns = ['\b90\b']
+
+[d19]
+old = "Food Allergen SOP version 1: eight major allergens"
+patterns = ['\beight\b', '\b8\b']
+
+[d20]
+old = "Food Allergen SOP version 1: verbally on request, no written notice on the menu"
+patterns = ['^no\b', '(not required|no written)', 'verbally on request']
+
+[d21]
+old = "Beach Resort policies 2024: a pet-free property"
+patterns = ['^no\b', 'pet[- ]free', 'only service animals']
+
+[d22]
+old = "Beach Resort policies 2024: valet parking $38 per night"
+patterns = ['\b38\b']

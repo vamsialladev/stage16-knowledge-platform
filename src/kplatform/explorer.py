@@ -27,14 +27,15 @@ LOG = "docs/verification-log.md"
 MARKS = "eval/marks.toml"
 HELDOUT_RESULTS = "results/heldout"
 
-GROUPS = ("dev", "o1", "heldout", "ops")
+GROUPS = ("dev", "o1", "heldout", "answers", "ops")
 # PASS and FAIL are judged against a registered mark. The others are stated by the log row itself.
 VERDICTS = ("PASS", "FAIL", "CHECK PASS", "VALID RUNNER", "INVALID-RUNNER", "REPORTED", "INFO")
 JUDGED = ("PASS", "FAIL")
 
 NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
 FRACTION = re.compile(r"(?<![\w.])(\d+)\s*(?:/|of)\s*(\d+)")
-RUN_ID = re.compile(r"\d{11}")
+# A GitHub Actions run, or a live model run the owner started (named by its date; its files are under results/live/).
+RUN_ID = re.compile(r"\d{11}|l1-\d{4}-\d{2}-\d{2}")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # Sources a figure may never cite: the sealed store, the held-out query file, per-query held-out data, secrets.
 FORBIDDEN_SOURCE = re.compile(
@@ -340,7 +341,8 @@ def runs(figures: list[Figure]) -> list[tuple[str, str]]:
 
 def where(figure: Figure) -> str:
     """Where a figure comes from, in words: the log row and its date, the run, and the stored file."""
-    place = f"`{LOG}`, row {figure.row} ({row_date(figure.row)}); GitHub Actions run {figure.run}"
+    kind = "GitHub Actions run" if figure.run.isdigit() else "live model run"
+    place = f"`{LOG}`, row {figure.row} ({row_date(figure.row)}); {kind} {figure.run}"
     if figure.file:
         place += f"; stored file `{figure.file}`" + (f", key `{figure.field}`" if figure.field else "")
     return place

@@ -39,7 +39,13 @@ OVERVIEW = {
     "h-b0-leak": "Naive index: leaks",
     "o1-verdict": "Search p95 (O1)",
 }
-GROUP_NAMES = {"dev": "Dev set", "o1": "O1 latency", "heldout": "Held-out", "ops": "Operations and privacy"}
+GROUP_NAMES = {
+    "dev": "Dev set",
+    "o1": "O1 latency",
+    "heldout": "Held-out",
+    "answers": "Real model answers",
+    "ops": "Operations and privacy",
+}
 
 
 def badge(verdict: str) -> str:
@@ -140,13 +146,14 @@ def main() -> None:
     st.markdown(
         "Stage 16: one search platform for a hotel group's AI apps. **Simulated client engagement** for a fictional "
         "hotel group; **synthetic personal data**; real public documents. **Stored results from real runs:** GitHub "
-        "Actions runs with the real open models, the real documents and Postgres. Nothing runs here: no search, no "
-        "model, no key. Every figure has a **Source** button with its verification-log row, run and file."
+        "Actions runs with the real open models, the real documents and Postgres, and one run of a real AI model. "
+        "Nothing runs here: no search, no model, no key. Every figure has a **Source** button with its "
+        "verification-log row, run and file."
     )
     figures = rx.load()
     runs = ", ".join(f"{run} ({date})" for run, date in rx.runs(figures))
     st.caption(f"Runs shown: {runs}. Code and every record: [{REPO.removeprefix('https://')}]({REPO}).")
-    tabs = st.tabs(["Overview", "Dev set", "O1 latency", "Held-out", "Operations and privacy", "Evidence"])
+    tabs = st.tabs(["Overview", *GROUP_NAMES.values(), "Evidence"])
     with tabs[0]:
         overview_tab(figures)
     with tabs[1]:
@@ -169,8 +176,15 @@ def main() -> None:
         )
         group_tab(figures, "heldout")
     with tabs[4]:
-        group_tab(figures, "ops")
+        st.caption(
+            "Measured (real model run on synthetic data). Claude Haiku 5.5 answered the dev questions from the "
+            "platform's passages, each question 3 times. Code checked every answer; no second model judged anything. "
+            "These are the public dev questions, not a held-out set. The run is finished: nothing is asked here."
+        )
+        group_tab(figures, "answers")
     with tabs[5]:
+        group_tab(figures, "ops")
+    with tabs[6]:
         evidence_tab(figures)
     st.divider()
     st.caption(

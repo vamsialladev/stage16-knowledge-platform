@@ -37,6 +37,10 @@ for a stale-version filter.
 character; in the 2024 MAHC some capitalised words split at line starts ("A QUATIC") and a few line-initial letters
 are lost. Gold spans avoid these places; the span matcher compares alphanumeric tokens only.
 
+**pypdf 7.2.0 (2026-12-27, a security update):** compared with 6.21.4 page by page on all 7 PDFs, no letter or digit
+changed. The new version joins words the old one split ("thi s" is now "this"). The published results up to this date
+were measured with 6.21.4.
+
 **Personal data in public documents:** the ADA brief lists the Department of Justice's public ADA Information Line
 numbers. They are not personal data. A phone-number rule will redact them; that over-redaction is counted in the
 PII precision report, not hidden.
