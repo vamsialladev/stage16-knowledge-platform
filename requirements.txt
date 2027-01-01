@@ -8,4 +8,4 @@ jsonschema~=4.26.0
 # Search: vectors for the in-memory backend, and the two open models on CPU through ONNX Runtime (ADR 0013).
 # Models are downloaded on first use (CI, the container, the Explorer host); never on the laptop (plan section 8).
 numpy~=2.5.5
-fastembed~=0.9.1
+fastembed~=0.10.0
